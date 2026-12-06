@@ -1,0 +1,122 @@
+{
+  "selected_model": "LR",
+  "selection": "grouped validation macro F1 after SVM calibration",
+  "params": {
+    "split": "grouped",
+    "family": "LR",
+    "feature": "word_char",
+    "C": 4,
+    "weight": "none",
+    "accuracy": 0.9703872437357631,
+    "precision_macro": 0.9685834931798807,
+    "recall_macro": 0.9621494798733605,
+    "f1_macro": 0.9651375339188231
+  },
+  "labels": [
+    "cek_stok",
+    "lainnya",
+    "tanya_diskon",
+    "tanya_harga"
+  ],
+  "seed": 42,
+  "versions": {
+    "python": "3.13.16",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "joblib": "1.6.0"
+  },
+  "input": "normalized text; use inference.py for raw text",
+  "challenge_metrics": {
+    "accuracy": 0.625,
+    "precision_macro": 0.6861111111111111,
+    "recall_macro": 0.625,
+    "f1_macro": 0.6080562659846548
+  },
+  "test_results": [
+    {
+      "split": "official",
+      "family": "LR",
+      "stage": "baseline",
+      "accuracy": 0.9476744186046512,
+      "precision_macro": 0.9565877670716381,
+      "recall_macro": 0.9458573857788517,
+      "f1_macro": 0.9504089864176383
+    },
+    {
+      "split": "official",
+      "family": "LR",
+      "stage": "tuned",
+      "accuracy": 0.9694767441860465,
+      "precision_macro": 0.9748028673835125,
+      "recall_macro": 0.9712321564415806,
+      "f1_macro": 0.9726713609735991
+    },
+    {
+      "split": "official",
+      "family": "SVM",
+      "stage": "baseline",
+      "accuracy": 0.9752906976744186,
+      "precision_macro": 0.979122534481947,
+      "recall_macro": 0.9750257305231128,
+      "f1_macro": 0.9768561232767671
+    },
+    {
+      "split": "official",
+      "family": "SVM",
+      "stage": "tuned",
+      "accuracy": 0.9854651162790697,
+      "precision_macro": 0.9862025523209734,
+      "recall_macro": 0.9871480469709749,
+      "f1_macro": 0.9866179262470374
+    },
+    {
+      "split": "grouped",
+      "family": "LR",
+      "stage": "baseline",
+      "accuracy": 0.7911111111111111,
+      "precision_macro": 0.7844919513371166,
+      "recall_macro": 0.7246246042514699,
+      "f1_macro": 0.7160362431356709
+    },
+    {
+      "split": "grouped",
+      "family": "LR",
+      "stage": "tuned",
+      "accuracy": 0.7933333333333333,
+      "precision_macro": 0.7860138966350623,
+      "recall_macro": 0.7230205035428916,
+      "f1_macro": 0.7101058137942771
+    },
+    {
+      "split": "grouped",
+      "family": "SVM",
+      "stage": "baseline",
+      "accuracy": 0.7888888888888889,
+      "precision_macro": 0.7362640985069783,
+      "recall_macro": 0.7105698778833107,
+      "f1_macro": 0.6885967764392422
+    },
+    {
+      "split": "grouped",
+      "family": "SVM",
+      "stage": "tuned",
+      "accuracy": 0.7533333333333333,
+      "precision_macro": 0.7868548861852432,
+      "recall_macro": 0.705939996984773,
+      "f1_macro": 0.7123767833328017
+    }
+  ],
+  "input_sha256": {
+    "intent_preprocessed_grouped.csv": "e82764b932151879b0860d91410dde3c68b2986683097404d214b1fabdb24054",
+    "intent_preprocessed_official.csv": "b61831a409408821b2835b3d110507be59ee134b29c9e61d1e82f813e2d6fb12",
+    "preprocessing.py": "b14c20f970bc784360ba79564d0a3e31c2d1829237c55ffa8f6a18d95f28c7e8"
+  },
+  "limitations": [
+    "synthetic datasets",
+    "official overlap",
+    "challenge labels not independently reviewed",
+    "lainnya includes in-domain and out-of-domain",
+    "confidence not production validated"
+  ]
+}
