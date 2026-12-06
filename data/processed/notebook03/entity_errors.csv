@@ -1,0 +1,192 @@
+split,id,intent,text,entity,expected,predicted,status,candidate_ids,correct,candidate_hit,error_type
+official_test,INT-00002,lainnya,tambal ban bisa ga,product,,SRV-0020,resolved,"[""SRV-0020""]",False,False,unexpected_candidate
+official_test,INT-00007,tanya_diskon,"mau tanya, bebek/sport 1 l bisa dikasih harga keluarga",product,OLI-0020,,ambiguous,"[""OLI-0007"", ""OLI-0011"", ""OLI-0016"", ""OLI-0020"", ""OLI-0025""]",False,True,ambiguous
+official_test,INT-00034,cek_stok,stok lakban listrik di pay eberapa,branch,BR03,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00050,cek_stok,stok aki ns60m f 12v 45ah di jln nenas berapa,product,AKI-0015,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00076,cek_stok,kak cabang cabang 3 masih nyetok 205/55r16 ga?,product,BNC-0018,,ambiguous,"[""BNC-0017"", ""BNC-0018"", ""BNC-0019""]",False,True,ambiguous
+official_test,INT-00104,tanya_harga,biaya bersihin pelek & cek nitrogen d ipaye berapa?,branch,BR03,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00183,cek_stok,"kak cabang jl nenas masih nyetok ban dalam irc rim 21 (275/300-21 (80/010, 90/90-21)) ga?",product,BNM-0207,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00228,cek_stok,cabang paye masih nyetok matic 0.8 l ga,product,OLI-0014,,ambiguous,"[""OLI-0001"", ""OLI-0005"", ""OLI-0014"", ""OLI-0023"", ""OLI-0024"", ""OLI-0046""]",False,True,ambiguous
+official_test,INT-00249,tanya_diskon,stikers triping bisa dikasih harga bengkel langganan?,product,ACC-0006,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00265,tanya_diskon,tolong cek ban irc 80/80-14 rn 82 bisa dikasih harga keluarga?,product,BNM-0004,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00314,cek_stok,stok busi motor dip adang kerta berapa,product,SPM-0010,,ambiguous,"[""SPM-0008"", ""SPM-0009"", ""SPM-0010"", ""SPM-0011""]",False,True,ambiguous
+official_test,INT-00314,cek_stok,stok busi motor dip adang kerta berapa,branch,BR01,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00390,tanya_diskon,"mau tanya, kalaud inas, diskon irc gs 45 275-17 berapa?",customer_type,pemerintah,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00439,cek_stok,stok 195/65r15 di pyae berapa,product,BNC-0014,,ambiguous,"[""BNC-0012"", ""BNC-0013"", ""BNC-0014""]",False,True,ambiguous
+official_test,INT-00439,cek_stok,stok 195/65r15 di pyae berapa,branch,BR03,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00457,tanya_diskon,"untuk bengkel langganan, ban irc 120/70-17 rx-01 r dapat potongan berapa persen?",product,BNM-0045,,ambiguous,"[""BNM-0045"", ""BNM-0176""]",False,True,ambiguous
+official_test,INT-00488,tanya_diskon,kak irc nr 80 70/90-17 bisa dikasih harga keluarga?,product,BNM-0028,,ambiguous,"[""BNM-0028"", ""BNM-0149""]",False,True,ambiguous
+official_test,INT-00495,cek_stok,cabang sumber urip 1 masih nyetok gardan 120 ml ga,product,OLI-0026,,ambiguous,"[""OLI-0003"", ""OLI-0008"", ""OLI-0012"", ""OLI-0017"", ""OLI-0021"", ""OLI-0026""]",False,True,ambiguous
+official_test,INT-00515,tanya_diskon,bisa nego ban irc 80/100-17 nf 25,product,BNM-0037,,ambiguous,"[""BNM-0037"", ""BNM-0159""]",False,True,ambiguous
+official_test,INT-00518,tanya_diskon,"mau tanya, untuk bengkel rekanan, kampas rem belakang motor dapat potongan berapa persen?",product,SPM-0003,,ambiguous,"[""SPM-0003"", ""SPM-0004"", ""SPM-0005""]",False,True,ambiguous
+official_test,INT-00565,cek_stok,coba info stok full synthetic 0.8 l ada,product,OLI-0009,,ambiguous,"[""OLI-0004"", ""OLI-0009"", ""OLI-0013"", ""OLI-0018"", ""OLI-0022"", ""OLI-0027""]",False,True,ambiguous
+official_test,INT-00568,tanya_diskon,ada diskon untuk 195/65r15,product,BNC-0012,,ambiguous,"[""BNC-0012"", ""BNC-0013"", ""BNC-0014""]",False,True,ambiguous
+official_test,INT-00604,tanya_diskon,kak roller set motor bisa dikasih harga bengkel rekanan?,product,SPM-0015,,ambiguous,"[""SPM-0014"", ""SPM-0015"", ""SPM-0016""]",False,True,ambiguous
+official_test,INT-00650,tanya_diskon,"mau tanya, semi sintetis 4 l bisa dikasih harga keluarga",product,OLI-0045,,ambiguous,"[""OLI-0040"", ""OLI-0045""]",False,True,ambiguous
+official_test,INT-00671,lainnya,tolong info ganti oli sekalian pasang brp lama,product,,SRV-0006,resolved,"[""SRV-0006""]",False,False,unexpected_candidate
+official_test,INT-00680,cek_stok,kak stok busi motor di padang kerta berapa,product,SPM-0009,,ambiguous,"[""SPM-0008"", ""SPM-0009"", ""SPM-0010"", ""SPM-0011""]",False,True,ambiguous
+official_test,INT-00748,tanya_diskon,aki mobil 12v 60ah bisa dikasih harga kleuarga?,customer_type,keluarga,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00766,tanya_diskon,"coba info kalau instansi pemerintah, diskon busi mootr federal parts berapa?",product,SPM-0008,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00775,tanya_diskon,"mau tanya, kampas kopling set motor bisa dikasih harga pelanggan umum?",product,SPM-0036,,ambiguous,"[""SPM-0035"", ""SPM-0036""]",False,True,ambiguous
+official_test,INT-00814,tanya_harga,"mau tanya, bebek/sport 1 l berapaan kak",product,OLI-0016,,ambiguous,"[""OLI-0007"", ""OLI-0011"", ""OLI-0016"", ""OLI-0020"", ""OLI-0025""]",False,True,ambiguous
+official_test,INT-00864,tanya_harga,biaya cat iplok pelek di cabang 3 berapa?,product,SRV-0019,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00934,cek_stok,"mau tanya, di cabang padang ketra ada ban 90/80-17 sport xr evo tubeless ga",branch,BR01,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00944,tanya_harga,coba info minta harga diesel 6 l,product,OLI-0037,,ambiguous,"[""OLI-0030"", ""OLI-0033"", ""OLI-0037"", ""OLI-0042""]",False,True,ambiguous
+official_test,INT-00957,cek_stok,"permisi, cabang cabang 2 masih nyetok nr 80 70/90-17 ga?",product,BNM-0149,,ambiguous,"[""BNM-0028"", ""BNM-0149""]",False,True,ambiguous
+official_test,INT-00966,cek_stok,coba info stok matic 0.8 l di jalan nenas berapa,product,OLI-0046,,ambiguous,"[""OLI-0001"", ""OLI-0005"", ""OLI-0014"", ""OLI-0023"", ""OLI-0024"", ""OLI-0046""]",False,True,ambiguous
+official_test,INT-00969,tanya_diskon,ban irc 120/70-17 rx-01 r bisa dikasih harga instansi pemerintah?,product,BNM-0045,,ambiguous,"[""BNM-0045"", ""BNM-0176""]",False,True,ambiguous
+official_test,INT-00982,tanya_harga,tarif ongkos tune up omtor sekarang brp kak,product,SRV-0007,,not_found,[],False,False,wrong_or_missing
+official_test,INT-00998,tanya_diskon,bisa nego irc nr 83 90/09-14 tubeless?,product,BNM-0128,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01067,tanya_harga,ongkos jasa tambal ban biasa press berpaa ya?,customer_type,,umum,resolved,"[""umum""]",False,False,unexpected_candidate
+official_test,INT-01089,tanya_diskon,"untuk keluarga, ban irc 100/08-14 reborn nr 87 dapat potongan berapa persen?",product,BNM-0135,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01099,cek_stok,"mau tanya, cabang cabang 1 masih nyetok 90/90-14 gs 45g a?",product,BNM-0014,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01104,tanya_diskon,kak federa loil matic 0.8 l bisa dikasih harga keluarga?,product,OLI-0005,,ambiguous,"[""OLI-0001"", ""OLI-0005"", ""OLI-0014"", ""OLI-0023"", ""OLI-0024"", ""OLI-0046""]",False,True,ambiguous
+official_test,INT-01129,cek_stok,"mau tanya, cabang cabang 3 masih nyetok ban irc 801/00-17 nf 25 ga?",product,BNM-0037,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01151,tanya_diskon,kak boleh kurang ga mienral 1 l,product,OLI-0038,OLI-0047,resolved,"[""OLI-0047""]",False,False,wrong_or_missing
+official_test,INT-01163,cek_stok,"permisi, di nenas ada matic 0.8 l ga",product,OLI-0005,,ambiguous,"[""OLI-0001"", ""OLI-0005"", ""OLI-0014"", ""OLI-0023"", ""OLI-0024"", ""OLI-0046""]",False,True,ambiguous
+official_test,INT-01164,cek_stok,"mau tanya, stok water pum pmobil di sumber urip 3 berapa",product,SPC-0019,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01183,tanya_harga,price list 80/90-41 nf 66,product,BNM-0120,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01201,tanya_diskon,mineral 1 l bisa dikasih harga pelanggan umum?,product,OLI-0028,,ambiguous,"[""OLI-0028"", ""OLI-0031"", ""OLI-0034"", ""OLI-0038"", ""OLI-0043""]",False,True,ambiguous
+official_test,INT-01232,tanya_diskon,gardan 120 ml bisa dikasih harga bengkel rekanan,product,OLI-0021,,ambiguous,"[""OLI-0003"", ""OLI-0008"", ""OLI-0012"", ""OLI-0017"", ""OLI-0021"", ""OLI-0026""]",False,True,ambiguous
+official_test,INT-01244,cek_stok,"Permisi, cabang jalan nenas masih nyetok ban irc 100/80-17 rx-01 f ga?",product,BNM-0168,,ambiguous,"[""BNM-0041"", ""BNM-0168""]",False,True,ambiguous
+official_test,INT-01278,cek_stok,stok 215/65r16 di cabang padang kerta berapa,product,BNC-0024,,ambiguous,"[""BNC-0022"", ""BNC-0023"", ""BNC-0024""]",False,True,ambiguous
+official_test,INT-01311,tanya_diskon,"untuk bengkel rekanan, gs 54 300-18 dapat potongan berapa persen?",product,BNM-0086,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01391,tanya_diskon,"untuk instansi pemerintah, irc nr 80 80/90-17 dapat potonga nberapa persen?",product,BNM-0158,,ambiguous,"[""BNM-0035"", ""BNM-0158""]",False,True,ambiguous
+official_test,INT-01401,tanya_diskon,"untuk bengkel langganan, 185/70r14 dapat potongan berapa persen?",product,BNC-0006,,ambiguous,"[""BNC-0005"", ""BNC-0006"", ""BNC-0007""]",False,True,ambiguous
+official_test,INT-01419,tanya_harga,kak harg arv 300-10 brp,product,BNM-0053,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01426,cek_stok,"permisi, di pdg kerta ada air aki 1 lg a",product,LNY-0011,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01467,cek_stok,ka cabang cabang 3 masih nyetok irc nr 80 80/90-17 ga,product,BNM-0158,,ambiguous,"[""BNM-0035"", ""BNM-0158""]",False,True,ambiguous
+official_test,INT-01468,tanya_diskon,coba info bisa nego ban irc 275-18 fn 25?,product,BNM-0078,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01527,cek_stok,tolong cek cabang jalan nenas masih nyetok diesel 6 l ga?,product,OLI-0037,,ambiguous,"[""OLI-0030"", ""OLI-0033"", ""OLI-0037"", ""OLI-0042""]",False,True,ambiguous
+official_test,INT-01530,tanya_harga,"permisi, aki mobil 12v 55ah harganya berapa ya",product,AKI-0008,,ambiguous,"[""AKI-0008"", ""AKI-0011""]",False,True,ambiguous
+official_test,INT-01532,cek_stok,"mau tanya, cabang pdg kerat masih nyetok irc reborn nr 87 90/80-14 tubeless ga?",branch,BR01,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01551,tanya_diskon,"untuk keluarga, 225/65r17 dapat potongan berapa persen?",product,BNC-0025,,ambiguous,"[""BNC-0025"", ""BNC-0026""]",False,True,ambiguous
+official_test,INT-01560,tanya_diskon,"Untuk instansi pemerintah, 175/65r14 dapat potongan berapa persen?",product,BNC-0001,,ambiguous,"[""BNC-0001"", ""BNC-0002"", ""BNC-0003"", ""BNC-0004""]",False,True,ambiguous
+official_test,INT-01634,tanya_diskon,kampas rem belakang aftermarket bisa diskon berapa?,product,SPM-0005,,ambiguous,"[""SPC-0002"", ""SPM-0005""]",False,True,ambiguous
+official_test,INT-01663,cek_stok,"cabang jalan nenasm asih nyetok ban dalam rim 17 (300/325-17 (90/90, 80/100, 100/70-17)) ga?",branch,BR02,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01690,tanya_harga,ongkos tambal ban biasa press berapa ya,customer_type,,umum,resolved,"[""umum""]",False,False,unexpected_candidate
+official_test,INT-01698,cek_stok,"permisi, full synthetic 0.8 l ada ngga ka",product,OLI-0013,,ambiguous,"[""OLI-0004"", ""OLI-0009"", ""OLI-0013"", ""OLI-0018"", ""OLI-0022"", ""OLI-0027""]",False,True,ambiguous
+official_test,INT-01728,cek_stok,"mau tanya, stok kabel speedometer motor di jl nenas berapa",product,SPM-0044,,ambiguous,"[""SPM-0042"", ""SPM-0043"", ""SPM-0044""]",False,True,ambiguous
+official_test,INT-01755,tanya_diskon,potongan harga aki mtoor 12v 5ah ada ga,product,AKI-0002,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01768,tanya_diskon,aki motor 12v 3.5ah bisa dikasih harga pelanggan umum?,product,AKI-0005,,ambiguous,"[""AKI-0001"", ""AKI-0003"", ""AKI-0005""]",False,True,ambiguous
+official_test,INT-01805,cek_stok,"mau tanya, 70/80-17 rebonr nr 87 ada ngga kak",product,BNM-0021,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01833,tanya_diskon,"Untuk instansi pemerintah, lampu sein motor dapat potongan brp persen?",product,SPM-0022,,ambiguous,"[""SPM-0022"", ""SPM-0023""]",False,True,ambiguous
+official_test,INT-01895,cek_stok,"permisi, cabang cabang 1 masih nyetok 80/80-14 nr 82 ga",product,BNM-0004,,ambiguous,"[""BNM-0004"", ""BNM-0116""]",False,True,ambiguous
+official_test,INT-01990,lainnya,jl nena sbuka sampai jam berapa,branch,BR02,,not_found,[],False,False,wrong_or_missing
+official_test,INT-01997,cek_stok,stok 205/65r15 di pd gkerta brp,product,BNC-0015,,ambiguous,"[""BNC-0015"", ""BNC-0016""]",False,True,ambiguous
+official_test,INT-01997,cek_stok,stok 205/65r15 di pd gkerta brp,branch,BR01,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02029,cek_stok,tolong cek mineral 1 l maish ada di cabang 3?,product,OLI-0031,,ambiguous,"[""OLI-0028"", ""OLI-0031"", ""OLI-0034"", ""OLI-0038"", ""OLI-0043""]",False,True,ambiguous
+official_test,INT-02032,tanya_harga,"permisi, info harga nr 25 100/90-17 dong",product,BNM-0169,,ambiguous,"[""BNM-0043"", ""BNM-0169""]",False,True,ambiguous
+official_test,INT-02091,cek_stok,cabang pk masih nyetok matic 1 l ga?,product,OLI-0006,,ambiguous,"[""OLI-0002"", ""OLI-0006"", ""OLI-0010"", ""OLI-0015"", ""OLI-0019""]",False,True,ambiguous
+official_test,INT-02132,tanya_diskon,"untuk instansi pemerintah, matic 1 l dapat potongan berapa persen?",product,OLI-0010,,ambiguous,"[""OLI-0002"", ""OLI-0006"", ""OLI-0010"", ""OLI-0015"", ""OLI-0019""]",False,True,ambiguous
+official_test,INT-02154,tanya_diskon,"untuk pelanggan umum, matic 0.8 l dapat potongan berapa persen?",product,OLI-0001,,ambiguous,"[""OLI-0001"", ""OLI-0005"", ""OLI-0014"", ""OLI-0023"", ""OLI-0024"", ""OLI-0046""]",False,True,ambiguous
+official_test,INT-02181,tanya_diskon,"kak untukk eluarga, oli total quartz mineral 1 l dapat potongan berapa persen?",customer_type,keluarga,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02308,cek_stok,"permisi, fdr spotr mp27 90/80-14 ready ga?",product,BNM-0213,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02340,tanya_harga,"mau tanya, ongkos ongkos pasang ban ular motor berapa ya?",product,SRV-0001,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02354,tanya_harga,"info harga ban dalam irc rim 18 (3253/50/400/410-18 (90/100, 100/90-18)) dong",product,BNM-0204,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02380,tanya_harga,tarif biaya tambal ban biasa press sekarang brp kak,customer_type,,umum,resolved,"[""umum""]",False,False,unexpected_candidate
+official_test,INT-02383,tanya_diskon,"tolong cek kalau keluarga, diskon filter udaram obil berapa?",product,SPC-0007,SRV-0006,resolved,"[""SRV-0006""]",False,False,wrong_or_missing
+official_test,INT-02425,tanya_harga,brp dunlop 625/65r17?,product,BNC-0029,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02439,tanya_harga,HARGA KAMPAS REM BELAKANG MOTOR DI PK BERAPA,product,SPM-0005,,ambiguous,"[""SPM-0003"", ""SPM-0004"", ""SPM-0005""]",False,True,ambiguous
+official_test,INT-02464,tanya_diskon,"untuk pelanggan umum, aki motor 12v 3.5ah dapat potongan berapa persen?",product,AKI-0001,,ambiguous,"[""AKI-0001"", ""AKI-0003"", ""AKI-0005""]",False,True,ambiguous
+official_test,INT-02469,cek_stok,stok ban 120/70-14 sct-007 tubeless di sumberu rip 1 berapa,branch,BR01,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02477,cek_stok,tolong cek cabang padang kerta masih nyetok 225/65r17 ga?,product,BNC-0025,,ambiguous,"[""BNC-0025"", ""BNC-0026""]",False,True,ambiguous
+official_test,INT-02481,cek_stok,stok irc nr 602 75-17 ada?,product,BNM-0066,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02488,cek_stok,"permisi, 110/70-17 rx-01 f kosong ga di cabang paye",product,BNM-0044,,ambiguous,"[""BNM-0044"", ""BNM-0172""]",False,True,ambiguous
+official_test,INT-02533,tanya_harga,coba info biaya ongkos ganti v-belt di cabagn 1 berapa?,branch,BR01,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02539,cek_stok,"permisi, stok irc nr 80 70/90-17 di cabang paye berapa",product,BNM-0149,,ambiguous,"[""BNM-0028"", ""BNM-0149""]",False,True,ambiguous
+official_test,INT-02597,cek_stok,stok irc nr 73 70/90-17 di caban g1 berapa,branch,BR01,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02617,tanya_harga,gardan 120 ml berapaan kak,product,OLI-0017,,ambiguous,"[""OLI-0003"", ""OLI-0008"", ""OLI-0012"", ""OLI-0017"", ""OLI-0021"", ""OLI-0026""]",False,True,ambiguous
+official_test,INT-02642,tanya_harga,harga cat pilo kpelek sekarang,product,SRV-0019,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02643,tanya_diskon,diskon karet fotostep motor federal parts berapa persen,product,SPM-0037,ACC-0008,resolved,"[""ACC-0008""]",False,False,wrong_or_missing
+official_test,INT-02647,tanya_diskon,"permisi, untuk keluarga, biaya tambal ban biasa press dapat potongan berapa persen",customer_type,keluarga,,ambiguous,"[""keluarga"", ""umum""]",False,True,ambiguous
+official_test,INT-02663,tanya_diskon,coba info aki motor 12v 5ah bisa dikasih harga pelanggan umum?,product,AKI-0006,,ambiguous,"[""AKI-0002"", ""AKI-0004"", ""AKI-0006""]",False,True,ambiguous
+official_test,INT-02669,cek_stok,110/70-17 rx0-1 f ready ga?,product,BNM-0172,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02678,tanya_diskon,filter udara mobil bisa dikasih harga bengkel langganan?,product,SPC-0007,,ambiguous,"[""SPC-0006"", ""SPC-0007""]",False,True,ambiguous
+official_test,INT-02679,cek_stok,coba info di cabang 3 ada aki motor 12v 5ah ga,product,AKI-0004,,ambiguous,"[""AKI-0002"", ""AKI-0004"", ""AKI-0006""]",False,True,ambiguous
+official_test,INT-02693,cek_stok,tolong cek available roller set federa lparts?,product,SPM-0014,SRV-0015,resolved,"[""SRV-0015""]",False,False,wrong_or_missing
+official_test,INT-02708,tanya_harga,kak dunlop 250/55r16 berapaan kak?,product,BNC-0019,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02763,cek_stok,kak stok ban irc 70/90-14 nf 59 di caban g2 berapa,branch,BR02,,not_found,[],False,False,wrong_or_missing
+official_test,INT-02797,cek_stok,stok aki motor 12v 5ah di sumber urip 2 brp,product,AKI-0002,,ambiguous,"[""AKI-0002"", ""AKI-0004"", ""AKI-0006""]",False,True,ambiguous
+official_test,INT-02817,tanya_harga,tarif jasa tambal ban biasa press sekarang brpk ak,customer_type,,umum,resolved,"[""umum""]",False,False,unexpected_candidate
+official_test,INT-02822,lainnya,eh tambal ban bisa ga,product,,SRV-0020,resolved,"[""SRV-0020""]",False,False,unexpected_candidate
+grouped_test,INT-00002,lainnya,tambal ban bisa ga,product,,SRV-0020,resolved,"[""SRV-0020""]",False,False,unexpected_candidate
+grouped_test,INT-00008,cek_stok,kak cek stok 185/65r15 di nenas,product,BNC-0010,,ambiguous,"[""BNC-0008"", ""BNC-0009"", ""BNC-0010"", ""BNC-0011"", ""BNC-0039""]",False,True,ambiguous
+grouped_test,INT-00025,cek_stok,"permisi, cek stok aki motor 12v 3.5ah di jl nenas",product,AKI-0003,,ambiguous,"[""AKI-0001"", ""AKI-0003"", ""AKI-0005""]",False,True,ambiguous
+grouped_test,INT-00038,cek_stok,"mau tanya, ban mobil hankook kinergy eco2 185/651r5 masih ada di jln nenas?",product,BNC-0039,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-00039,tanya_harga,90/100-16 gp 2 2harga satuannya berapa,product,BNM-0019,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-00100,cek_stok,coba info cek stok ir cexato nr 88 150/60-17 di sumber urip 2,product,BNM-0181,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-00112,lainnya,jam operasionalp aye,branch,BR03,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-00115,cek_stok,"mau tanya, 175/65r14 masih ada di sumber urip 2?",product,BNC-0003,,ambiguous,"[""BNC-0001"", ""BNC-0002"", ""BNC-0003"", ""BNC-0004""]",False,True,ambiguous
+grouped_test,INT-00123,cek_stok,"permisi, cek stok fan belt mobil di cabang jalan nenas",product,SPC-0015,,ambiguous,"[""SPC-0014"", ""SPC-0015""]",False,True,ambiguous
+grouped_test,INT-00140,tanya_harga,harga ongkos paasng pentil di cabang jalan nenas berapa,product,SRV-0013,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-00145,cek_stok,908/0-17 sport xr evo masih ada di cabang 1?,product,BNM-0208,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-00302,tanya_harga,tolong cek aki mobil 12v 55ah berapaan kak?,product,AKI-0011,,ambiguous,"[""AKI-0008"", ""AKI-0011""]",False,True,ambiguous
+grouped_test,INT-00375,cek_stok,"mau tanya, cek stok selang radiator ombil di cabang 3",product,SPC-0017,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-00395,cek_stok,"mau tanya, cek stok gardan 120 ml di pdg kerta",product,OLI-0017,,ambiguous,"[""OLI-0003"", ""OLI-0008"", ""OLI-0012"", ""OLI-0017"", ""OLI-0021"", ""OLI-0026""]",False,True,ambiguous
+grouped_test,INT-00399,cek_stok,cek stok irc nf 25 80/100-17 di cabang jalan nenas,product,BNM-0037,,ambiguous,"[""BNM-0037"", ""BNM-0159""]",False,True,ambiguous
+grouped_test,INT-00400,cek_stok,coba info ban dalam motor 275-14 masih ada di ennas?,branch,BR02,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-00498,tanya_diskon,"permisi, harga khusus keluarga untuk kabel speedometer motor brp",product,SPM-0043,,ambiguous,"[""SPM-0042"", ""SPM-0043"", ""SPM-0044""]",False,True,ambiguous
+grouped_test,INT-00535,tanya_harga,"permisi, 70/90-17 nr 80 brpan ka?",product,BNM-0149,,ambiguous,"[""BNM-0028"", ""BNM-0149""]",False,True,ambiguous
+grouped_test,INT-00578,tanya_harga,"mau tanya, 265/65r17 harga satuannyab erapa",product,BNC-0030,,ambiguous,"[""BNC-0027"", ""BNC-0028"", ""BNC-0029"", ""BNC-0030""]",False,True,ambiguous
+grouped_test,INT-00591,lainnya,coba tanya tambal ban bisa ga,product,,SRV-0020,resolved,"[""SRV-0020""]",False,False,unexpected_candidate
+grouped_test,INT-00614,tanya_harga,coba info busi motor harga satuannya berapa,product,SPM-0010,,ambiguous,"[""SPM-0008"", ""SPM-0009"", ""SPM-0010"", ""SPM-0011""]",False,True,ambiguous
+grouped_test,INT-00615,tanya_diskon,"permisi, harga khusus dinas untuk kampas rem depan motor brp",product,SPM-0002,,ambiguous,"[""SPM-0001"", ""SPM-0002""]",False,True,ambiguous
+grouped_test,INT-00640,tanya_harga,kak pro synthteic 0.8 l berapaan kak?,product,OLI-0050,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-00662,tanya_diskon,coba info harga khusus bengkel rekanan untuk fdr psort xr evo 100/80-17 berapa,product,BNM-0209,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-00685,cek_stok,"permisi, full synthetic 0.8 l masih ada di sumber urip 1?",product,OLI-0009,,ambiguous,"[""OLI-0004"", ""OLI-0009"", ""OLI-0013"", ""OLI-0018"", ""OLI-0022"", ""OLI-0027""]",False,True,ambiguous
+grouped_test,INT-00723,tanya_harga,coba info harga ongkos kuras di submer urip 2 berapa,branch,BR02,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-00772,cek_stok,coba info filter oli mobil masih ada di pk?,product,SPC-0003,,ambiguous,"[""SPC-0003"", ""SPC-0004"", ""SPC-0005""]",False,True,ambiguous
+grouped_test,INT-00814,tanya_harga,"mau tanya, bebek/sport 1 l berapaan kak",product,OLI-0016,,ambiguous,"[""OLI-0007"", ""OLI-0011"", ""OLI-0016"", ""OLI-0020"", ""OLI-0025""]",False,True,ambiguous
+grouped_test,INT-00897,tanya_diskon,harga khusus keluarga untukn r 82 80/80-14 berapa,product,BNM-0116,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-00924,tanya_harga,ban dalam rim 14 (70/90-41) berapaan kak?,product,BNM-0182,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-00938,cek_stok,coba info 205/55r16 masih ada di pdg kerta?,product,BNC-0019,,ambiguous,"[""BNC-0017"", ""BNC-0018"", ""BNC-0019""]",False,True,ambiguous
+grouped_test,INT-01026,tanya_diskon,harga khusus dinas untuk 215/60r16 berapa,product,BNC-0020,,ambiguous,"[""BNC-0020"", ""BNC-0021""]",False,True,ambiguous
+grouped_test,INT-01061,cek_stok,kak ss 560 010/80-14 masih ada di pk?,product,BNM-0016,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-01070,cek_stok,195/65r15 masih ada di pdg kerta?,product,BNC-0014,,ambiguous,"[""BNC-0012"", ""BNC-0013"", ""BNC-0014""]",False,True,ambiguous
+grouped_test,INT-01106,cek_stok,"mau tanya, cek stok karet footstep motor di cabang 3",product,SPM-0040,,ambiguous,"[""SPM-0037"", ""SPM-0038"", ""SPM-0039"", ""SPM-0040""]",False,True,ambiguous
+grouped_test,INT-01198,cek_stok,cek stok 265/65r17 di sumber urip 1,product,BNC-0030,,ambiguous,"[""BNC-0027"", ""BNC-0028"", ""BNC-0029"", ""BNC-0030""]",False,True,ambiguous
+grouped_test,INT-01243,cek_stok,"mau tanya, gardan 120 ml masih ada di nenas",product,OLI-0021,,ambiguous,"[""OLI-0003"", ""OLI-0008"", ""OLI-0012"", ""OLI-0017"", ""OLI-0021"", ""OLI-0026""]",False,True,ambiguous
+grouped_test,INT-01290,tanya_harga,185/65r15 berapaan kak?,product,BNC-0039,,ambiguous,"[""BNC-0008"", ""BNC-0009"", ""BNC-0010"", ""BNC-0011"", ""BNC-0039""]",False,True,ambiguous
+grouped_test,INT-01427,cek_stok,Cek stok 195r15c di jln nenas,product,BNC-0032,,ambiguous,"[""BNC-0032"", ""BNC-0033""]",False,True,ambiguous
+grouped_test,INT-01452,tanya_diskon,coba info harga khusus dinas untuk 100/70-14 nr 82 brp,product,BNM-0015,,ambiguous,"[""BNM-0015"", ""BNM-0132""]",False,True,ambiguous
+grouped_test,INT-01463,cek_stok,ban irc 100/80-17 rx-01 f masih ada di cabang 3?,product,BNM-0041,,ambiguous,"[""BNM-0041"", ""BNM-0168""]",False,True,ambiguous
+grouped_test,INT-01521,cek_stok,cek stok ban irc 300-17 nr 25 d icabang 1,branch,BR01,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-01524,tanya_harga,"permisi, irc nr 80 70/90-17b erapaan kak?",product,BNM-0028,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-01597,cek_stok,full ysnthetic 0.8 l masih ada di cabang paye?,product,OLI-0027,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-01600,tanya_harga,irc gp 21 701/00-19 berapaan kak?,product,BNM-0051,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-01608,cek_stok,"permisi, kabel kopling motor masih ada di sumber urip 3?",product,SPM-0028,,ambiguous,"[""SPM-0026"", ""SPM-0027"", ""SPM-0028""]",False,True,ambiguous
+grouped_test,INT-01610,cek_stok,coba info cek stok fan belt mobil di cabang 2,product,SPC-0014,,ambiguous,"[""SPC-0014"", ""SPC-0015""]",False,True,ambiguous
+grouped_test,INT-01709,tanya_harga,coba info roller set motor berapaan kak?,product,SPM-0016,,ambiguous,"[""SPM-0014"", ""SPM-0015"", ""SPM-0016""]",False,True,ambiguous
+grouped_test,INT-01845,tanya_diskon,tolong cek harga khusus keluarga untuk roller set aftermarekt berapa,product,SPM-0016,SRV-0015,resolved,"[""SRV-0015""]",False,False,wrong_or_missing
+grouped_test,INT-01915,cek_stok,tolong cek irc gp 21 70/010-19 tubetype masih ada di paye?,product,BNM-0051,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-01923,tanya_harga,karet footstep motor harga satuannya brp,product,SPM-0037,,ambiguous,"[""SPM-0037"", ""SPM-0038"", ""SPM-0039"", ""SPM-0040""]",False,True,ambiguous
+grouped_test,INT-01979,tanya_harga,tolong cek hargay tx7l-bs di paye berapa,product,AKI-0018,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-01987,tanya_diskon,"mau tanya, harga khusus keluarga untuk roller set motor berapa",product,SPM-0014,,ambiguous,"[""SPM-0014"", ""SPM-0015"", ""SPM-0016""]",False,True,ambiguous
+grouped_test,INT-01998,tanya_harga,harga kabel gas motor di cabang padang kerta berapa,product,SPM-0025,,ambiguous,"[""SPM-0024"", ""SPM-0025""]",False,True,ambiguous
+grouped_test,INT-02029,cek_stok,tolong cek mineral 1 l maish ada di cabang 3?,product,OLI-0031,,ambiguous,"[""OLI-0028"", ""OLI-0031"", ""OLI-0034"", ""OLI-0038"", ""OLI-0043""]",False,True,ambiguous
+grouped_test,INT-02034,tanya_harga,"mau tanya, bebek/sport 1 l harga satuannya berapa",product,OLI-0016,,ambiguous,"[""OLI-0007"", ""OLI-0011"", ""OLI-0016"", ""OLI-0020"", ""OLI-0025""]",False,True,ambiguous
+grouped_test,INT-02051,tanya_diskon,"mau tanya, harga khusus keluarga untuk kampas rem belakang mobil berapa",product,SPC-0001,,ambiguous,"[""SPC-0001"", ""SPC-0002""]",False,True,ambiguous
+grouped_test,INT-02168,lainnya,tolong info tambal ban bsia ga,product,,SRV-0020,resolved,"[""SRV-0020""]",False,False,unexpected_candidate
+grouped_test,INT-02212,tanya_harga,"coba info harga ban dalma irc rim 17 (100/90, 110/80, 120/70-17) di pk berapa",product,BNM-0200,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-02293,lainnya,sumber urip 2b uka jam berapa,branch,BR02,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-02315,tanya_harga,tolong cek harga mineral 1 l di sumber urip 1 breapa,product,OLI-0043,,ambiguous,"[""OLI-0028"", ""OLI-0031"", ""OLI-0034"", ""OLI-0038"", ""OLI-0043""]",False,True,ambiguous
+grouped_test,INT-02339,cek_stok,kak irc nr 25 100/90-17 masih ada di sumber urip 3?,product,BNM-0169,,ambiguous,"[""BNM-0043"", ""BNM-0169""]",False,True,ambiguous
+grouped_test,INT-02358,cek_stok,coba info cek stok aki yuasa mobil 12v 65ah d ipk,branch,BR01,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-02373,tanya_harga,tolong cek karet footstep motor harga satuannya berapa,product,SPM-0038,,ambiguous,"[""SPM-0037"", ""SPM-0038"", ""SPM-0039"", ""SPM-0040""]",False,True,ambiguous
+grouped_test,INT-02432,tanya_diskon,"permisi, harga khusus bengkel langganan untuk roller set motor berapa",product,SPM-0015,,ambiguous,"[""SPM-0014"", ""SPM-0015"", ""SPM-0016""]",False,True,ambiguous
+grouped_test,INT-02439,tanya_harga,HARGA KAMPAS REM BELAKANG MOTOR DI PK BERAPA,product,SPM-0005,,ambiguous,"[""SPM-0003"", ""SPM-0004"", ""SPM-0005""]",False,True,ambiguous
+grouped_test,INT-02487,tanya_harga,"permisi, harga water pump mobil di padang kerta berapa",product,SPC-0020,,ambiguous,"[""SPC-0019"", ""SPC-0020"", ""SPC-0021""]",False,True,ambiguous
+grouped_test,INT-02517,tanya_harga,aki massiv motro 12v 3.5ah berapaan kak?,product,AKI-0005,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-02585,tanya_harga,tolong cek harga kabel gas motor di cabang paye berapa,product,SPM-0024,,ambiguous,"[""SPM-0024"", ""SPM-0025""]",False,True,ambiguous
+grouped_test,INT-02617,tanya_harga,gardan 120 ml berapaan kak,product,OLI-0017,,ambiguous,"[""OLI-0003"", ""OLI-0008"", ""OLI-0012"", ""OLI-0017"", ""OLI-0021"", ""OLI-0026""]",False,True,ambiguous
+grouped_test,INT-02625,cek_stok,kak cek stok bohlam lapmu depan motor di cabang 3,product,SPM-0020,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-02668,tanya_diskon,"permisi, harga khusus keluarga untuk aki motor 12v 3.5ah brp",product,AKI-0001,,ambiguous,"[""AKI-0001"", ""AKI-0003"", ""AKI-0005""]",False,True,ambiguous
+grouped_test,INT-02708,tanya_harga,kak dunlop 250/55r16 berapaan kak?,product,BNC-0019,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-02721,tanya_diskon,Tolong cek harga khusus pelanggan umum untuk kabel gas motor berapa,product,SPM-0025,,ambiguous,"[""SPM-0024"", ""SPM-0025""]",False,True,ambiguous
+grouped_test,INT-02737,cek_stok,cek stok aki mobil 12v 55ah dis umber urip 2,product,AKI-0011,,ambiguous,"[""AKI-0008"", ""AKI-0011""]",False,True,ambiguous
+grouped_test,INT-02737,cek_stok,cek stok aki mobil 12v 55ah dis umber urip 2,branch,BR02,,not_found,[],False,False,wrong_or_missing
+grouped_test,INT-02746,tanya_diskon,coba info harga khusus instansi pemerintah untuk 100/70-14 nr 82 berapa,product,BNM-0015,,ambiguous,"[""BNM-0015"", ""BNM-0132""]",False,True,ambiguous
+grouped_test,INT-02822,lainnya,eh tambal ban bisa ga,product,,SRV-0020,resolved,"[""SRV-0020""]",False,False,unexpected_candidate
+grouped_test,INT-02826,tanya_diskon,"Mau tanya, harga khusus dinas untuk ban irc 80/80-14 nr 82 berapa",product,BNM-0004,,ambiguous,"[""BNM-0004"", ""BNM-0116""]",False,True,ambiguous
+grouped_test,INT-02841,cek_stok,"mau tanya, cek stok irc nr 80 80/90-17 di sumber urip 2",product,BNM-0035,,ambiguous,"[""BNM-0035"", ""BNM-0158""]",False,True,ambiguous

@@ -1,0 +1,447 @@
+product_id,category,selling_price,discount_percentage,data_source
+BNM-0001,Ban motor,192000,12,synthetic
+BNM-0002,Ban motor,192000,12,synthetic
+BNM-0003,Ban motor,205000,12,synthetic
+BNM-0004,Ban motor,222000,12,synthetic
+BNM-0005,Ban motor,222000,12,synthetic
+BNM-0006,Ban motor,222000,12,synthetic
+BNM-0007,Ban motor,222000,12,synthetic
+BNM-0008,Ban motor,270000,12,synthetic
+BNM-0009,Ban motor,275000,12,synthetic
+BNM-0010,Ban motor,272000,12,synthetic
+BNM-0011,Ban motor,272000,12,synthetic
+BNM-0012,Ban motor,272000,12,synthetic
+BNM-0013,Ban motor,290000,12,synthetic
+BNM-0014,Ban motor,300000,12,synthetic
+BNM-0015,Ban motor,285000,12,synthetic
+BNM-0016,Ban motor,285000,12,synthetic
+BNM-0017,Ban motor,218000,12,synthetic
+BNM-0018,Ban motor,265000,12,synthetic
+BNM-0019,Ban motor,362000,12,synthetic
+BNM-0020,Ban motor,200000,12,synthetic
+BNM-0021,Ban motor,228000,12,synthetic
+BNM-0022,Ban motor,228000,12,synthetic
+BNM-0023,Ban motor,228000,12,synthetic
+BNM-0024,Ban motor,228000,12,synthetic
+BNM-0025,Ban motor,228000,12,synthetic
+BNM-0026,Ban motor,228000,12,synthetic
+BNM-0027,Ban motor,228000,12,synthetic
+BNM-0028,Ban motor,228000,12,synthetic
+BNM-0029,Ban motor,272000,12,synthetic
+BNM-0030,Ban motor,272000,12,synthetic
+BNM-0031,Ban motor,272000,12,synthetic
+BNM-0032,Ban motor,272000,12,synthetic
+BNM-0033,Ban motor,272000,12,synthetic
+BNM-0034,Ban motor,272000,12,synthetic
+BNM-0035,Ban motor,272000,12,synthetic
+BNM-0036,Ban motor,275000,12,synthetic
+BNM-0037,Ban motor,275000,12,synthetic
+BNM-0038,Ban motor,355000,12,synthetic
+BNM-0039,Ban motor,355000,12,synthetic
+BNM-0040,Ban motor,385000,12,synthetic
+BNM-0041,Ban motor,385000,12,synthetic
+BNM-0042,Ban motor,405000,12,synthetic
+BNM-0043,Ban motor,405000,12,synthetic
+BNM-0044,Ban motor,418000,12,synthetic
+BNM-0045,Ban motor,480000,12,synthetic
+BNM-0046,Ban motor,298000,12,synthetic
+BNM-0047,Ban motor,385000,12,synthetic
+BNM-0048,Ban motor,385000,12,synthetic
+BNM-0049,Ban motor,440000,12,synthetic
+BNM-0050,Ban motor,440000,12,synthetic
+BNM-0051,Ban motor,280000,12,synthetic
+BNM-0052,Ban motor,185000,12,synthetic
+BNM-0053,Ban motor,185000,12,synthetic
+BNM-0054,Ban motor,218000,12,synthetic
+BNM-0055,Ban motor,218000,12,synthetic
+BNM-0056,Ban motor,185000,12,synthetic
+BNM-0057,Ban motor,185000,12,synthetic
+BNM-0058,Ban motor,223000,12,synthetic
+BNM-0059,Ban motor,223000,12,synthetic
+BNM-0060,Ban motor,223000,12,synthetic
+BNM-0061,Ban motor,223000,12,synthetic
+BNM-0062,Ban motor,223000,12,synthetic
+BNM-0063,Ban motor,240000,12,synthetic
+BNM-0064,Ban motor,245000,12,synthetic
+BNM-0065,Ban motor,272000,12,synthetic
+BNM-0066,Ban motor,272000,12,synthetic
+BNM-0067,Ban motor,272000,12,synthetic
+BNM-0068,Ban motor,272000,12,synthetic
+BNM-0069,Ban motor,290000,12,synthetic
+BNM-0070,Ban motor,295000,12,synthetic
+BNM-0071,Ban motor,338000,12,synthetic
+BNM-0072,Ban motor,338000,12,synthetic
+BNM-0073,Ban motor,355000,12,synthetic
+BNM-0074,Ban motor,355000,12,synthetic
+BNM-0075,Ban motor,240000,12,synthetic
+BNM-0076,Ban motor,240000,12,synthetic
+BNM-0077,Ban motor,280000,12,synthetic
+BNM-0078,Ban motor,295000,12,synthetic
+BNM-0079,Ban motor,295000,12,synthetic
+BNM-0080,Ban motor,295000,12,synthetic
+BNM-0081,Ban motor,315000,12,synthetic
+BNM-0082,Ban motor,320000,12,synthetic
+BNM-0083,Ban motor,352000,12,synthetic
+BNM-0084,Ban motor,352000,12,synthetic
+BNM-0085,Ban motor,365000,12,synthetic
+BNM-0086,Ban motor,370000,12,synthetic
+BNM-0087,Ban motor,405000,12,synthetic
+BNM-0088,Ban motor,470000,12,synthetic
+BNM-0089,Ban motor,515000,12,synthetic
+BNM-0090,Ban motor,330000,12,synthetic
+BNM-0091,Ban motor,360000,12,synthetic
+BNM-0092,Ban motor,355000,12,synthetic
+BNM-0093,Ban motor,322000,12,synthetic
+BNM-0094,Ban motor,315000,12,synthetic
+BNM-0095,Ban motor,325000,12,synthetic
+BNM-0096,Ban motor,325000,12,synthetic
+BNM-0097,Ban motor,320000,12,synthetic
+BNM-0098,Ban motor,345000,12,synthetic
+BNM-0099,Ban motor,380000,12,synthetic
+BNM-0100,Ban motor,390000,12,synthetic
+BNM-0101,Ban motor,380000,12,synthetic
+BNM-0102,Ban motor,370000,12,synthetic
+BNM-0103,Ban motor,445000,12,synthetic
+BNM-0104,Ban motor,370000,12,synthetic
+BNM-0105,Ban motor,375000,12,synthetic
+BNM-0106,Ban motor,375000,12,synthetic
+BNM-0107,Ban motor,430000,12,synthetic
+BNM-0108,Ban motor,465000,12,synthetic
+BNM-0109,Ban motor,472000,12,synthetic
+BNM-0110,Ban motor,472000,12,synthetic
+BNM-0111,Ban motor,472000,12,synthetic
+BNM-0112,Ban motor,580000,12,synthetic
+BNM-0113,Ban motor,228000,12,synthetic
+BNM-0114,Ban motor,228000,12,synthetic
+BNM-0115,Ban motor,228000,12,synthetic
+BNM-0116,Ban motor,272000,12,synthetic
+BNM-0117,Ban motor,272000,12,synthetic
+BNM-0118,Ban motor,295000,12,synthetic
+BNM-0119,Ban motor,295000,12,synthetic
+BNM-0120,Ban motor,295000,12,synthetic
+BNM-0121,Ban motor,295000,12,synthetic
+BNM-0122,Ban motor,300000,12,synthetic
+BNM-0123,Ban motor,330000,12,synthetic
+BNM-0124,Ban motor,330000,12,synthetic
+BNM-0125,Ban motor,330000,12,synthetic
+BNM-0126,Ban motor,330000,12,synthetic
+BNM-0127,Ban motor,330000,12,synthetic
+BNM-0128,Ban motor,330000,12,synthetic
+BNM-0129,Ban motor,330000,12,synthetic
+BNM-0130,Ban motor,335000,12,synthetic
+BNM-0131,Ban motor,378000,12,synthetic
+BNM-0132,Ban motor,378000,12,synthetic
+BNM-0133,Ban motor,378000,12,synthetic
+BNM-0134,Ban motor,378000,12,synthetic
+BNM-0135,Ban motor,378000,12,synthetic
+BNM-0136,Ban motor,378000,12,synthetic
+BNM-0137,Ban motor,425000,12,synthetic
+BNM-0138,Ban motor,425000,12,synthetic
+BNM-0139,Ban motor,425000,12,synthetic
+BNM-0140,Ban motor,425000,12,synthetic
+BNM-0141,Ban motor,465000,12,synthetic
+BNM-0142,Ban motor,580000,12,synthetic
+BNM-0143,Ban motor,270000,12,synthetic
+BNM-0144,Ban motor,270000,12,synthetic
+BNM-0145,Ban motor,270000,12,synthetic
+BNM-0146,Ban motor,270000,12,synthetic
+BNM-0147,Ban motor,270000,12,synthetic
+BNM-0148,Ban motor,270000,12,synthetic
+BNM-0149,Ban motor,270000,12,synthetic
+BNM-0150,Ban motor,330000,12,synthetic
+BNM-0151,Ban motor,335000,12,synthetic
+BNM-0152,Ban motor,335000,12,synthetic
+BNM-0153,Ban motor,335000,12,synthetic
+BNM-0154,Ban motor,335000,12,synthetic
+BNM-0155,Ban motor,335000,12,synthetic
+BNM-0156,Ban motor,335000,12,synthetic
+BNM-0157,Ban motor,335000,12,synthetic
+BNM-0158,Ban motor,335000,12,synthetic
+BNM-0159,Ban motor,340000,12,synthetic
+BNM-0160,Ban motor,390000,12,synthetic
+BNM-0161,Ban motor,390000,12,synthetic
+BNM-0162,Ban motor,390000,12,synthetic
+BNM-0163,Ban motor,390000,12,synthetic
+BNM-0164,Ban motor,388000,12,synthetic
+BNM-0165,Ban motor,388000,12,synthetic
+BNM-0166,Ban motor,465000,12,synthetic
+BNM-0167,Ban motor,465000,12,synthetic
+BNM-0168,Ban motor,465000,12,synthetic
+BNM-0169,Ban motor,470000,12,synthetic
+BNM-0170,Ban motor,532000,12,synthetic
+BNM-0171,Ban motor,532000,12,synthetic
+BNM-0172,Ban motor,532000,12,synthetic
+BNM-0173,Ban motor,565000,12,synthetic
+BNM-0174,Ban motor,565000,12,synthetic
+BNM-0175,Ban motor,565000,12,synthetic
+BNM-0176,Ban motor,565000,12,synthetic
+BNM-0177,Ban motor,695000,12,synthetic
+BNM-0178,Ban motor,695000,12,synthetic
+BNM-0179,Ban motor,725000,12,synthetic
+BNM-0180,Ban motor,725000,12,synthetic
+BNM-0181,Ban motor,808000,12,synthetic
+BNM-0182,Ban motor,40000,12,synthetic
+BNM-0183,Ban motor,43000,12,synthetic
+BNM-0184,Ban motor,43000,12,synthetic
+BNM-0185,Ban motor,47500,12,synthetic
+BNM-0186,Ban motor,47500,12,synthetic
+BNM-0187,Ban motor,52000,12,synthetic
+BNM-0188,Ban motor,43000,12,synthetic
+BNM-0189,Ban motor,48000,12,synthetic
+BNM-0190,Ban motor,60000,12,synthetic
+BNM-0191,Ban motor,48500,12,synthetic
+BNM-0192,Ban motor,54000,12,synthetic
+BNM-0193,Ban motor,58500,12,synthetic
+BNM-0194,Ban motor,78000,12,synthetic
+BNM-0195,Ban motor,43000,12,synthetic
+BNM-0196,Ban motor,43000,12,synthetic
+BNM-0197,Ban motor,48000,12,synthetic
+BNM-0198,Ban motor,49000,12,synthetic
+BNM-0199,Ban motor,54000,12,synthetic
+BNM-0200,Ban motor,62500,12,synthetic
+BNM-0201,Ban motor,47500,12,synthetic
+BNM-0202,Ban motor,52500,12,synthetic
+BNM-0203,Ban motor,55000,12,synthetic
+BNM-0204,Ban motor,73500,12,synthetic
+BNM-0205,Ban motor,47500,12,synthetic
+BNM-0206,Ban motor,55000,12,synthetic
+BNM-0207,Ban motor,61500,12,synthetic
+BNC-0001,Ban mobil,610000,10,synthetic
+BNC-0002,Ban mobil,525000,10,synthetic
+BNC-0003,Ban mobil,580000,10,synthetic
+BNC-0004,Ban mobil,470000,10,synthetic
+BNC-0005,Ban mobil,655000,10,synthetic
+BNC-0006,Ban mobil,545000,10,synthetic
+BNC-0007,Ban mobil,610000,10,synthetic
+BNC-0008,Ban mobil,750000,10,synthetic
+BNC-0009,Ban mobil,635000,10,synthetic
+BNC-0010,Ban mobil,680000,10,synthetic
+BNC-0011,Ban mobil,600000,10,synthetic
+BNC-0012,Ban mobil,845000,10,synthetic
+BNC-0013,Ban mobil,675000,10,synthetic
+BNC-0014,Ban mobil,630000,10,synthetic
+BNC-0015,Ban mobil,915000,10,synthetic
+BNC-0016,Ban mobil,700000,10,synthetic
+BNC-0017,Ban mobil,1040000,10,synthetic
+BNC-0018,Ban mobil,865000,10,synthetic
+BNC-0019,Ban mobil,950000,10,synthetic
+BNC-0020,Ban mobil,940000,10,synthetic
+BNC-0021,Ban mobil,900000,10,synthetic
+BNC-0022,Ban mobil,1180000,10,synthetic
+BNC-0023,Ban mobil,1080000,10,synthetic
+BNC-0024,Ban mobil,940000,10,synthetic
+BNC-0025,Ban mobil,1370000,10,synthetic
+BNC-0026,Ban mobil,1265000,10,synthetic
+BNC-0027,Ban mobil,1725000,10,synthetic
+BNC-0028,Ban mobil,1435000,10,synthetic
+BNC-0029,Ban mobil,1495000,10,synthetic
+BNC-0030,Ban mobil,1315000,10,synthetic
+BNC-0031,Ban mobil,655000,10,synthetic
+BNC-0032,Ban mobil,925000,10,synthetic
+BNC-0033,Ban mobil,835000,10,synthetic
+OLI-0001,Oli,46500,12,synthetic
+OLI-0002,Oli,60000,12,synthetic
+OLI-0003,Oli,14000,12,synthetic
+OLI-0004,Oli,86000,12,synthetic
+OLI-0005,Oli,42500,12,synthetic
+OLI-0006,Oli,52500,12,synthetic
+OLI-0007,Oli,51000,12,synthetic
+OLI-0008,Oli,12000,12,synthetic
+OLI-0009,Oli,76500,12,synthetic
+OLI-0010,Oli,54500,12,synthetic
+OLI-0011,Oli,53500,12,synthetic
+OLI-0012,Oli,12500,12,synthetic
+OLI-0013,Oli,83500,12,synthetic
+OLI-0014,Oli,52500,12,synthetic
+OLI-0015,Oli,66000,12,synthetic
+OLI-0016,Oli,63500,12,synthetic
+OLI-0017,Oli,15500,12,synthetic
+OLI-0018,Oli,99500,12,synthetic
+OLI-0019,Oli,63000,12,synthetic
+OLI-0020,Oli,59500,12,synthetic
+OLI-0021,Oli,14500,12,synthetic
+OLI-0022,Oli,91500,12,synthetic
+OLI-0023,Oli,38500,12,synthetic
+OLI-0024,Oli,44500,12,synthetic
+OLI-0025,Oli,51500,12,synthetic
+OLI-0026,Oli,13000,12,synthetic
+OLI-0027,Oli,81500,12,synthetic
+OLI-0028,Oli,73000,12,synthetic
+OLI-0029,Oli,107000,12,synthetic
+OLI-0030,Oli,471000,12,synthetic
+OLI-0031,Oli,79000,12,synthetic
+OLI-0032,Oli,684000,12,synthetic
+OLI-0033,Oli,501000,12,synthetic
+OLI-0034,Oli,57000,12,synthetic
+OLI-0035,Oli,79000,12,synthetic
+OLI-0036,Oli,497000,12,synthetic
+OLI-0037,Oli,350000,12,synthetic
+OLI-0038,Oli,62000,12,synthetic
+OLI-0039,Oli,89000,12,synthetic
+OLI-0040,Oli,326000,12,synthetic
+OLI-0041,Oli,550000,12,synthetic
+OLI-0042,Oli,393000,12,synthetic
+OLI-0043,Oli,67000,12,synthetic
+OLI-0044,Oli,97000,12,synthetic
+OLI-0045,Oli,362000,12,synthetic
+AKI-0001,Aki,195000,8,synthetic
+AKI-0002,Aki,255000,8,synthetic
+AKI-0003,Aki,180000,8,synthetic
+AKI-0004,Aki,240000,8,synthetic
+AKI-0005,Aki,150000,8,synthetic
+AKI-0006,Aki,200000,8,synthetic
+AKI-0007,Aki,915000,8,synthetic
+AKI-0008,Aki,1080000,8,synthetic
+AKI-0009,Aki,840000,8,synthetic
+AKI-0010,Aki,1215000,8,synthetic
+AKI-0011,Aki,865000,8,synthetic
+AKI-0012,Aki,980000,8,synthetic
+SPM-0001,Spare part motor,52000,25,synthetic
+SPM-0002,Spare part motor,52500,25,synthetic
+SPM-0003,Spare part motor,46500,20,synthetic
+SPM-0004,Spare part motor,47000,20,synthetic
+SPM-0005,Spare part motor,31000,25,synthetic
+SPM-0006,Spare part motor,69500,20,synthetic
+SPM-0007,Spare part motor,69000,20,synthetic
+SPM-0008,Spare part motor,28500,20,synthetic
+SPM-0009,Spare part motor,32000,25,synthetic
+SPM-0010,Spare part motor,34500,20,synthetic
+SPM-0011,Spare part motor,22000,20,synthetic
+SPM-0012,Spare part motor,64000,25,synthetic
+SPM-0013,Spare part motor,100500,20,synthetic
+SPM-0014,Spare part motor,72500,20,synthetic
+SPM-0015,Spare part motor,84500,25,synthetic
+SPM-0016,Spare part motor,56000,20,synthetic
+SPM-0017,Spare part motor,196500,25,synthetic
+SPM-0018,Spare part motor,145500,25,synthetic
+SPM-0019,Spare part motor,105000,20,synthetic
+SPM-0020,Spare part motor,30000,20,synthetic
+SPM-0021,Spare part motor,24000,25,synthetic
+SPM-0022,Spare part motor,23000,20,synthetic
+SPM-0023,Spare part motor,16500,25,synthetic
+SPM-0024,Spare part motor,49000,25,synthetic
+SPM-0025,Spare part motor,48000,20,synthetic
+SPM-0026,Spare part motor,42000,20,synthetic
+SPM-0027,Spare part motor,47500,25,synthetic
+SPM-0028,Spare part motor,51500,20,synthetic
+SPM-0029,Spare part motor,72500,20,synthetic
+SPM-0030,Spare part motor,291500,25,synthetic
+SPM-0031,Spare part motor,347500,25,synthetic
+SPM-0032,Spare part motor,339500,20,synthetic
+SPM-0033,Spare part motor,227500,25,synthetic
+SPM-0034,Spare part motor,25500,25,synthetic
+SPM-0035,Spare part motor,131000,25,synthetic
+SPM-0036,Spare part motor,148000,20,synthetic
+SPM-0037,Spare part motor,36500,20,synthetic
+SPM-0038,Spare part motor,42500,20,synthetic
+SPM-0039,Spare part motor,45500,20,synthetic
+SPM-0040,Spare part motor,29500,25,synthetic
+SPM-0041,Spare part motor,45500,25,synthetic
+SPM-0042,Spare part motor,48500,25,synthetic
+SPM-0043,Spare part motor,56000,20,synthetic
+SPM-0044,Spare part motor,58500,20,synthetic
+SPC-0001,Spare part mobil,206000,20,synthetic
+SPC-0002,Spare part mobil,173000,20,synthetic
+SPC-0003,Spare part mobil,62000,25,synthetic
+SPC-0004,Spare part mobil,67000,20,synthetic
+SPC-0005,Spare part mobil,46000,20,synthetic
+SPC-0006,Spare part mobil,122000,25,synthetic
+SPC-0007,Spare part mobil,139000,20,synthetic
+SPC-0008,Spare part mobil,94000,20,synthetic
+SPC-0009,Spare part mobil,168000,20,synthetic
+SPC-0010,Spare part mobil,83000,20,synthetic
+SPC-0011,Spare part mobil,823000,20,synthetic
+SPC-0012,Spare part mobil,551000,20,synthetic
+SPC-0013,Spare part mobil,342000,20,synthetic
+SPC-0014,Spare part mobil,192000,20,synthetic
+SPC-0015,Spare part mobil,125000,20,synthetic
+SPC-0016,Spare part mobil,16000,25,synthetic
+SPC-0017,Spare part mobil,212000,25,synthetic
+SPC-0018,Spare part mobil,186000,25,synthetic
+SPC-0019,Spare part mobil,484000,25,synthetic
+SPC-0020,Spare part mobil,415000,20,synthetic
+SPC-0021,Spare part mobil,321000,20,synthetic
+SPC-0022,Spare part mobil,516000,25,synthetic
+ACC-0001,Aksesori kendaraan,46500,5,synthetic
+ACC-0002,Aksesori kendaraan,38500,5,synthetic
+ACC-0003,Aksesori kendaraan,90500,5,synthetic
+ACC-0004,Aksesori kendaraan,91500,5,synthetic
+ACC-0005,Aksesori kendaraan,128000,5,synthetic
+ACC-0006,Aksesori kendaraan,40000,5,synthetic
+ACC-0007,Aksesori kendaraan,241000,5,synthetic
+ACC-0008,Aksesori kendaraan,325500,5,synthetic
+ACC-0009,Aksesori kendaraan,474500,5,synthetic
+ACC-0010,Aksesori kendaraan,25000,5,synthetic
+ACC-0011,Aksesori kendaraan,56000,5,synthetic
+ACC-0012,Aksesori kendaraan,485000,5,synthetic
+ACC-0013,Aksesori kendaraan,65000,5,synthetic
+ACC-0014,Aksesori kendaraan,68000,5,synthetic
+ACC-0015,Aksesori kendaraan,28000,5,synthetic
+LNY-0001,Perlengkapan otomotif lainnya,41500,5,synthetic
+LNY-0002,Perlengkapan otomotif lainnya,27000,5,synthetic
+LNY-0003,Perlengkapan otomotif lainnya,41500,5,synthetic
+LNY-0004,Perlengkapan otomotif lainnya,21500,5,synthetic
+LNY-0005,Perlengkapan otomotif lainnya,44500,5,synthetic
+LNY-0006,Perlengkapan otomotif lainnya,24000,5,synthetic
+LNY-0007,Perlengkapan otomotif lainnya,8500,5,synthetic
+LNY-0008,Perlengkapan otomotif lainnya,36500,5,synthetic
+LNY-0009,Perlengkapan otomotif lainnya,77500,5,synthetic
+LNY-0010,Perlengkapan otomotif lainnya,22500,5,synthetic
+LNY-0011,Perlengkapan otomotif lainnya,12500,5,synthetic
+LNY-0012,Perlengkapan otomotif lainnya,247500,5,synthetic
+BNM-0208,Ban motor,295000,12,synthetic
+BNM-0209,Ban motor,355000,12,synthetic
+BNM-0210,Ban motor,395000,12,synthetic
+BNM-0211,Ban motor,475000,12,synthetic
+BNM-0212,Ban motor,255000,12,synthetic
+BNM-0213,Ban motor,280000,12,synthetic
+BNM-0214,Ban motor,330000,12,synthetic
+BNM-0215,Ban motor,415000,12,synthetic
+BNM-0216,Ban motor,460000,12,synthetic
+BNM-0217,Ban motor,44000,12,synthetic
+BNM-0218,Ban motor,41000,12,synthetic
+BNM-0219,Ban motor,49000,12,synthetic
+BNC-0034,Ban mobil,650000,10,synthetic
+BNC-0035,Ban mobil,550000,10,synthetic
+BNC-0036,Ban mobil,655000,10,synthetic
+BNC-0037,Ban mobil,495000,10,synthetic
+BNC-0038,Ban mobil,685000,10,synthetic
+BNC-0039,Ban mobil,795000,10,synthetic
+BNC-0040,Ban mobil,950000,10,synthetic
+OLI-0046,Oli,54000,12,synthetic
+OLI-0047,Oli,59000,12,synthetic
+OLI-0048,Oli,56000,12,synthetic
+OLI-0049,Oli,65000,12,synthetic
+OLI-0050,Oli,49000,12,synthetic
+OLI-0051,Oli,46000,12,synthetic
+OLI-0052,Oli,48000,12,synthetic
+AKI-0013,Aki,795000,8,synthetic
+AKI-0014,Aki,830000,8,synthetic
+AKI-0015,Aki,890000,8,synthetic
+AKI-0016,Aki,1130000,8,synthetic
+AKI-0017,Aki,1250000,8,synthetic
+AKI-0018,Aki,385000,8,synthetic
+AKI-0019,Aki,280000,8,synthetic
+ACC-0016,Aksesori kendaraan,25000,5,synthetic
+LNY-0013,Perlengkapan otomotif lainnya,45000,5,synthetic
+SPM-0045,Spare part motor,75000,20,synthetic
+SRV-0001,Jasa servis,15000,5,synthetic
+SRV-0002,Jasa servis,10000,5,synthetic
+SRV-0003,Jasa servis,15000,5,synthetic
+SRV-0004,Jasa servis,15000,5,synthetic
+SRV-0005,Jasa servis,25000,5,synthetic
+SRV-0006,Jasa servis,15000,5,synthetic
+SRV-0007,Jasa servis,50000,5,synthetic
+SRV-0008,Jasa servis,20000,5,synthetic
+SRV-0009,Jasa servis,70000,5,synthetic
+SRV-0010,Jasa servis,150000,5,synthetic
+SRV-0011,Jasa servis,15000,5,synthetic
+SRV-0012,Jasa servis,35000,5,synthetic
+SRV-0013,Jasa servis,25000,5,synthetic
+SRV-0014,Jasa servis,30000,5,synthetic
+SRV-0015,Jasa servis,35000,5,synthetic
+SRV-0016,Jasa servis,25000,5,synthetic
+SRV-0017,Jasa servis,25000,5,synthetic
+SRV-0018,Jasa servis,25000,5,synthetic
+SRV-0019,Jasa servis,30000,5,synthetic
+SRV-0020,Jasa servis,40000,5,synthetic

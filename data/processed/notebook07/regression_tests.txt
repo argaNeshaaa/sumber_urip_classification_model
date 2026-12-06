@@ -1,0 +1,38 @@
+test_bad_discount (test_api.BackendTests.test_bad_discount) ... retrieval_failed type=ValidationError
+ok
+test_invalid_value (test_api.BackendTests.test_invalid_value) ... retrieval_failed type=ValidationError
+ok
+test_live_discount (test_api.BackendTests.test_live_discount) ... ok
+test_live_price (test_api.BackendTests.test_live_price) ... ok
+test_live_stock (test_api.BackendTests.test_live_stock) ... ok
+test_no_csv_fallback (test_api.BackendTests.test_no_csv_fallback) ... retrieval_failed type=HTTPStatusError
+ok
+test_wrong_identity (test_api.BackendTests.test_wrong_identity) ... retrieval_failed type=ValueError
+ok
+test_active_branch (test_api.MockTests.test_active_branch) ... ok
+test_active_branch_deny (test_api.MockTests.test_active_branch_deny) ... ok
+test_ambiguity (test_api.MockTests.test_ambiguity) ... ok
+test_ambiguous_branches_deny (test_api.MockTests.test_ambiguous_branches_deny) ... ok
+test_auth_missing (test_api.MockTests.test_auth_missing) ... ok
+test_auth_wrong (test_api.MockTests.test_auth_wrong) ... ok
+test_branch_deny (test_api.MockTests.test_branch_deny) ... ok
+test_confirm (test_api.MockTests.test_confirm) ... ok
+test_conflict (test_api.MockTests.test_conflict) ... ok
+test_discount (test_api.MockTests.test_discount) ... ok
+test_docs (test_api.MockTests.test_docs) ... ok
+test_entity (test_api.MockTests.test_entity) ... ok
+test_guard (test_api.MockTests.test_guard) ... ok
+test_health (test_api.MockTests.test_health) ... ok
+test_predict (test_api.MockTests.test_predict) ... ok
+test_price (test_api.MockTests.test_price) ... ok
+test_retrieve (test_api.MockTests.test_retrieve) ... ok
+test_retrieve_guard (test_api.MockTests.test_retrieve_guard) ... ok
+test_retrieve_scope (test_api.MockTests.test_retrieve_scope) ... ok
+test_schema (test_api.MockTests.test_schema) ... ok
+test_scope_required (test_api.MockTests.test_scope_required) ... ok
+test_stock (test_api.MockTests.test_stock) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 11.512s
+
+OK

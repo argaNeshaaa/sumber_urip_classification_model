@@ -1,0 +1,217 @@
+product_id,canonical_name,category,brand,alias,alias_type,alias_clean
+BNM-0015,IRC NR 82 100/70-14 Tubetype,Ban motor,IRC,100/70-14 nr 82,ukuran pola,100/70-14 nr 82
+BNM-0132,IRC NR 82 100/70-14 Tubeless,Ban motor,IRC,100/70-14 nr 82,ukuran pola,100/70-14 nr 82
+BNM-0041,IRC RX-01 F 100/80-17 Tubetype,Ban motor,IRC,100/80-17 rx-01 f,ukuran pola,100/80-17 rx-01 f
+BNM-0168,IRC RX-01 F 100/80-17 Tubeless,Ban motor,IRC,100/80-17 rx-01 f,ukuran pola,100/80-17 rx-01 f
+BNM-0043,IRC NR 25 100/90-17 Tubetype,Ban motor,IRC,100/90-17 nr 25,ukuran pola,100/90-17 nr 25
+BNM-0169,IRC NR 25 100/90-17 Tubeless,Ban motor,IRC,100/90-17 nr 25,ukuran pola,100/90-17 nr 25
+BNM-0044,IRC RX-01 F 110/70-17 Tubetype,Ban motor,IRC,110/70-17 rx-01 f,ukuran pola,110/70-17 rx-01 f
+BNM-0172,IRC RX-01 F 110/70-17 Tubeless,Ban motor,IRC,110/70-17 rx-01 f,ukuran pola,110/70-17 rx-01 f
+BNM-0045,IRC RX-01 R 120/70-17 Tubetype,Ban motor,IRC,120/70-17 rx-01 r,ukuran pola,120/70-17 rx-01 r
+BNM-0176,IRC RX-01 R 120/70-17 Tubeless,Ban motor,IRC,120/70-17 rx-01 r,ukuran pola,120/70-17 rx-01 r
+BNC-0001,Bridgestone 175/65R14,Ban mobil,Bridgestone,175/65r14,ukuran,175/65r14
+BNC-0002,GT Radial 175/65R14,Ban mobil,GT Radial,175/65r14,ukuran,175/65r14
+BNC-0003,Dunlop 175/65R14,Ban mobil,Dunlop,175/65r14,ukuran,175/65r14
+BNC-0004,Achilles 175/65R14,Ban mobil,Achilles,175/65r14,ukuran,175/65r14
+BNC-0008,Bridgestone 185/65R15,Ban mobil,Bridgestone,185/65r15,ukuran,185/65r15
+BNC-0009,GT Radial 185/65R15,Ban mobil,GT Radial,185/65r15,ukuran,185/65r15
+BNC-0010,Dunlop 185/65R15,Ban mobil,Dunlop,185/65r15,ukuran,185/65r15
+BNC-0011,Achilles 185/65R15,Ban mobil,Achilles,185/65r15,ukuran,185/65r15
+BNC-0039,Hankook Kinergy Eco2 185/65R15,Ban mobil,Hankook,185/65r15,ukuran,185/65r15
+BNC-0005,Bridgestone 185/70R14,Ban mobil,Bridgestone,185/70r14,ukuran,185/70r14
+BNC-0006,GT Radial 185/70R14,Ban mobil,GT Radial,185/70r14,ukuran,185/70r14
+BNC-0007,Dunlop 185/70R14,Ban mobil,Dunlop,185/70r14,ukuran,185/70r14
+BNC-0012,Bridgestone 195/65R15,Ban mobil,Bridgestone,195/65r15,ukuran,195/65r15
+BNC-0013,GT Radial 195/65R15,Ban mobil,GT Radial,195/65r15,ukuran,195/65r15
+BNC-0014,Achilles 195/65R15,Ban mobil,Achilles,195/65r15,ukuran,195/65r15
+BNC-0032,Bridgestone 195R15C,Ban mobil,Bridgestone,195r15c,ukuran,195r15c
+BNC-0033,Dunlop 195R15C,Ban mobil,Dunlop,195r15c,ukuran,195r15c
+BNC-0017,Bridgestone 205/55R16,Ban mobil,Bridgestone,205/55r16,ukuran,205/55r16
+BNC-0018,GT Radial 205/55R16,Ban mobil,GT Radial,205/55r16,ukuran,205/55r16
+BNC-0019,Dunlop 205/55R16,Ban mobil,Dunlop,205/55r16,ukuran,205/55r16
+BNC-0015,Bridgestone 205/65R15,Ban mobil,Bridgestone,205/65r15,ukuran,205/65r15
+BNC-0016,Achilles 205/65R15,Ban mobil,Achilles,205/65r15,ukuran,205/65r15
+BNC-0020,GT Radial 215/60R16,Ban mobil,GT Radial,215/60r16,ukuran,215/60r16
+BNC-0021,Achilles 215/60R16,Ban mobil,Achilles,215/60r16,ukuran,215/60r16
+BNC-0022,Bridgestone 215/65R16,Ban mobil,Bridgestone,215/65r16,ukuran,215/65r16
+BNC-0023,Dunlop 215/65R16,Ban mobil,Dunlop,215/65r16,ukuran,215/65r16
+BNC-0024,Achilles 215/65R16,Ban mobil,Achilles,215/65r16,ukuran,215/65r16
+BNC-0025,Bridgestone 225/65R17,Ban mobil,Bridgestone,225/65r17,ukuran,225/65r17
+BNC-0026,Dunlop 225/65R17,Ban mobil,Dunlop,225/65r17,ukuran,225/65r17
+BNC-0027,Bridgestone 265/65R17,Ban mobil,Bridgestone,265/65r17,ukuran,265/65r17
+BNC-0028,GT Radial 265/65R17,Ban mobil,GT Radial,265/65r17,ukuran,265/65r17
+BNC-0029,Dunlop 265/65R17,Ban mobil,Dunlop,265/65r17,ukuran,265/65r17
+BNC-0030,Achilles 265/65R17,Ban mobil,Achilles,265/65r17,ukuran,265/65r17
+BNM-0028,IRC NR 80 70/90-17 Tubetype,Ban motor,IRC,70/90-17 nr 80,ukuran pola,70/90-17 nr 80
+BNM-0149,IRC NR 80 70/90-17 Tubeless,Ban motor,IRC,70/90-17 nr 80,ukuran pola,70/90-17 nr 80
+BNM-0037,IRC NF 25 80/100-17 Tubetype,Ban motor,IRC,80/100-17 nf 25,ukuran pola,80/100-17 nf 25
+BNM-0159,IRC NF 25 80/100-17 Tubeless,Ban motor,IRC,80/100-17 nf 25,ukuran pola,80/100-17 nf 25
+BNM-0004,IRC NR 82 80/80-14 Tubetype,Ban motor,IRC,80/80-14 nr 82,ukuran pola,80/80-14 nr 82
+BNM-0116,IRC NR 82 80/80-14 Tubeless,Ban motor,IRC,80/80-14 nr 82,ukuran pola,80/80-14 nr 82
+BNM-0035,IRC NR 80 80/90-17 Tubetype,Ban motor,IRC,80/90-17 nr 80,ukuran pola,80/90-17 nr 80
+BNM-0158,IRC NR 80 80/90-17 Tubeless,Ban motor,IRC,80/90-17 nr 80,ukuran pola,80/90-17 nr 80
+AKI-0007,Aki GS Astra Mobil 12V 45Ah,Aki,GS Astra,aki mobil 12v 45ah,aki tanpa merek,aki mobil 12v 45ah
+AKI-0009,Aki Yuasa Mobil 12V 45Ah,Aki,Yuasa,aki mobil 12v 45ah,aki tanpa merek,aki mobil 12v 45ah
+AKI-0008,Aki GS Astra Mobil 12V 55Ah,Aki,GS Astra,aki mobil 12v 55ah,aki tanpa merek,aki mobil 12v 55ah
+AKI-0011,Aki Massiv Mobil 12V 55Ah,Aki,Massiv,aki mobil 12v 55ah,aki tanpa merek,aki mobil 12v 55ah
+AKI-0001,Aki GS Astra Motor 12V 3.5Ah,Aki,GS Astra,aki motor 12v 3.5ah,aki tanpa merek,aki motor 12v 3.5ah
+AKI-0003,Aki Yuasa Motor 12V 3.5Ah,Aki,Yuasa,aki motor 12v 3.5ah,aki tanpa merek,aki motor 12v 3.5ah
+AKI-0005,Aki Massiv Motor 12V 3.5Ah,Aki,Massiv,aki motor 12v 3.5ah,aki tanpa merek,aki motor 12v 3.5ah
+AKI-0002,Aki GS Astra Motor 12V 5Ah,Aki,GS Astra,aki motor 12v 5ah,aki tanpa merek,aki motor 12v 5ah
+AKI-0004,Aki Yuasa Motor 12V 5Ah,Aki,Yuasa,aki motor 12v 5ah,aki tanpa merek,aki motor 12v 5ah
+AKI-0006,Aki Massiv Motor 12V 5Ah,Aki,Massiv,aki motor 12v 5ah,aki tanpa merek,aki motor 12v 5ah
+BNM-0015,IRC NR 82 100/70-14 Tubetype,Ban motor,IRC,ban irc 100/70-14 nr 82,ban merek ukuran,ban irc 100/70-14 nr 82
+BNM-0132,IRC NR 82 100/70-14 Tubeless,Ban motor,IRC,ban irc 100/70-14 nr 82,ban merek ukuran,ban irc 100/70-14 nr 82
+BNM-0041,IRC RX-01 F 100/80-17 Tubetype,Ban motor,IRC,ban irc 100/80-17 rx-01 f,ban merek ukuran,ban irc 100/80-17 rx-01 f
+BNM-0168,IRC RX-01 F 100/80-17 Tubeless,Ban motor,IRC,ban irc 100/80-17 rx-01 f,ban merek ukuran,ban irc 100/80-17 rx-01 f
+BNM-0043,IRC NR 25 100/90-17 Tubetype,Ban motor,IRC,ban irc 100/90-17 nr 25,ban merek ukuran,ban irc 100/90-17 nr 25
+BNM-0169,IRC NR 25 100/90-17 Tubeless,Ban motor,IRC,ban irc 100/90-17 nr 25,ban merek ukuran,ban irc 100/90-17 nr 25
+BNM-0044,IRC RX-01 F 110/70-17 Tubetype,Ban motor,IRC,ban irc 110/70-17 rx-01 f,ban merek ukuran,ban irc 110/70-17 rx-01 f
+BNM-0172,IRC RX-01 F 110/70-17 Tubeless,Ban motor,IRC,ban irc 110/70-17 rx-01 f,ban merek ukuran,ban irc 110/70-17 rx-01 f
+BNM-0045,IRC RX-01 R 120/70-17 Tubetype,Ban motor,IRC,ban irc 120/70-17 rx-01 r,ban merek ukuran,ban irc 120/70-17 rx-01 r
+BNM-0176,IRC RX-01 R 120/70-17 Tubeless,Ban motor,IRC,ban irc 120/70-17 rx-01 r,ban merek ukuran,ban irc 120/70-17 rx-01 r
+BNM-0028,IRC NR 80 70/90-17 Tubetype,Ban motor,IRC,ban irc 70/90-17 nr 80,ban merek ukuran,ban irc 70/90-17 nr 80
+BNM-0149,IRC NR 80 70/90-17 Tubeless,Ban motor,IRC,ban irc 70/90-17 nr 80,ban merek ukuran,ban irc 70/90-17 nr 80
+BNM-0037,IRC NF 25 80/100-17 Tubetype,Ban motor,IRC,ban irc 80/100-17 nf 25,ban merek ukuran,ban irc 80/100-17 nf 25
+BNM-0159,IRC NF 25 80/100-17 Tubeless,Ban motor,IRC,ban irc 80/100-17 nf 25,ban merek ukuran,ban irc 80/100-17 nf 25
+BNM-0004,IRC NR 82 80/80-14 Tubetype,Ban motor,IRC,ban irc 80/80-14 nr 82,ban merek ukuran,ban irc 80/80-14 nr 82
+BNM-0116,IRC NR 82 80/80-14 Tubeless,Ban motor,IRC,ban irc 80/80-14 nr 82,ban merek ukuran,ban irc 80/80-14 nr 82
+BNM-0035,IRC NR 80 80/90-17 Tubetype,Ban motor,IRC,ban irc 80/90-17 nr 80,ban merek ukuran,ban irc 80/90-17 nr 80
+BNM-0158,IRC NR 80 80/90-17 Tubeless,Ban motor,IRC,ban irc 80/90-17 nr 80,ban merek ukuran,ban irc 80/90-17 nr 80
+OLI-0007,Federal Oil Bebek/Sport 1 L,Oli,Federal Oil,bebek/sport 1 l,tanpa merek,bebek/sport 1 l
+OLI-0011,Honda MPX Bebek/Sport 1 L,Oli,Honda MPX,bebek/sport 1 l,tanpa merek,bebek/sport 1 l
+OLI-0016,Shell Advance Bebek/Sport 1 L,Oli,Shell Advance,bebek/sport 1 l,tanpa merek,bebek/sport 1 l
+OLI-0020,Castrol Power1 Bebek/Sport 1 L,Oli,Castrol Power1,bebek/sport 1 l,tanpa merek,bebek/sport 1 l
+OLI-0025,TOP 1 Bebek/Sport 1 L,Oli,TOP 1,bebek/sport 1 l,tanpa merek,bebek/sport 1 l
+SPM-0020,Bohlam Lampu Depan Motor Federal Parts,Spare part motor,Federal Parts,bohlam lampu depan motor,tanpa merek,bohlam lampu depan motor
+SPM-0021,Bohlam Lampu Depan Motor Aftermarket,Spare part motor,Aftermarket,bohlam lampu depan motor,tanpa merek,bohlam lampu depan motor
+SPM-0008,Busi Motor Federal Parts,Spare part motor,Federal Parts,busi motor,tanpa merek,busi motor
+SPM-0009,Busi Motor Yamaha Genuine Parts,Spare part motor,Yamaha Genuine Parts,busi motor,tanpa merek,busi motor
+SPM-0010,Busi Motor Honda Genuine Parts,Spare part motor,Honda Genuine Parts,busi motor,tanpa merek,busi motor
+SPM-0011,Busi Motor Aftermarket,Spare part motor,Aftermarket,busi motor,tanpa merek,busi motor
+OLI-0030,Shell Helix Diesel 6 L,Oli,Shell Helix,diesel 6 l,tanpa merek,diesel 6 l
+OLI-0033,Castrol Magnatec Diesel 6 L,Oli,Castrol Magnatec,diesel 6 l,tanpa merek,diesel 6 l
+OLI-0037,Pertamina Fastron Diesel 6 L,Oli,Pertamina Fastron,diesel 6 l,tanpa merek,diesel 6 l
+OLI-0042,TOP 1 Diesel 6 L,Oli,TOP 1,diesel 6 l,tanpa merek,diesel 6 l
+SPC-0014,Fan Belt Mobil Bosch,Spare part mobil,Bosch,fan belt mobil,tanpa merek,fan belt mobil
+SPC-0015,Fan Belt Mobil Aftermarket,Spare part mobil,Aftermarket,fan belt mobil,tanpa merek,fan belt mobil
+SPC-0003,Filter Oli Mobil Denso,Spare part mobil,Denso,filter oli mobil,tanpa merek,filter oli mobil
+SPC-0004,Filter Oli Mobil Bosch,Spare part mobil,Bosch,filter oli mobil,tanpa merek,filter oli mobil
+SPC-0005,Filter Oli Mobil Aftermarket,Spare part mobil,Aftermarket,filter oli mobil,tanpa merek,filter oli mobil
+SPC-0006,Filter Udara Mobil Denso,Spare part mobil,Denso,filter udara mobil,tanpa merek,filter udara mobil
+SPC-0007,Filter Udara Mobil Bosch,Spare part mobil,Bosch,filter udara mobil,tanpa merek,filter udara mobil
+OLI-0032,Castrol Magnatec Full Sintetis 4 L,Oli,Castrol Magnatec,full sintetis 4 l,tanpa merek,full sintetis 4 l
+OLI-0036,Pertamina Fastron Full Sintetis 4 L,Oli,Pertamina Fastron,full sintetis 4 l,tanpa merek,full sintetis 4 l
+OLI-0041,TOP 1 Full Sintetis 4 L,Oli,TOP 1,full sintetis 4 l,tanpa merek,full sintetis 4 l
+OLI-0004,Yamalube Full Synthetic 0.8 L,Oli,Yamalube,full synthetic 0.8 l,tanpa merek,full synthetic 0.8 l
+OLI-0009,Federal Oil Full Synthetic 0.8 L,Oli,Federal Oil,full synthetic 0.8 l,tanpa merek,full synthetic 0.8 l
+OLI-0013,Honda MPX Full Synthetic 0.8 L,Oli,Honda MPX,full synthetic 0.8 l,tanpa merek,full synthetic 0.8 l
+OLI-0018,Shell Advance Full Synthetic 0.8 L,Oli,Shell Advance,full synthetic 0.8 l,tanpa merek,full synthetic 0.8 l
+OLI-0022,Castrol Power1 Full Synthetic 0.8 L,Oli,Castrol Power1,full synthetic 0.8 l,tanpa merek,full synthetic 0.8 l
+OLI-0027,TOP 1 Full Synthetic 0.8 L,Oli,TOP 1,full synthetic 0.8 l,tanpa merek,full synthetic 0.8 l
+OLI-0003,Yamalube Gardan 120 ml,Oli,Yamalube,gardan 120 ml,tanpa merek,gardan 120 ml
+OLI-0008,Federal Oil Gardan 120 ml,Oli,Federal Oil,gardan 120 ml,tanpa merek,gardan 120 ml
+OLI-0012,Honda MPX Gardan 120 ml,Oli,Honda MPX,gardan 120 ml,tanpa merek,gardan 120 ml
+OLI-0017,Shell Advance Gardan 120 ml,Oli,Shell Advance,gardan 120 ml,tanpa merek,gardan 120 ml
+OLI-0021,Castrol Power1 Gardan 120 ml,Oli,Castrol Power1,gardan 120 ml,tanpa merek,gardan 120 ml
+OLI-0026,TOP 1 Gardan 120 ml,Oli,TOP 1,gardan 120 ml,tanpa merek,gardan 120 ml
+BNM-0037,IRC NF 25 80/100-17 Tubetype,Ban motor,IRC,irc nf 25 80/100-17,merek pola ukuran,irc nf 25 80/100-17
+BNM-0159,IRC NF 25 80/100-17 Tubeless,Ban motor,IRC,irc nf 25 80/100-17,merek pola ukuran,irc nf 25 80/100-17
+BNM-0043,IRC NR 25 100/90-17 Tubetype,Ban motor,IRC,irc nr 25 100/90-17,merek pola ukuran,irc nr 25 100/90-17
+BNM-0169,IRC NR 25 100/90-17 Tubeless,Ban motor,IRC,irc nr 25 100/90-17,merek pola ukuran,irc nr 25 100/90-17
+BNM-0028,IRC NR 80 70/90-17 Tubetype,Ban motor,IRC,irc nr 80 70/90-17,merek pola ukuran,irc nr 80 70/90-17
+BNM-0149,IRC NR 80 70/90-17 Tubeless,Ban motor,IRC,irc nr 80 70/90-17,merek pola ukuran,irc nr 80 70/90-17
+BNM-0035,IRC NR 80 80/90-17 Tubetype,Ban motor,IRC,irc nr 80 80/90-17,merek pola ukuran,irc nr 80 80/90-17
+BNM-0158,IRC NR 80 80/90-17 Tubeless,Ban motor,IRC,irc nr 80 80/90-17,merek pola ukuran,irc nr 80 80/90-17
+BNM-0015,IRC NR 82 100/70-14 Tubetype,Ban motor,IRC,irc nr 82 100/70-14,merek pola ukuran,irc nr 82 100/70-14
+BNM-0132,IRC NR 82 100/70-14 Tubeless,Ban motor,IRC,irc nr 82 100/70-14,merek pola ukuran,irc nr 82 100/70-14
+BNM-0004,IRC NR 82 80/80-14 Tubetype,Ban motor,IRC,irc nr 82 80/80-14,merek pola ukuran,irc nr 82 80/80-14
+BNM-0116,IRC NR 82 80/80-14 Tubeless,Ban motor,IRC,irc nr 82 80/80-14,merek pola ukuran,irc nr 82 80/80-14
+BNM-0041,IRC RX-01 F 100/80-17 Tubetype,Ban motor,IRC,irc rx-01 f 100/80-17,merek pola ukuran,irc rx-01 f 100/80-17
+BNM-0168,IRC RX-01 F 100/80-17 Tubeless,Ban motor,IRC,irc rx-01 f 100/80-17,merek pola ukuran,irc rx-01 f 100/80-17
+BNM-0044,IRC RX-01 F 110/70-17 Tubetype,Ban motor,IRC,irc rx-01 f 110/70-17,merek pola ukuran,irc rx-01 f 110/70-17
+BNM-0172,IRC RX-01 F 110/70-17 Tubeless,Ban motor,IRC,irc rx-01 f 110/70-17,merek pola ukuran,irc rx-01 f 110/70-17
+BNM-0045,IRC RX-01 R 120/70-17 Tubetype,Ban motor,IRC,irc rx-01 r 120/70-17,merek pola ukuran,irc rx-01 r 120/70-17
+BNM-0176,IRC RX-01 R 120/70-17 Tubeless,Ban motor,IRC,irc rx-01 r 120/70-17,merek pola ukuran,irc rx-01 r 120/70-17
+SPM-0024,Kabel Gas Motor Yamaha Genuine Parts,Spare part motor,Yamaha Genuine Parts,kabel gas motor,tanpa merek,kabel gas motor
+SPM-0025,Kabel Gas Motor Honda Genuine Parts,Spare part motor,Honda Genuine Parts,kabel gas motor,tanpa merek,kabel gas motor
+SPM-0026,Kabel Kopling Motor Federal Parts,Spare part motor,Federal Parts,kabel kopling motor,tanpa merek,kabel kopling motor
+SPM-0027,Kabel Kopling Motor Yamaha Genuine Parts,Spare part motor,Yamaha Genuine Parts,kabel kopling motor,tanpa merek,kabel kopling motor
+SPM-0028,Kabel Kopling Motor Honda Genuine Parts,Spare part motor,Honda Genuine Parts,kabel kopling motor,tanpa merek,kabel kopling motor
+SPM-0042,Kabel Speedometer Motor Federal Parts,Spare part motor,Federal Parts,kabel speedometer motor,tanpa merek,kabel speedometer motor
+SPM-0043,Kabel Speedometer Motor Yamaha Genuine Parts,Spare part motor,Yamaha Genuine Parts,kabel speedometer motor,tanpa merek,kabel speedometer motor
+SPM-0044,Kabel Speedometer Motor Honda Genuine Parts,Spare part motor,Honda Genuine Parts,kabel speedometer motor,tanpa merek,kabel speedometer motor
+SPM-0035,Kampas Kopling Set Motor Federal Parts,Spare part motor,Federal Parts,kampas kopling set motor,tanpa merek,kampas kopling set motor
+SPM-0036,Kampas Kopling Set Motor Honda Genuine Parts,Spare part motor,Honda Genuine Parts,kampas kopling set motor,tanpa merek,kampas kopling set motor
+SPC-0002,Kampas Rem Belakang Mobil Aftermarket,Spare part mobil,Aftermarket,kampas rem belakang aftermarket,pakai kata kunci,kampas rem belakang aftermarket
+SPM-0005,Kampas Rem Belakang Motor Aftermarket,Spare part motor,Aftermarket,kampas rem belakang aftermarket,pakai kata kunci,kampas rem belakang aftermarket
+SPC-0001,Kampas Rem Belakang Mobil NGK,Spare part mobil,NGK,kampas rem belakang mobil,tanpa merek,kampas rem belakang mobil
+SPC-0002,Kampas Rem Belakang Mobil Aftermarket,Spare part mobil,Aftermarket,kampas rem belakang mobil,tanpa merek,kampas rem belakang mobil
+SPM-0003,Kampas Rem Belakang Motor Yamaha Genuine Parts,Spare part motor,Yamaha Genuine Parts,kampas rem belakang motor,tanpa merek,kampas rem belakang motor
+SPM-0004,Kampas Rem Belakang Motor Honda Genuine Parts,Spare part motor,Honda Genuine Parts,kampas rem belakang motor,tanpa merek,kampas rem belakang motor
+SPM-0005,Kampas Rem Belakang Motor Aftermarket,Spare part motor,Aftermarket,kampas rem belakang motor,tanpa merek,kampas rem belakang motor
+SPM-0006,Kampas Rem Cakram Motor Yamaha Genuine Parts,Spare part motor,Yamaha Genuine Parts,kampas rem cakram motor,tanpa merek,kampas rem cakram motor
+SPM-0007,Kampas Rem Cakram Motor Honda Genuine Parts,Spare part motor,Honda Genuine Parts,kampas rem cakram motor,tanpa merek,kampas rem cakram motor
+SPM-0001,Kampas Rem Depan Motor Yamaha Genuine Parts,Spare part motor,Yamaha Genuine Parts,kampas rem depan motor,tanpa merek,kampas rem depan motor
+SPM-0002,Kampas Rem Depan Motor Honda Genuine Parts,Spare part motor,Honda Genuine Parts,kampas rem depan motor,tanpa merek,kampas rem depan motor
+SPM-0037,Karet Footstep Motor Federal Parts,Spare part motor,Federal Parts,karet footstep motor,tanpa merek,karet footstep motor
+SPM-0038,Karet Footstep Motor Yamaha Genuine Parts,Spare part motor,Yamaha Genuine Parts,karet footstep motor,tanpa merek,karet footstep motor
+SPM-0039,Karet Footstep Motor Honda Genuine Parts,Spare part motor,Honda Genuine Parts,karet footstep motor,tanpa merek,karet footstep motor
+SPM-0040,Karet Footstep Motor Aftermarket,Spare part motor,Aftermarket,karet footstep motor,tanpa merek,karet footstep motor
+SPM-0022,Lampu Sein Motor Yamaha Genuine Parts,Spare part motor,Yamaha Genuine Parts,lampu sein motor,tanpa merek,lampu sein motor
+SPM-0023,Lampu Sein Motor Aftermarket,Spare part motor,Aftermarket,lampu sein motor,tanpa merek,lampu sein motor
+OLI-0001,Yamalube Matic 0.8 L,Oli,Yamalube,matic 0.8 l,tanpa merek,matic 0.8 l
+OLI-0005,Federal Oil Matic 0.8 L,Oli,Federal Oil,matic 0.8 l,tanpa merek,matic 0.8 l
+OLI-0014,Shell Advance Matic 0.8 L,Oli,Shell Advance,matic 0.8 l,tanpa merek,matic 0.8 l
+OLI-0023,Pertamina Enduro Matic 0.8 L,Oli,Pertamina Enduro,matic 0.8 l,tanpa merek,matic 0.8 l
+OLI-0024,TOP 1 Matic 0.8 L,Oli,TOP 1,matic 0.8 l,tanpa merek,matic 0.8 l
+OLI-0046,SGO Ecstar Matic 0.8 L,Oli,SGO Ecstar,matic 0.8 l,tanpa merek,matic 0.8 l
+OLI-0002,Yamalube Matic 1 L,Oli,Yamalube,matic 1 l,tanpa merek,matic 1 l
+OLI-0006,Federal Oil Matic 1 L,Oli,Federal Oil,matic 1 l,tanpa merek,matic 1 l
+OLI-0010,Honda MPX Matic 1 L,Oli,Honda MPX,matic 1 l,tanpa merek,matic 1 l
+OLI-0015,Shell Advance Matic 1 L,Oli,Shell Advance,matic 1 l,tanpa merek,matic 1 l
+OLI-0019,Castrol Power1 Matic 1 L,Oli,Castrol Power1,matic 1 l,tanpa merek,matic 1 l
+OLI-0028,Shell Helix Mineral 1 L,Oli,Shell Helix,mineral 1 l,tanpa merek,mineral 1 l
+OLI-0031,Castrol Magnatec Mineral 1 L,Oli,Castrol Magnatec,mineral 1 l,tanpa merek,mineral 1 l
+OLI-0034,Pertamina Fastron Mineral 1 L,Oli,Pertamina Fastron,mineral 1 l,tanpa merek,mineral 1 l
+OLI-0038,TOP 1 Mineral 1 L,Oli,TOP 1,mineral 1 l,tanpa merek,mineral 1 l
+OLI-0043,Total Quartz Mineral 1 L,Oli,Total Quartz,mineral 1 l,tanpa merek,mineral 1 l
+BNM-0037,IRC NF 25 80/100-17 Tubetype,Ban motor,IRC,nf 25 80/100-17,pola ukuran,nf 25 80/100-17
+BNM-0159,IRC NF 25 80/100-17 Tubeless,Ban motor,IRC,nf 25 80/100-17,pola ukuran,nf 25 80/100-17
+BNM-0043,IRC NR 25 100/90-17 Tubetype,Ban motor,IRC,nr 25 100/90-17,pola ukuran,nr 25 100/90-17
+BNM-0169,IRC NR 25 100/90-17 Tubeless,Ban motor,IRC,nr 25 100/90-17,pola ukuran,nr 25 100/90-17
+BNM-0028,IRC NR 80 70/90-17 Tubetype,Ban motor,IRC,nr 80 70/90-17,pola ukuran,nr 80 70/90-17
+BNM-0149,IRC NR 80 70/90-17 Tubeless,Ban motor,IRC,nr 80 70/90-17,pola ukuran,nr 80 70/90-17
+BNM-0035,IRC NR 80 80/90-17 Tubetype,Ban motor,IRC,nr 80 80/90-17,pola ukuran,nr 80 80/90-17
+BNM-0158,IRC NR 80 80/90-17 Tubeless,Ban motor,IRC,nr 80 80/90-17,pola ukuran,nr 80 80/90-17
+BNM-0015,IRC NR 82 100/70-14 Tubetype,Ban motor,IRC,nr 82 100/70-14,pola ukuran,nr 82 100/70-14
+BNM-0132,IRC NR 82 100/70-14 Tubeless,Ban motor,IRC,nr 82 100/70-14,pola ukuran,nr 82 100/70-14
+BNM-0004,IRC NR 82 80/80-14 Tubetype,Ban motor,IRC,nr 82 80/80-14,pola ukuran,nr 82 80/80-14
+BNM-0116,IRC NR 82 80/80-14 Tubeless,Ban motor,IRC,nr 82 80/80-14,pola ukuran,nr 82 80/80-14
+SPM-0018,Rantai Roda Motor Yamaha Genuine Parts,Spare part motor,Yamaha Genuine Parts,rantai roda motor,tanpa merek,rantai roda motor
+SPM-0019,Rantai Roda Motor Aftermarket,Spare part motor,Aftermarket,rantai roda motor,tanpa merek,rantai roda motor
+SPM-0014,Roller Set Motor Federal Parts,Spare part motor,Federal Parts,roller set motor,tanpa merek,roller set motor
+SPM-0015,Roller Set Motor Yamaha Genuine Parts,Spare part motor,Yamaha Genuine Parts,roller set motor,tanpa merek,roller set motor
+SPM-0016,Roller Set Motor Aftermarket,Spare part motor,Aftermarket,roller set motor,tanpa merek,roller set motor
+BNM-0041,IRC RX-01 F 100/80-17 Tubetype,Ban motor,IRC,rx-01 f 100/80-17,pola ukuran,rx-01 f 100/80-17
+BNM-0168,IRC RX-01 F 100/80-17 Tubeless,Ban motor,IRC,rx-01 f 100/80-17,pola ukuran,rx-01 f 100/80-17
+BNM-0044,IRC RX-01 F 110/70-17 Tubetype,Ban motor,IRC,rx-01 f 110/70-17,pola ukuran,rx-01 f 110/70-17
+BNM-0172,IRC RX-01 F 110/70-17 Tubeless,Ban motor,IRC,rx-01 f 110/70-17,pola ukuran,rx-01 f 110/70-17
+BNM-0045,IRC RX-01 R 120/70-17 Tubetype,Ban motor,IRC,rx-01 r 120/70-17,pola ukuran,rx-01 r 120/70-17
+BNM-0176,IRC RX-01 R 120/70-17 Tubeless,Ban motor,IRC,rx-01 r 120/70-17,pola ukuran,rx-01 r 120/70-17
+SPC-0017,Selang Radiator Mobil Denso,Spare part mobil,Denso,selang radiator mobil,tanpa merek,selang radiator mobil
+SPC-0018,Selang Radiator Mobil NGK,Spare part mobil,NGK,selang radiator mobil,tanpa merek,selang radiator mobil
+OLI-0029,Shell Helix Semi Sintetis 1 L,Oli,Shell Helix,semi sintetis 1 l,tanpa merek,semi sintetis 1 l
+OLI-0035,Pertamina Fastron Semi Sintetis 1 L,Oli,Pertamina Fastron,semi sintetis 1 l,tanpa merek,semi sintetis 1 l
+OLI-0039,TOP 1 Semi Sintetis 1 L,Oli,TOP 1,semi sintetis 1 l,tanpa merek,semi sintetis 1 l
+OLI-0044,Total Quartz Semi Sintetis 1 L,Oli,Total Quartz,semi sintetis 1 l,tanpa merek,semi sintetis 1 l
+OLI-0040,TOP 1 Semi Sintetis 4 L,Oli,TOP 1,semi sintetis 4 l,tanpa merek,semi sintetis 4 l
+OLI-0045,Total Quartz Semi Sintetis 4 L,Oli,Total Quartz,semi sintetis 4 l,tanpa merek,semi sintetis 4 l
+SPM-0030,Shock Belakang Motor Federal Parts,Spare part motor,Federal Parts,shock belakang motor,tanpa merek,shock belakang motor
+SPM-0031,Shock Belakang Motor Yamaha Genuine Parts,Spare part motor,Yamaha Genuine Parts,shock belakang motor,tanpa merek,shock belakang motor
+SPM-0032,Shock Belakang Motor Honda Genuine Parts,Spare part motor,Honda Genuine Parts,shock belakang motor,tanpa merek,shock belakang motor
+SPC-0011,Shockbreaker Depan Mobil Bosch,Spare part mobil,Bosch,shockbreaker depan mobil,tanpa merek,shockbreaker depan mobil
+SPC-0012,Shockbreaker Depan Mobil Aftermarket,Spare part mobil,Aftermarket,shockbreaker depan mobil,tanpa merek,shockbreaker depan mobil
+SPC-0019,Water Pump Mobil Denso,Spare part mobil,Denso,water pump mobil,tanpa merek,water pump mobil
+SPC-0020,Water Pump Mobil NGK,Spare part mobil,NGK,water pump mobil,tanpa merek,water pump mobil
+SPC-0021,Water Pump Mobil Aftermarket,Spare part mobil,Aftermarket,water pump mobil,tanpa merek,water pump mobil

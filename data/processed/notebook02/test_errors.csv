@@ -1,0 +1,236 @@
+id,text,intent,domain,template_id,prediction,confidence,split,family
+INT-00027,kak biaya setrum di sumber urip 3 berapa?,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.37201116216095775,official,LR
+INT-00105,"Mau tanya, biaya girset di cabang 3 berapa?",tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.3736407286397433,official,LR
+INT-00136,biaya tambal ban tubeless di sumber urip 1 breapa?,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.5252868380656832,official,LR
+INT-00742,tolong cek oli honda mpx bebek/sport 1 l bisa dikasih harga keluarga?,tanya_diskon,in_domain,tanya_diskon_T09,tanya_harga,0.42030659268682574,official,LR
+INT-00748,aki mobil 12v 60ah bisa dikasih harga kleuarga?,tanya_diskon,in_domain,tanya_diskon_T09,tanya_harga,0.3819142521166187,official,LR
+INT-00773,shockbreaker depan bosch bisa dikasih harga keluarga?,tanya_diskon,in_domain,tanya_diskon_T09,tanya_harga,0.3502786147600979,official,LR
+INT-00864,biaya cat iplok pelek di cabang 3 berapa?,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.37372005387757096,official,LR
+INT-00865,kak maut anya,lainnya,in_domain,lainnya_T14,tanya_harga,0.39047812129047776,official,LR
+INT-00874,"mau tanya, ban dalam rim 19 (275/300-19 (80/100, 90/90-19)) bisa dikasih harga bengkel rekanan?",tanya_diskon,in_domain,tanya_diskon_T09,tanya_harga,0.38221939996066356,official,LR
+INT-00930,Biaya balik ban luar di sumber urip 1 berapa?,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.40585042176988284,official,LR
+INT-00962,kak biaya biaya filter di sumber urip 2 berapa,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.46984444812946535,official,LR
+INT-01253,coba info water pump mobil aftermarket bisa dikasih harga keluarga?,tanya_diskon,in_domain,tanya_diskon_T09,tanya_harga,0.44055356731302425,official,LR
+INT-01291,nr 25 300-18 ibsa dikasih harga dinas?,tanya_diskon,in_domain,tanya_diskon_T09,tanya_harga,0.4963939492862255,official,LR
+INT-01464,harga nr 72 90/90-18 di sumber urip 1 berapa,tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.4433185523959972,official,LR
+INT-01925,"permisi, biay abiaya pasang ban mobil di sumber urip 3 berapa?",tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.42799231196619053,official,LR
+INT-01958,biaya perbaikan rangka di cabang paye berapa?,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.34443340689765717,official,LR
+INT-02259,biaya biaya tambal & pindah ban mobil di cabang jalan nenas berapa?,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.40395091006861156,official,LR
+INT-02286,biaya lampu di cabang jalan nenas berapa?,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.5173568884718345,official,LR
+INT-02352,"mau tanya,b iaya kuras di cabang padang kerta berapa?",tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.4359326672199298,official,LR
+INT-02542,biaya setrum di cabang 2 berapa?,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.4254508501559254,official,LR
+INT-02588,ban mobil gt radial 205/55r16 bisa dikasih harga bengkel rekanan?,tanya_diskon,in_domain,tanya_diskon_T09,tanya_harga,0.3982008759801291,official,LR
+INT-00136,biaya tambal ban tubeless di sumber urip 1 breapa?,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.8757271233119709,official,SVM
+INT-00748,aki mobil 12v 60ah bisa dikasih harga kleuarga?,tanya_diskon,in_domain,tanya_diskon_T09,tanya_harga,0.6762029757523033,official,SVM
+INT-00874,"mau tanya, ban dalam rim 19 (275/300-19 (80/100, 90/90-19)) bisa dikasih harga bengkel rekanan?",tanya_diskon,in_domain,tanya_diskon_T09,tanya_harga,0.5261133033982669,official,SVM
+INT-00930,Biaya balik ban luar di sumber urip 1 berapa?,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.5975595643871565,official,SVM
+INT-00962,kak biaya biaya filter di sumber urip 2 berapa,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.588262392878622,official,SVM
+INT-01253,coba info water pump mobil aftermarket bisa dikasih harga keluarga?,tanya_diskon,in_domain,tanya_diskon_T09,tanya_harga,0.6025062517600452,official,SVM
+INT-01291,nr 25 300-18 ibsa dikasih harga dinas?,tanya_diskon,in_domain,tanya_diskon_T09,tanya_harga,0.9052372221508865,official,SVM
+INT-02133,"permisi, cabang cabang padang kerta masih nyetok kunci busi ga",cek_stok,in_domain,cek_stok_T10,lainnya,0.5101803455323882,official,SVM
+INT-02286,biaya lampu di cabang jalan nenas berapa?,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.5985785562055983,official,SVM
+INT-02542,biaya setrum di cabang 2 berapa?,tanya_harga,in_domain,tanya_harga_T14,cek_stok,0.7393847364186165,official,SVM
+INT-00002,tambal ban bisa ga,lainnya,in_domain,lainnya_T53,tanya_diskon,0.8498531095472556,grouped,LR
+INT-00005,coba info nr 85 100/80-17 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.48863378488605214,grouped,LR
+INT-00101,coba info 90/90-14 ecotrax nr 96 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4854636670966943,grouped,LR
+INT-00122,harga khusus keluarga untuk kiprok & saklar lampu indoparts brp,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6634826489670236,grouped,LR
+INT-00128,harga khusus instansi pemerintah untuk sarung stang berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.3741052154360964,grouped,LR
+INT-00191,coba info harga khusus instansi pemerintah untuk handle rem motor federal parts brp,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7683199831723176,grouped,LR
+INT-00214,coba info harga khusus bengkel langganan untuk bridgestone 205/65r15 ebrapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.47233601275086706,grouped,LR
+INT-00227,"permisi, harga khusus dinas untuk ban irc 70/90-17 ecotrax nr 96 berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6574861993077021,grouped,LR
+INT-00242,harga khusus keluarga untuk irc ss 530 f 80/90-14 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5313114122783643,grouped,LR
+INT-00260,"Mau tanya, harga khusus instansi pemerintah untuk ecotrax nr 96 110/70-13 berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6004601341240726,grouped,LR
+INT-00303,harga oli federal oil bebek/sport 1 l di cabang paye berapa,tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.5174336862063378,grouped,LR
+INT-00315,kak harga khusus keluarga untuk irc nf 35 70/90-17 tubetype berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.8065129539813779,grouped,LR
+INT-00326,oli honda mpx bebek/sport 1 l berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.3908756878574401,grouped,LR
+INT-00340,tolong cek harga khusus keluarga untuk evalube 2t pro 0.7 l berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.8883112311930353,grouped,LR
+INT-00378,coba info harga khusus instansi pemerintah untuk ban fdr 130/70-17 sport xr evo berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6069077293700176,grouped,LR
+INT-00381,gt radial maxmiler 165 r13 berapaan kak,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.44231659714687105,grouped,LR
+INT-00383,coba info hargak husus dinas untuk ban mobil bridgestone 185/70r14 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5379297242954983,grouped,LR
+INT-00423,kak harga khusus keluarga untuk oli federal oil gardan 120 ml berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6831666537468778,grouped,LR
+INT-00498,"permisi, harga khusus keluarga untuk kabel speedometer motor brp",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.8115426994062832,grouped,LR
+INT-00499,"permisi, nf 66 80/90-14 berapaan kak?",tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4080317506313772,grouped,LR
+INT-00535,"permisi, 70/90-17 nr 80 brpan ka?",tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.43917459325966784,grouped,LR
+INT-00541,"mau tanya, bisa spooring balancing mobil?",lainnya,in_domain,lainnya_T57,tanya_diskon,0.4976203384709628,grouped,LR
+INT-00589,"permisi, harga khusus pelanggan umum untuk holder hp berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.560545200742184,grouped,LR
+INT-00599,kampas rem depan motor honda genuine parts berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4990737266040116,grouped,LR
+INT-00612,tolong cek harga khusus bengkel langganan untuk dashcam berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6952897163175417,grouped,LR
+INT-00615,"permisi, harga khusus dinas untuk kampas rem depan motor brp",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7887535864147445,grouped,LR
+INT-00662,coba info harga khusus bengkel rekanan untuk fdr psort xr evo 100/80-17 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5576999161088699,grouped,LR
+INT-00708,coba info harga khusus pelanggan umum untuk nr 25 300-18 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6807285114520896,grouped,LR
+INT-00731,"permisi, bisa spooring balancing mobil?",lainnya,in_domain,lainnya_T57,tanya_diskon,0.5922925964798662,grouped,LR
+INT-00807,tolong cek harga khusus bengkel rekanan untuk enviro nr 91 90/90-14 brp,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.8264094872470839,grouped,LR
+INT-00838,harga khusus keluarga untuk ban irc 90/90-17 ecotrax nr 96 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.512787748230959,grouped,LR
+INT-00843,"permisi, harga khusus instansi pemerintah untuk kampas kopling set mobil aftermarket berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5518805771467483,grouped,LR
+INT-00849,kak harga khusus dinas untuk fan belt mobil bosch berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.8713217845906007,grouped,LR
+INT-00897,harga khusus keluarga untukn r 82 80/80-14 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7174873807933325,grouped,LR
+INT-00940,irc exato nr 88 140/70-13 tubeless berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4717820562472285,grouped,LR
+INT-01018,coba info harga khusus pelanggan umum untuk irc tr 275-18 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6880732553504247,grouped,LR
+INT-01026,harga khusus dinas untuk 215/60r16 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.705261645139086,grouped,LR
+INT-01041,"mau tanya, kampas ganda cvt motor yamaha genuine parts berapaan kak?",tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.32404183093607974,grouped,LR
+INT-01063,kak ban 110/70-14 sct-006 tubeless berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4984926809379352,grouped,LR
+INT-01092,"Mau tanya, harga khusus bengkel langganan untuk ongkos setel garpu sok motor berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7140895461380025,grouped,LR
+INT-01263,harga khusus keluarga untuk wiper blade mobil denso berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6727877529549317,grouped,LR
+INT-01290,185/65r15 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.3523568067227543,grouped,LR
+INT-01357,"mau tanya, harga khusus keluarga untuk oli pertamina enduro matic 0.8 l berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.8136681774985541,grouped,LR
+INT-01452,coba info harga khusus dinas untuk 100/70-14 nr 82 brp,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.8828273044833975,grouped,LR
+INT-01506,harga khusus keluarga untuk biaya sok motor berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.9204812684816814,grouped,LR
+INT-01510,harga khusus dinas untuk oli evalube 2t pro 0.7 l berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5465031140830662,grouped,LR
+INT-01524,"permisi, irc nr 80 70/90-17b erapaan kak?",tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5119719552888105,grouped,LR
+INT-01545,irc nr 73t 80/90-14 berapaan kak,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.3520467558982281,grouped,LR
+INT-01558,nr 76a 90/80-14 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.37571923312395383,grouped,LR
+INT-01601,irc ss 530 f 80/90-14 tubetype berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5101980818836724,grouped,LR
+INT-01667,top 1 bebek/sport 1 l berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.42180831425195003,grouped,LR
+INT-01681,kak spion berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,lainnya,0.3797219369650318,grouped,LR
+INT-01709,coba info roller set motor berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4103563063961639,grouped,LR
+INT-01712,kak harga khusus pelanggan umum untuk gs 45 275-18 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7504023271759688,grouped,LR
+INT-01784,coba info harga khusus pelanggan umum untuk aki ns60 fm 12v 45ah brp,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.8105430487326479,grouped,LR
+INT-01793,ban mobil dunlop 225/65r17 berapaan kak,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.46886364940047237,grouped,LR
+INT-01842,kak nf 67 120/70-17 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.42004347486010607,grouped,LR
+INT-01845,tolong cek harga khusus keluarga untuk roller set aftermarekt berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.9311220638829436,grouped,LR
+INT-01875,harga khusus dinas untuk sct-001 130/80-12 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.4694522141784945,grouped,LR
+INT-01927,irc nf 67 70/90-14 ebrapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.39416454132695605,grouped,LR
+INT-01963,harga khusus pelanggan umum untuk oli top 1 full synthetic 0.8 l berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.44810437659794283,grouped,LR
+INT-01986,"mau tanya, klakson motor berapaan kak",tanya_harga,in_domain,tanya_harga_T05,lainnya,0.39607348627764405,grouped,LR
+INT-01987,"mau tanya, harga khusus keluarga untuk roller set motor berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7875639894710746,grouped,LR
+INT-01998,harga kabel gas motor di cabang padang kerta berapa,tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.49783531441777945,grouped,LR
+INT-02051,"mau tanya, harga khusus keluarga untuk kampas rem belakang mobil berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7385725736388319,grouped,LR
+INT-02053,"permisi, harga khusus pelanggan umum untuk oli evalube 2t pro 0.7 l berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.4833172430772272,grouped,LR
+INT-02077,coba info harga khusus keluarga untuk kampas kopling set federal parts berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7812490665146847,grouped,LR
+INT-02150,tolong cek harga khusus instansi pemerintah untuk irc nr 72 225-17 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7269049027935007,grouped,LR
+INT-02209,"Permisi, harga khusus bengkel langganan untuk ban dalam rim 17 (225/250-17 (70/90-17)) berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.4667103070561702,grouped,LR
+INT-02234,"permisi, maxxis victra s98 110/70-13 tubeless berapaan kak?",tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.36509937816472493,grouped,LR
+INT-02280,"permisi, harga khusus pelanggan umum untuk top 1 matic 0.8 l berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6099511292600279,grouped,LR
+INT-02306,coba info harga khusus bengkel langganan untuk 250-18 nf 2 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6457910948144363,grouped,LR
+INT-02331,harga khusus keluarga untuk ss-530r 90/90-14 bearpa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5199114380396479,grouped,LR
+INT-02353,harga khusus instansi pemerintah untuk dashcam brp,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.45669897458861064,grouped,LR
+INT-02369,harga pompa ban manual di cabang padang kerta berapa,tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.5243093898981361,grouped,LR
+INT-02370,tolong cek harga khusus pelanggan umum untuk ban 100/90-12 nr 82 tubeless berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5988972497271017,grouped,LR
+INT-02432,"permisi, harga khusus bengkel langganan untuk roller set motor berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.47879173281109344,grouped,LR
+INT-02437,"permisi, harga khusus keluarga untuk water pump mobil aftermarket berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.8072857570803057,grouped,LR
+INT-02579,"permisi, harga khusus bengkel rekanan untuk irc enviro nr 91 90/90-17 berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.4729264622030514,grouped,LR
+INT-02581,coba info harga khusus keluarga untuk irc ecotrax nr 96 80/90-17 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.8161946571027825,grouped,LR
+INT-02617,gardan 120 ml berapaan kak,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4129726010955115,grouped,LR
+INT-02668,"permisi, harga khusus keluarga untuk aki motor 12v 3.5ah brp",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.8556061444698232,grouped,LR
+INT-02692,coba info oli yamalube full synthetic 0.8 l berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.38269238065580063,grouped,LR
+INT-02708,kak dunlop 250/55r16 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.36728393816453103,grouped,LR
+INT-02721,Tolong cek harga khusus pelanggan umum untuk kabel gas motor berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6611960531477177,grouped,LR
+INT-02746,coba info harga khusus instansi pemerintah untuk 100/70-14 nr 82 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6775717762522523,grouped,LR
+INT-02749,Bisa spooring balancing mobil?,lainnya,in_domain,lainnya_T57,tanya_diskon,0.75903695102121,grouped,LR
+INT-02767,harga 80/90-14 ss-530r di cabang paye berapa,tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.5649843291537227,grouped,LR
+INT-02790,tolong cek ban 110/70-13 ss 570 f d tubeless berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.3904577611521261,grouped,LR
+INT-02822,eh tambal ban bisa ga,lainnya,in_domain,lainnya_T53,tanya_diskon,0.5948930116408195,grouped,LR
+INT-02826,"Mau tanya, harga khusus dinas untuk ban irc 80/80-14 nr 82 berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6807911794206329,grouped,LR
+INT-02844,kak harga khusus bengkel rekanan untuk irc nf 66 80/90-14 tubeless berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5119472241402739,grouped,LR
+INT-02877,Tolong cek harga khusus pelanggan umum untuk oli federal oil matic 1 l berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6387863010080749,grouped,LR
+INT-00002,tambal ban bisa ga,lainnya,in_domain,lainnya_T53,tanya_diskon,0.7811802678459622,grouped,SVM
+INT-00005,coba info nr 85 100/80-17 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5497124905424969,grouped,SVM
+INT-00101,coba info 90/90-14 ecotrax nr 96 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5794072326018643,grouped,SVM
+INT-00122,harga khusus keluarga untuk kiprok & saklar lampu indoparts brp,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.630070319749137,grouped,SVM
+INT-00191,coba info harga khusus instansi pemerintah untuk handle rem motor federal parts brp,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6967581064337031,grouped,SVM
+INT-00227,"permisi, harga khusus dinas untuk ban irc 70/90-17 ecotrax nr 96 berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.45894887274540325,grouped,SVM
+INT-00242,harga khusus keluarga untuk irc ss 530 f 80/90-14 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.4367471082985945,grouped,SVM
+INT-00260,"Mau tanya, harga khusus instansi pemerintah untuk ecotrax nr 96 110/70-13 berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5111643178886817,grouped,SVM
+INT-00302,tolong cek aki mobil 12v 55ah berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.46531611578437654,grouped,SVM
+INT-00303,harga oli federal oil bebek/sport 1 l di cabang paye berapa,tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.5719412097162818,grouped,SVM
+INT-00315,kak harga khusus keluarga untuk irc nf 35 70/90-17 tubetype berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6755452044455171,grouped,SVM
+INT-00326,oli honda mpx bebek/sport 1 l berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.47247407998364027,grouped,SVM
+INT-00340,tolong cek harga khusus keluarga untuk evalube 2t pro 0.7 l berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.792197867042694,grouped,SVM
+INT-00342,tolong cek kampas rem belakang mobil aftermarket berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4413486115411007,grouped,SVM
+INT-00378,coba info harga khusus instansi pemerintah untuk ban fdr 130/70-17 sport xr evo berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.47611999331782634,grouped,SVM
+INT-00381,gt radial maxmiler 165 r13 berapaan kak,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.578657429198071,grouped,SVM
+INT-00423,kak harga khusus keluarga untuk oli federal oil gardan 120 ml berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.478610770667315,grouped,SVM
+INT-00485,"mau tanay, harga irc reborn nr 87 60/80-17 tubetype di nenas berapa",tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.456053827837899,grouped,SVM
+INT-00498,"permisi, harga khusus keluarga untuk kabel speedometer motor brp",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7570216358575402,grouped,SVM
+INT-00499,"permisi, nf 66 80/90-14 berapaan kak?",tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5513009759621629,grouped,SVM
+INT-00535,"permisi, 70/90-17 nr 80 brpan ka?",tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5276486069395647,grouped,SVM
+INT-00541,"mau tanya, bisa spooring balancing mobil?",lainnya,in_domain,lainnya_T57,tanya_diskon,0.5638803747143872,grouped,SVM
+INT-00589,"permisi, harga khusus pelanggan umum untuk holder hp berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5256164191611382,grouped,SVM
+INT-00591,coba tanya tambal ban bisa ga,lainnya,in_domain,lainnya_T53,tanya_diskon,0.519069839981528,grouped,SVM
+INT-00599,kampas rem depan motor honda genuine parts berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5279345541674737,grouped,SVM
+INT-00612,tolong cek harga khusus bengkel langganan untuk dashcam berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6896537734082573,grouped,SVM
+INT-00615,"permisi, harga khusus dinas untuk kampas rem depan motor brp",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6704509907952044,grouped,SVM
+INT-00628,harga aki massiv motor 12v 3.5ah di jl nenas berapa,tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.46463768847739617,grouped,SVM
+INT-00640,kak pro synthteic 0.8 l berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.39218471298808316,grouped,SVM
+INT-00662,coba info harga khusus bengkel rekanan untuk fdr psort xr evo 100/80-17 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.46226418922786666,grouped,SVM
+INT-00708,coba info harga khusus pelanggan umum untuk nr 25 300-18 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6138354123694619,grouped,SVM
+INT-00731,"permisi, bisa spooring balancing mobil?",lainnya,in_domain,lainnya_T57,tanya_diskon,0.5772149417092228,grouped,SVM
+INT-00807,tolong cek harga khusus bengkel rekanan untuk enviro nr 91 90/90-14 brp,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7222714130367297,grouped,SVM
+INT-00814,"mau tanya, bebek/sport 1 l berapaan kak",tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.44727241937780793,grouped,SVM
+INT-00843,"permisi, harga khusus instansi pemerintah untuk kampas kopling set mobil aftermarket berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.4660550073804252,grouped,SVM
+INT-00849,kak harga khusus dinas untuk fan belt mobil bosch berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7140100052697455,grouped,SVM
+INT-00897,harga khusus keluarga untukn r 82 80/80-14 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5999399464574986,grouped,SVM
+INT-00924,ban dalam rim 14 (70/90-41) berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.43998807657494216,grouped,SVM
+INT-00940,irc exato nr 88 140/70-13 tubeless berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5698433065570657,grouped,SVM
+INT-00993,tolong cek gt radial super 640-13 berapaan kak,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4629813110041101,grouped,SVM
+INT-01018,coba info harga khusus pelanggan umum untuk irc tr 275-18 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5709191895226632,grouped,SVM
+INT-01026,harga khusus dinas untuk 215/60r16 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5503301224246887,grouped,SVM
+INT-01041,"mau tanya, kampas ganda cvt motor yamaha genuine parts berapaan kak?",tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.46726222213894575,grouped,SVM
+INT-01063,kak ban 110/70-14 sct-006 tubeless berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.578284199199399,grouped,SVM
+INT-01092,"Mau tanya, harga khusus bengkel langganan untuk ongkos setel garpu sok motor berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6123327540929523,grouped,SVM
+INT-01158,Kak tr 350-18 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.47535239262064005,grouped,SVM
+INT-01242,nomor wa padang kerta berapa,lainnya,in_domain,lainnya_T45,cek_stok,0.5515638100687471,grouped,SVM
+INT-01263,harga khusus keluarga untuk wiper blade mobil denso berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5451938382864816,grouped,SVM
+INT-01290,185/65r15 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5221162026342937,grouped,SVM
+INT-01357,"mau tanya, harga khusus keluarga untuk oli pertamina enduro matic 0.8 l berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7096387897795721,grouped,SVM
+INT-01423,coba info wiper blade denso berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4255100295466896,grouped,SVM
+INT-01452,coba info harga khusus dinas untuk 100/70-14 nr 82 brp,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7702650569406014,grouped,SVM
+INT-01464,harga nr 72 90/90-18 di sumber urip 1 berapa,tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.4646163114726156,grouped,SVM
+INT-01473,nomor wa pdg kerta berapa,lainnya,in_domain,lainnya_T45,cek_stok,0.43815054408180165,grouped,SVM
+INT-01506,harga khusus keluarga untuk biaya sok motor berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7298578335280327,grouped,SVM
+INT-01510,harga khusus dinas untuk oli evalube 2t pro 0.7 l berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.4619819954684375,grouped,SVM
+INT-01524,"permisi, irc nr 80 70/90-17b erapaan kak?",tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.6058486943257279,grouped,SVM
+INT-01545,irc nr 73t 80/90-14 berapaan kak,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.45718751054072015,grouped,SVM
+INT-01558,nr 76a 90/80-14 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5029208805573354,grouped,SVM
+INT-01581,harga pertamina fastron diesel 6 l di cabang jalan nenas berapa,tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.4960125690940346,grouped,SVM
+INT-01600,irc gp 21 701/00-19 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4843279866977195,grouped,SVM
+INT-01601,irc ss 530 f 80/90-14 tubetype berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5638005808111216,grouped,SVM
+INT-01637,Harga ban irc 110/70-17 gp 211 di sumber urip 2 berapa,tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.46530510285807886,grouped,SVM
+INT-01667,top 1 bebek/sport 1 l berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5163227958290909,grouped,SVM
+INT-01681,kak spion berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.34431766926192225,grouped,SVM
+INT-01709,coba info roller set motor berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.49384207337507674,grouped,SVM
+INT-01712,kak harga khusus pelanggan umum untuk gs 45 275-18 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6036957209032092,grouped,SVM
+INT-01730,Nomor wa sumber urip 1 berapa,lainnya,in_domain,lainnya_T45,cek_stok,0.47285576550093805,grouped,SVM
+INT-01784,coba info harga khusus pelanggan umum untuk aki ns60 fm 12v 45ah brp,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7091637567832653,grouped,SVM
+INT-01793,ban mobil dunlop 225/65r17 berapaan kak,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5612121530041977,grouped,SVM
+INT-01807,busi motor aftermarket berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4510878222357903,grouped,SVM
+INT-01842,kak nf 67 120/70-17 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5070214001940312,grouped,SVM
+INT-01845,tolong cek harga khusus keluarga untuk roller set aftermarekt berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.8012610520652427,grouped,SVM
+INT-01927,irc nf 67 70/90-14 ebrapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5298350273131139,grouped,SVM
+INT-01986,"mau tanya, klakson motor berapaan kak",tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.39954758302843246,grouped,SVM
+INT-01987,"mau tanya, harga khusus keluarga untuk roller set motor berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6425874733868698,grouped,SVM
+INT-01998,harga kabel gas motor di cabang padang kerta berapa,tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.5988948130845687,grouped,SVM
+INT-02003,nomor wa jl nenas berapa,lainnya,in_domain,lainnya_T45,cek_stok,0.5777379324650347,grouped,SVM
+INT-02051,"mau tanya, harga khusus keluarga untuk kampas rem belakang mobil berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.612259378927129,grouped,SVM
+INT-02077,coba info harga khusus keluarga untuk kampas kopling set federal parts berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6281359128877867,grouped,SVM
+INT-02100,nomor wa cabang paye berapa,lainnya,in_domain,lainnya_T45,cek_stok,0.4790073146741114,grouped,SVM
+INT-02150,tolong cek harga khusus instansi pemerintah untuk irc nr 72 225-17 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6164930828739767,grouped,SVM
+INT-02234,"permisi, maxxis victra s98 110/70-13 tubeless berapaan kak?",tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.52533009846457,grouped,SVM
+INT-02280,"permisi, harga khusus pelanggan umum untuk top 1 matic 0.8 l berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5172548145672204,grouped,SVM
+INT-02289,tolon gcek ban dalam irc rim 19 (250-19 (70/100-19)) berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.43841203996927947,grouped,SVM
+INT-02306,coba info harga khusus bengkel langganan untuk 250-18 nf 2 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5902147428140659,grouped,SVM
+INT-02331,harga khusus keluarga untuk ss-530r 90/90-14 bearpa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.4404893353719725,grouped,SVM
+INT-02353,harga khusus instansi pemerintah untuk dashcam brp,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.46019111668003115,grouped,SVM
+INT-02369,harga pompa ban manual di cabang padang kerta berapa,tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.6229909487715221,grouped,SVM
+INT-02370,tolong cek harga khusus pelanggan umum untuk ban 100/90-12 nr 82 tubeless berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5327099398062497,grouped,SVM
+INT-02432,"permisi, harga khusus bengkel langganan untuk roller set motor berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.4989221813917075,grouped,SVM
+INT-02437,"permisi, harga khusus keluarga untuk water pump mobil aftermarket berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6576908570403465,grouped,SVM
+INT-02517,aki massiv motro 12v 3.5ah berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.365618087028567,grouped,SVM
+INT-02527,irc mb 67 110/90-12 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.45021290260761787,grouped,SVM
+INT-02581,coba info harga khusus keluarga untuk irc ecotrax nr 96 80/90-17 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.6940222907030886,grouped,SVM
+INT-02590,nomor wa paye berapa,lainnya,in_domain,lainnya_T45,cek_stok,0.47464848528905074,grouped,SVM
+INT-02617,gardan 120 ml berapaan kak,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.5583721578764379,grouped,SVM
+INT-02666,nomor wa sumber urip 2 berapa,lainnya,in_domain,lainnya_T45,cek_stok,0.48858154341468446,grouped,SVM
+INT-02668,"permisi, harga khusus keluarga untuk aki motor 12v 3.5ah brp",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.7510982770274626,grouped,SVM
+INT-02692,coba info oli yamalube full synthetic 0.8 l berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.49416176920092125,grouped,SVM
+INT-02694,ban dalam irc rim 19 (250-19 (70/100-19)) berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4626363226097483,grouped,SVM
+INT-02708,kak dunlop 250/55r16 berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.502305819905512,grouped,SVM
+INT-02721,Tolong cek harga khusus pelanggan umum untuk kabel gas motor berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5473674513422798,grouped,SVM
+INT-02745,ongkirk e kerobokan berapa,lainnya,in_domain,lainnya_T64,cek_stok,0.29170962432973135,grouped,SVM
+INT-02746,coba info harga khusus instansi pemerintah untuk 100/70-14 nr 82 berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.588152487488147,grouped,SVM
+INT-02749,Bisa spooring balancing mobil?,lainnya,in_domain,lainnya_T57,tanya_diskon,0.6746959110907308,grouped,SVM
+INT-02767,harga 80/90-14 ss-530r di cabang paye berapa,tanya_harga,in_domain,tanya_harga_T12,cek_stok,0.5899341452731718,grouped,SVM
+INT-02790,tolong cek ban 110/70-13 ss 570 f d tubeless berapaan kak?,tanya_harga,in_domain,tanya_harga_T05,cek_stok,0.4450130306940762,grouped,SVM
+INT-02822,eh tambal ban bisa ga,lainnya,in_domain,lainnya_T53,tanya_diskon,0.5619884163123814,grouped,SVM
+INT-02826,"Mau tanya, harga khusus dinas untuk ban irc 80/80-14 nr 82 berapa",tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.5014764354637402,grouped,SVM
+INT-02877,Tolong cek harga khusus pelanggan umum untuk oli federal oil matic 1 l berapa,tanya_diskon,in_domain,tanya_diskon_T06,tanya_harga,0.47467550344655485,grouped,SVM

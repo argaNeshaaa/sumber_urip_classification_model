@@ -1,0 +1,33 @@
+text,intent,text_clean,exact_overlap,prediction,confidence
+keluar duit berapa buat satu busi,tanya_harga,keluar duit berapa buat satu busi,False,lainnya,0.5057319206505264
+ongkos beli aki itu berapaan ya,tanya_harga,ongkos beli aki itu berapaan ya,False,tanya_harga,0.552468096854931
+nominal jual seal shock yang ini brp,tanya_harga,nominal jual seal shock yang ini brp,False,lainnya,0.6951209652710288
+oli mesin satu botol kena berapa rupiah,tanya_harga,oli mesin satu botol kena berapa rupiah,False,lainnya,0.42161135133879263
+minta pricelist satuan kampas depan,tanya_harga,minta pricelist satuan kampas depan,False,tanya_harga,0.8121313430517517
+hrg ecer ban belakang ini dong,tanya_harga,hrg ecer ban belakang ini dong,False,lainnya,0.6297881534248422
+berapa rupiah harus saya bayar untuk filter udara,tanya_harga,berapa rupiah harus saya bayar untuk filter udara,False,lainnya,0.5645339357792164
+ada info banderol roller yang kecil?,tanya_harga,ada info banderol roller yang kecil?,False,lainnya,0.5234819682656922
+kalau langganan bengkel bisa kurang dari harga label ga,tanya_diskon,kalau langganan bengkel bisa kurang dari harga label ga,False,tanya_diskon,0.9713090945216829
+ada potongan khusus buat instansi nggak nih,tanya_diskon,ada potongan khusus buat instansi nggak nih,False,tanya_diskon,0.7755198256526091
+barang ini boleh ditawar sampai berapa persen,tanya_diskon,barang ini boleh ditawar sampai berapa persen,False,tanya_diskon,0.801098423945134
+mitra dapat harga khusus berapa,tanya_diskon,mitra dapat harga khusus berapa,False,tanya_harga,0.9504751399843028
+bisa kasih rabat untuk pembelian bengkel,tanya_diskon,bisa kasih rabat untuk pembelian bengkel,False,tanya_diskon,0.6967380713396927
+keluarga pemilik dapat potongan juga kah,tanya_diskon,keluarga pemilik dapat potongan juga kah,False,tanya_diskon,0.9692588807895826
+diskonnya buat pembeli biasa bisa dinego?,tanya_diskon,diskonnya buat pembeli biasa bisa dinego?,False,tanya_diskon,0.8219921453842876
+ada harga khusus grosir rekanan untuk seal ini,tanya_diskon,ada harga khusus grosir rekanan untuk seal ini,False,tanya_diskon,0.42862794942387966
+di rak paye masih nyisa berapa biji busi,cek_stok,di rak paye masih nyisa berapa biji busi,False,cek_stok,0.5330276797817568
+tolong pastiin aki ini ready di nenas,cek_stok,tolong pastiin aki ini ready di nenas,False,cek_stok,0.9034362508306731
+cabang pk punya barang ini sekarang nggak,cek_stok,cabang pk punya barang ini sekarang nggak,False,lainnya,0.6876767243513275
+filter udara tinggal satu atau masih banyak,cek_stok,filter udara tinggal satu atau masih banyak,False,lainnya,0.5377210992908061
+sisa unit ban yang ukuran itu di gerai dua berapa,cek_stok,sisa unit ban yang ukuran itu di gerai dua berapa,False,cek_stok,0.4188294279061805
+barangnya kosong atau tersedia di padang kerta,cek_stok,barangnya kosong atau tersedia di padang kerta,False,cek_stok,0.8846241580588016
+cek persediaan roller dong masih ada kah,cek_stok,cek persediaan roller dong masih ada kah,False,tanya_diskon,0.368947672283004
+ada berapa pcs kampas yang bisa langsung diambil,cek_stok,ada berapa pcs kampas yang bisa langsung diambil,False,tanya_diskon,0.6835573101534442
+permisi selamat sore semuanya,lainnya,permisi selamat sore semuanya,False,lainnya,0.947439473126675
+bengkel bisa bantu ganti rantai nggak ya,lainnya,bengkel bisa bantu ganti rantai nggak ya,False,lainnya,0.5344962939553062
+alamat lengkap gerai ketiga di mana,lainnya,alamat lengkap gerai ketiga di mana,False,lainnya,0.957915156257779
+boleh bayar pakai transfer bank kah,lainnya,boleh bayar pakai transfer bank kah,False,lainnya,0.9509475668962737
+tolong jelaskan orbit planet saturnus,lainnya,tolong jelaskan orbit planet saturnus,False,lainnya,0.8586628939658426
+buatkan puisi tentang awan ungu,lainnya,buatkan puisi tentang awan ungu,False,lainnya,0.9041971316636672
+berapa hasil integral sinus x,lainnya,berapa hasil integral sinus x,False,tanya_harga,0.6851233147709594
+cara bikin kue lapis yang lembut,lainnya,cara bikin kue lapis yang lembut,False,lainnya,0.9540367319248175

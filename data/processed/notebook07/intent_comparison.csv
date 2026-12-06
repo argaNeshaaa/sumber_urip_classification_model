@@ -1,0 +1,3 @@
+method,accuracy,macro_f1
+ml_intent,0.8,0.8257575757575758
+hybrid_intent,1.0,1.0

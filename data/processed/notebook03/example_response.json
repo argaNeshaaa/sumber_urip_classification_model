@@ -1,0 +1,32 @@
+{
+  "product": {
+    "status": "not_found",
+    "id": null,
+    "candidate_ids": [],
+    "matches": [],
+    "candidates": []
+  },
+  "branch": {
+    "status": "resolved",
+    "id": "BR03",
+    "candidate_ids": [
+      "BR03"
+    ],
+    "matches": [
+      {
+        "alias": "paye",
+        "start": 29,
+        "end": 33,
+        "candidate_ids": [
+          "BR03"
+        ]
+      }
+    ]
+  },
+  "customer_type": {
+    "status": "not_found",
+    "id": null,
+    "candidate_ids": [],
+    "matches": []
+  }
+}

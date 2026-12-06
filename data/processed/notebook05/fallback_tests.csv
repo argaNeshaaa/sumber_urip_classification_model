@@ -1,0 +1,4 @@
+adapter,generation,answer
+GoodLLM,llm_validated,"Yamalube Matic 0.8 L memiliki harga daftar Rp46.500. Data simulasi, bukan informasi aktual UMKM."
+BadLLM,fallback,"Harga daftar Yamalube Matic 0.8 L adalah Rp46.500. Data simulasi, bukan informasi aktual UMKM."
+FailedLLM,fallback,"Harga daftar Yamalube Matic 0.8 L adalah Rp46.500. Data simulasi, bukan informasi aktual UMKM."

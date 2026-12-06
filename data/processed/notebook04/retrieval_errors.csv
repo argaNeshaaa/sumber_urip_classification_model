@@ -1,0 +1,450 @@
+split,method,text,expected,rank,top5
+official,lexical,gardan 120 ml bisa dikasih harga bengkel rekanan,OLI-0021,6,OLI-0026|OLI-0012|OLI-0008|OLI-0003|OLI-0017
+official,lexical,stok 1 l di pk berapa,OLI-0047,31,OLI-0042|OLI-0038|OLI-0007|SRV-0011|SRV-0019
+official,lexical,info harga 1 l dong,OLI-0047,14,LNY-0012|SRV-0012|OLI-0038|OLI-0024|OLI-0039
+official,dense,tolong cek ban irc 300-17 nr 25 bisa dikasih harga instansi pemerintah?,BNM-0071,32,OLI-0008|OLI-0052|BNM-0193|SRV-0005|BNC-0022
+official,dense,"mau tanya, stok aki gs astra mobil 12v 45ah di sumber urip 3 berapa",AKI-0007,11,AKI-0002|AKI-0004|AKI-0001|AKI-0009|AKI-0010
+official,dense,"mau tanya, sisa irc tr 300-18 tubetype di sumber urip 1 berapa",BNM-0085,20,BNM-0063|BNM-0037|BNM-0058|BNM-0043|BNM-0087
+official,dense,"berapa ban dalam rim 18 (275/300-18 (80/100, 90/90-18))?",BNM-0203,11,BNM-0192|BNM-0194|BNM-0193|BNM-0196|BNM-0199
+official,dense,kak biaya setrum di sumber urip 3 berapa?,SRV-0005,6,OLI-0003|OLI-0026|OLI-0051|OLI-0012|OLI-0049
+official,dense,stok ban irc 80/90-14 ecotrax nr 96 di sumber urip 2 berapa,BNM-0118,9,BNM-0097|BNM-0098|BNM-0164|BNM-0151|BNM-0102
+official,dense,tolong cek tarif kiprok sekarang brp kak,SRV-0016,249,AKI-0009|AKI-0010|ACC-0015|LNY-0012|AKI-0008
+official,dense,tolong cek ban irc 300-17 sp 1m bisa dikasih harga bengkel langganan?,BNM-0072,155,BNM-0193|BNM-0199|BNM-0207|BNM-0203|BNM-0204
+official,dense,Tolong cek stok 120/70-17 nf 67 di cabang padang kerta berapa,BNM-0173,142,BNM-0193|BNM-0207|BNM-0199|BNM-0196|BNM-0194
+official,dense,coba info cek stok 70/90-17 nf 63b di cabang paye,BNM-0023,84,BNM-0193|BNM-0199|BNM-0196|BNM-0207|BNM-0198
+official,dense,coba info biaya ongkso ganti oli di cabang 3 berapa?,SRV-0006,37,LNY-0002|OLI-0008|OLI-0005|OLI-0006|OLI-0009
+official,dense,"mau tanya, cabang sumber urip 1 masih nyetok ban 150/60-17 exato nr 88 tubeless ga",BNM-0181,6,BNM-0166|BNM-0178|BNM-0155|BNM-0162|BNM-0154
+official,dense,"mau tanya, cabang cabang 2 masih nyetok nf 66 90/80-17 ga",BNM-0161,98,BNC-0035|BNM-0039|BNC-0036|BNM-0033|BNM-0038
+official,dense,biaya biaya pindah ban mobil di cabang 3 berapa?,SRV-0020,9,ACC-0015|SRV-0001|SRV-0012|LNY-0002|ACC-0005
+official,dense,90/80-14 nr 87z bisa dikasih harga pelanggan umum,BNM-0123,100,AKI-0010|AKI-0009|BNM-0199|BNM-0193|ACC-0015
+official,dense,"kalau keluarga, diskon handle rem motor berapa?",SPM-0041,160,LNY-0004|SRV-0001|ACC-0003|ACC-0007|SRV-0002
+official,dense,"Permisi, biaya ganti v-belt di pdg kerta berapa?",SRV-0015,20,BNM-0203|BNM-0193|BNM-0204|BNM-0207|BNM-0199
+official,dense,"mau tanya, biaya ongkos perbaikan rangka di pdg kerta berapa?",SRV-0018,80,OLI-0051|OLI-0008|SRV-0005|OLI-0012|OLI-0049
+official,dense,"mau tanya, exato nr 88 150/60-17 bisa dikasih harga keluarga?",BNM-0181,66,AKI-0010|AKI-0008|AKI-0009|BNC-0026|BNC-0023
+official,dense,"permisi, oli top 1 bebek/sport 1 l bisa dikasih harga instansi pemerintah?",OLI-0025,17,OLI-0007|OLI-0008|OLI-0006|OLI-0005|OLI-0009
+official,dense,coba info minta harga jasa kolter & stes mesin,SRV-0010,31,LNY-0007|LNY-0009|LNY-0005|ACC-0015|LNY-0012
+official,dense,"kak kalau bengkel rekanan, dsikon 100/90-12 nr 82 berapa?",BNM-0096,64,OLI-0012|AKI-0010|BNM-0199|AKI-0009|OLI-0026
+official,dense,tolong cek biaya nogkos ganti air radiator di paye berapa?,SRV-0017,18,LNY-0006|LNY-0009|LNY-0012|LNY-0011|BNM-0207
+official,dense,stikers triping bisa dikasih harga bengkel langganan?,ACC-0006,18,ACC-0016|SPC-0003|LNY-0006|SPC-0011|LNY-0012
+official,dense,tolong cek ban irc 80/80-14 rn 82 bisa dikasih harga keluarga?,BNM-0004,73,BNM-0193|BNM-0199|BNM-0203|BNM-0204|BNM-0207
+official,dense,"permisi, 300-17 nr 25 bisa dikasih harga keluarga?",BNM-0071,69,BNC-0023|SRV-0005|BNC-0010|BNC-0026|BNC-0029
+official,dense,tolong cek stok rx-01 r 90/80-17 di sumber urip 2 berapa,BNM-0163,52,AKI-0010|AKI-0014|AKI-0015|AKI-0009|AKI-0017
+official,dense,TOLONG CEK BIAYA LAS RINGAN DI PAYE BERAPA?,SRV-0018,80,SRV-0019|SRV-0016|LNY-0004|BNM-0193|BNM-0203
+official,dense,stok busi motor dip adang kerta berapa,SPM-0010,290,AKI-0002|AKI-0006|AKI-0001|AKI-0005|OLI-0037
+official,dense,"mau tanya, tarif biaya laher sekarang brp kak",SRV-0014,15,SRV-0005|LNY-0012|OLI-0026|LNY-0004|AKI-0009
+official,dense,"mau tanya, minta harga jasa ganti oli & filter",SRV-0006,7,LNY-0002|LNY-0009|OLI-0008|LNY-0006|OLI-0009
+official,dense,tolong cek biaya ongkos ganti oli & filter di jln nenas berapa?,SRV-0006,16,LNY-0002|OLI-0008|OLI-0005|LNY-0009|LNY-0011
+official,dense,coba info stok exato nr 88 120/70-13 ada,BNM-0107,107,AKI-0010|AKI-0009|AKI-0008|AKI-0007|AKI-0012
+official,dense,"mau tanya, untuk instansi pemerintah, 100/80-14 gp 5 dapat potongan berapa persen?",BNM-0133,34,OLI-0008|OLI-0052|OLI-0051|OLI-0012|OLI-0005
+official,dense,"untuk pelanggan umum, victra s98 110/70-13 dapat potongan berapa persen?",BNM-0214,35,BNM-0193|BNM-0207|BNM-0203|OLI-0012|BNM-0199
+official,dense,Coba info ban irc 80/90-14 gp 5 kalau ambil banyak dapat diskon?,BNM-0119,6,BNM-0036|BNM-0019|BNM-0152|BNM-0127|BNM-0203
+official,dense,Coba info di jl nenas ada irc exato nr 88 80/80-14 tubeless ga,BNM-0117,11,BNM-0171|BNM-0178|BNM-0150|BNM-0175|BNM-0166
+official,dense,"mau tanya, kalaud inas, diskon irc gs 45 275-17 berapa?",BNM-0070,61,BNM-0193|BNM-0203|BNM-0207|BNM-0204|BNM-0194
+official,dense,"tolong cek nutuk pelanggan umum, aki yuasa mobil 12v 45ah dapat potongan berapa persen?",AKI-0009,25,LNY-0004|LNY-0003|ACC-0015|LNY-0002|AKI-0002
+official,dense,"mau tanya, cabang cabang 3 masih nyetok irc exato nr 88 150/60-17 ga?",BNM-0181,85,BNM-0021|BNM-0039|BNM-0033|BNM-0020|BNM-0029
+official,dense,coba info cabang sumber urip 3 masih nyetok reborn nr 87 90/80-14 ga?,BNM-0125,16,AKI-0010|AKI-0009|AKI-0014|AKI-0017|AKI-0015
+official,dense,kak pewangi bisa dikasih harga keluarga?,ACC-0010,170,AKI-0018|AKI-0014|SRV-0014|SRV-0020|OLI-0002
+official,dense,"permisi, cabang cabang 3 masih nyetok 275-17 tr ga",BNM-0069,23,BNC-0034|BNM-0056|BNC-0031|BNM-0065|BNM-0067
+official,dense,stok 195/65r15 di pyae berapa,BNC-0014,14,BNC-0013|BNM-0196|BNC-0009|BNC-0037|BNM-0199
+official,dense,tolong cek stok ban irc 250-17 nf 6 di jln nenas berapa,BNM-0060,88,BNC-0023|AKI-0015|OLI-0047|BNM-0194|AKI-0010
+official,dense,"untuk bengkel langganan, ban irc 120/70-17 rx-01 r dapat potongan berapa persen?",BNM-0045,18,OLI-0051|BNM-0199|BNM-0193|BNM-0207|BNM-0203
+official,dense,coba info stok nr 57 80/90-18 ada?,BNM-0046,32,AKI-0010|BNM-0193|BNM-0199|BNM-0195|BNM-0203
+official,dense,kak irc nr 80 70/90-17 bisa dikasih harga keluarga?,BNM-0028,64,BNM-0199|BNM-0193|AKI-0010|BNM-0135|BNM-0125
+official,dense,potongan harga ban 140/70-13 exato nr 88 tubeless ada ga,BNM-0112,12,BNM-0134|BNM-0154|BNM-0169|BNM-0181|BNM-0146
+official,dense,"cabang cabang 1 masih nyetok ban dalam irc rim 17 (50/90, 60/80-17) ga?",BNM-0195,6,BNM-0199|BNM-0197|BNM-0196|BNM-0200|BNM-0198
+official,dense,Tolong cek stok tr 250-17 di jln nenas berapa,BNM-0063,152,AKI-0009|BNM-0193|BNC-0023|BNM-0194|AKI-0010
+official,dense,bisa nego ban irc 80/100-17 nf 25,BNM-0037,11,BNM-0199|BNM-0193|BNM-0203|BNM-0204|BNM-0207
+official,dense,"mau tanya, untuk bengkel rekanan, kampas rem belakang motor dapat potongan berapa persen?",SPM-0003,96,LNY-0004|SPM-0005|ACC-0007|ACC-0003|LNY-0002
+official,dense,"permisi, ban dalam irc rim 18 (225/250-18) bisa diskon berapa?",BNM-0201,10,BNM-0203|BNM-0193|BNM-0204|BNM-0207|BNM-0197
+official,dense,"permisi, tarif ongkos laher sekarang brp kak",SRV-0014,13,SRV-0005|SRV-0019|OLI-0008|LNY-0012|ACC-0016
+official,dense,"mau tanya, harga tie rod end mobil di cabang 3 berapa",SPC-0013,28,LNY-0004|LNY-0002|LNY-0005|LNY-0012|ACC-0015
+official,dense,coba info tarif ongkos kolter & stes mesin sekarang brp ka,SRV-0010,36,LNY-0009|LNY-0007|ACC-0015|LNY-0012|LNY-0002
+official,dense,coba info stok full synthetic 0.8 l ada,OLI-0009,10,OLI-0027|OLI-0013|OLI-0050|OLI-0004|OLI-0018
+official,dense,ada diskon untuk 195/65r15,BNC-0012,118,BNM-0193|BNM-0199|BNM-0203|BNM-0194|BNM-0196
+official,dense,"untuk bengkel langganan, busi aftermarket dapat potongan berapa persen?",SPM-0011,21,LNY-0004|LNY-0003|SPC-0005|ACC-0005|ACC-0006
+official,dense,kak roller set motor bisa dikasih harga bengkel rekanan?,SPM-0015,25,ACC-0007|SPM-0016|ACC-0011|ACC-0003|ACC-0013
+official,dense,"PERMISI, POTONGAN HARGA NF 67 70/90-14 ADA GA",BNM-0002,104,BNM-0193|BNM-0199|BNM-0203|BNM-0185|BNM-0207
+official,dense,oli yamalube gardan 120 ml bisa dikasih harga keluarga?,OLI-0003,9,OLI-0008|LNY-0002|LNY-0004|OLI-0012|OLI-0009
+official,dense,kak cek stok gp 22 410-18 di sumber urip 2,BNM-0089,68,OLI-0047|AKI-0014|AKI-0010|AKI-0009|AKI-0015
+official,dense,kak stok busi motor di padang kerta berapa,SPM-0009,337,AKI-0002|ACC-0007|AKI-0004|AKI-0006|AKI-0001
+official,dense,"biaya pasang sil sok, laher & karet tromol di cabang 3 berapa?",SRV-0014,9,LNY-0002|OLI-0003|OLI-0026|LNY-0012|OLI-0012
+official,dense,cabagn cabang 2 masih nyetok 70/90-17 nr 72 ga?,BNM-0026,15,BNM-0039|BNM-0165|BNM-0156|BNM-0148|BNM-0048
+official,dense,pasang ban mobil bisa dikasih harga bengkel langganan?,SRV-0012,21,LNY-0003|SPC-0002|ACC-0009|ACC-0016|ACC-0015
+official,dense,tolong cek harga irc nr 57 80/90-18,BNM-0046,21,BNM-0193|BNM-0207|BNM-0203|BNM-0199|BNM-0204
+official,dense,cabang sumber urip 1 masih nyetok ban irc 90/80-14 nr 87z ga?,BNM-0123,90,AKI-0017|AKI-0010|AKI-0014|AKI-0015|OLI-0047
+official,dense,"permisi, untuk keluarga, ban irc 90/90-14 ss-560f dapat potongan berapa persen?",BNM-0131,26,BNM-0193|BNM-0203|BNM-0199|BNM-0207|BNM-0204
+official,dense,aki mobil 12v 60ah bisa dikasih harga kleuarga?,AKI-0012,12,AKI-0006|AKI-0002|AKI-0004|AKI-0011|AKI-0010
+official,dense,"coba info kalau instansi pemerintah, diskon busi mootr federal parts berapa?",SPM-0008,6,OLI-0008|SPM-0034|SPM-0026|SPM-0035|OLI-0052
+official,dense,"mau tanya, kampas kopling set motor bisa dikasih harga pelanggan umum?",SPM-0036,46,ACC-0007|SPM-0019|SPM-0005|SRV-0001|ACC-0011
+official,dense,"mau tanya, bebek/sport 1 l berapaan kak",OLI-0016,14,OLI-0011|OLI-0025|OLI-0026|BNM-0209|LNY-0004
+official,dense,tolong cek harga gp 5 90/90-14,BNM-0127,15,BNM-0193|BNM-0199|BNM-0203|BNM-0036|BNM-0019
+official,dense,tolong cek irc nf 63b 70/90-17 tubetype kosong ga di cabang padang kerta,BNM-0023,12,BNM-0040|BNM-0026|BNM-0025|BNM-0027|BNM-0031
+official,dense,"permisi, harga tambal berapa?",SRV-0020,181,OLI-0026|OLI-0003|OLI-0012|OLI-0008|SRV-0005
+official,dense,"permisi, ban irc 80/90-14 ss-530r bisa dikasih harga keluarga?",BNM-0122,22,BNM-0193|BNM-0203|BNM-0199|BNM-0204|BNM-0207
+official,dense,harga busi motor yamaha genuine parts sekarang,SPM-0009,10,SPM-0018|SPM-0007|SPM-0006|SPM-0002|SPM-0004
+official,dense,Tolong cek stok irc gp 5 70/90-17 tubeless di jl nenas berapa,BNM-0144,6,BNM-0111|BNM-0106|BNM-0170|BNM-0179|BNM-0154
+official,dense,"coba info untuk keluarga, 300-10 rv dapat potongan berapa persen?",BNM-0053,226,OLI-0012|OLI-0026|OLI-0051|OLI-0003|OLI-0008
+official,dense,"mau tanya, 275-17 nr 25 bisa dikasih harga pelanggan umum?",BNM-0065,95,SRV-0005|AKI-0009|BNM-0193|AKI-0007|BNM-0192
+official,dense,"permisi, cabang jln nenas masih nyetok nr 85 100/80-17 ga?",BNM-0167,15,BNM-0156|AKI-0017|AKI-0010|BNM-0153|BNM-0165
+official,dense,"permisi, cabang cabang 2 masih nyetok nr 80 70/90-17 ga?",BNM-0149,47,BNM-0039|BNM-0021|BNM-0033|BNM-0165|BNM-0035
+official,dense,coba info stok matic 0.8 l di jalan nenas berapa,OLI-0046,46,ACC-0015|AKI-0010|AKI-0009|OLI-0024|OLI-0051
+official,dense,ban irc 120/70-17 rx-01 r bisa dikasih harga instansi pemerintah?,BNM-0045,24,OLI-0008|OLI-0052|BNM-0199|BNM-0193|BNM-0163
+official,dense,kak stok nr 41 80/90-17 di cabang padang kerta berapa,BNM-0029,12,BNM-0199|BNM-0198|BNM-0196|BNM-0195|BNM-0193
+official,dense,"untuk keluarga, ban irc 80/90-14 enviro nr 91 dapat potongan berapa persen?",BNM-0121,32,BNM-0199|BNM-0193|BNM-0203|BNM-0207|BNM-0204
+official,dense,bisa nego irc nr 83 90/09-14 tubeless?,BNM-0128,18,BNM-0156|BNM-0121|BNM-0129|BNM-0171|BNM-0115
+official,dense,tolong cek ban dalam rim 8 (350-8) kalau ambil banyak dapat diskon?,BNM-0191,14,BNM-0203|BNM-0193|BNM-0207|BNM-0204|BNM-0185
+official,dense,handle rem motor ada ngga kak,SPM-0041,109,ACC-0007|ACC-0003|ACC-0011|AKI-0002|AKI-0004
+official,dense,stok 80/90-17 nr 69 di pdg kerta berapa,BNM-0031,32,BNM-0199|BNM-0193|BNM-0196|BNM-0203|BNM-0198
+official,dense,"untuk keluarga, ban irc 100/08-14 reborn nr 87 dapat potongan berapa persen?",BNM-0135,7,BNM-0193|BNM-0199|OLI-0051|BNM-0207|BNM-0203
+official,dense,coba info stok ban irc 120/70-13 ecotrax nr 96 di sumber urip 3 berapa,BNM-0108,8,BNM-0097|BNM-0098|BNM-0102|BNM-0164|BNM-0104
+official,dense,"mau tanya, cabang cabang 1 masih nyetok 90/90-14 gs 45g a?",BNM-0014,45,BNC-0035|BNC-0036|BNC-0034|BNM-0039|OLI-0012
+official,dense,"tolong cek untuk bengkel langganan, ban mobil achilles 175/65r14 dapat potongan brp persen?",BNC-0004,8,BNC-0021|BNC-0030|BNC-0011|BNC-0024|BNC-0014
+official,dense,kak federa loil matic 0.8 l bisa dikasih harga keluarga?,OLI-0005,81,AKI-0018|AKI-0014|OLI-0001|OLI-0023|AKI-0017
+official,dense,kak biaya ganti oli & filter di cabang paye berapa?,SRV-0006,6,LNY-0002|OLI-0008|LNY-0006|LNY-0009|OLI-0009
+official,dense,tolong cek stok ban mobil bridgestone 205/55r16 di sumber urip 3 berapa,BNC-0017,25,ACC-0015|ACC-0010|ACC-0002|ACC-0005|LNY-0002
+official,dense,"mau tanya, cabang cabang 3 masih nyetok ban irc 801/00-17 nf 25 ga?",BNM-0037,131,BNM-0021|BNM-0165|BNM-0039|BNM-0029|BNM-0156
+official,dense,kak harga ban mobil gt radial 185r14c brp,BNC-0031,6,BNC-0009|BNC-0006|BNC-0020|BNC-0028|BNC-0037
+official,dense,kak boleh kurang ga mienral 1 l,OLI-0038,54,OLI-0047|AKI-0009|AKI-0010|AKI-0008|AKI-0007
+official,dense,cek stok irc nr 25 275-17 di pdg kerta,BNM-0065,30,BNC-0023|BNM-0193|BNM-0194|BNM-0207|BNM-0203
+official,dense,"permisi, di nenas ada matic 0.8 l ga",OLI-0005,34,OLI-0046|OLI-0047|OLI-0051|OLI-0024|OLI-0001
+official,dense,"mau tanya, stok water pum pmobil di sumber urip 3 berapa",SPC-0019,39,OLI-0008|LNY-0011|OLI-0003|OLI-0026|LNY-0002
+official,dense,cabang cabang 2 masih nyetok irc nf 25 80/100-17 tubetype ga?,BNM-0037,19,BNM-0040|BNM-0039|BNM-0032|BNM-0022|BNM-0038
+official,dense,kak ban irc 140/70-17 rx-01 r masih ada di sumber urip 3?,BNM-0180,9,BNM-0163|BNM-0045|OLI-0047|BNM-0041|BNM-0176
+official,dense,"permisi, tarif biaya kolter &s tes mesin sekarang brp kak",SRV-0010,153,LNY-0012|LNY-0009|LNY-0007|LNY-0003|LNY-0002
+official,dense,price list 80/90-41 nf 66,BNM-0120,78,LNY-0004|BNM-0193|BNM-0203|BNM-0200|BNM-0207
+official,dense,"mau tanya, stok 80/90-14 gs 45 di cabang paye berapa",BNM-0009,28,BNM-0207|BNM-0193|OLI-0012|BNM-0196|BNM-0194
+official,dense,coba info irc sp 2 350-8 harganya berapa ya,BNM-0052,97,BNM-0207|OLI-0012|BNM-0203|BNM-0193|BNM-0204
+official,dense,tolong cek irc nr 93 70/90-17 bisa dikasih harga instansi pemerintah?,BNM-0147,38,OLI-0052|OLI-0008|BNM-0199|BNM-0193|SRV-0005
+official,dense,ka ongkos tambal brp ya?,SRV-0020,50,OLI-0051|OLI-0008|SRV-0005|OLI-0026|AKI-0009
+official,dense,"permisi, untuk dinas, tr 70/90-14 dapat potongan berapa persne?",BNM-0003,78,OLI-0012|OLI-0008|OLI-0026|OLI-0051|BNM-0199
+official,dense,stok 215/65r16 di cabang padang kerta berapa,BNC-0024,24,BNC-0020|BNC-0028|BNC-0006|BNC-0009|BNC-0013
+official,dense,irc nr 83 120/70-17 ready ga?,BNM-0174,47,BNM-0050|BNM-0042|BNM-0165|BNM-0156|BNM-0036
+official,dense,"perimsi, potongan harga irc ecotrax nr 96 70/90-17 tubeless ada ga",BNM-0143,9,BNM-0151|BNM-0126|BNM-0118|BNM-0097|BNM-0104
+official,dense,nr 25 300-18 ibsa dikasih harga dinas?,BNM-0083,70,SRV-0005|AKI-0009|BNC-0023|AKI-0014|AKI-0015
+official,dense,irc nr 82 100/90-12 bisa dikasih harga dinas,BNM-0096,26,AKI-0010|BNM-0199|BNM-0193|AKI-0009|BNM-0185
+official,dense,"untuk bengkel rekanan, gs 54 300-18 dapat potongan berapa persen?",BNM-0086,30,OLI-0012|OLI-0051|OLI-0003|OLI-0026|BNM-0207
+official,dense,kak cabang cabang padang kerta masih nyetok aki ns40 hybird 12v 32ah ga?,AKI-0013,10,AKI-0014|AKI-0015|AKI-0010|OLI-0047|AKI-0009
+official,dense,"permisi, biaya biaya kolter di padang kerta berapa?",SRV-0010,117,SRV-0008|SRV-0016|SRV-0005|SRV-0001|LNY-0004
+official,dense,"permisi, boleh kurang ga ban irc 80/90-18 nr 57",BNM-0046,45,BNM-0204|BNM-0203|BNM-0199|BNM-0184|BNM-0185
+official,dense,"permisi, untuk bengkel langganan, 100/80-14 nr 95 dapat potongan berapa persen?",BNM-0134,90,OLI-0012|OLI-0051|BNM-0193|BNM-0199|BNM-0203
+official,dense,biaya ongkos las ringan di cabang 3 berapa?,SRV-0018,102,SRV-0019|SRV-0005|SRV-0016|SRV-0008|OLI-0051
+official,dense,cabang sumber urip 3 masih nyetok tr 350-18 ga?,BNM-0088,126,OLI-0047|OLI-0003|AKI-0014|OLI-0001|OLI-0002
+official,dense,Kak harga setrum cas aki brp,SRV-0005,73,OLI-0026|LNY-0011|AKI-0009|AKI-0010|OLI-0003
+official,dense,"permisi, 275-18 nr 25 bisa dikasih harga bengkel rekanan?",BNM-0079,29,BNC-0023|BNM-0207|BNM-0193|BNM-0194|BNM-0203
+official,dense,tarif ongkos kuras sekarang brp kak,SRV-0017,74,OLI-0008|OLI-0005|OLI-0006|OLI-0009|OLI-0037
+official,dense,"kalau keluarga, diskon 185r14c berapa?",BNC-0031,76,LNY-0004|BNM-0193|SRV-0005|BNM-0203|BNM-0207
+official,dense,tolong cek 100/90-18 nr 65 ada ngga kak,BNM-0050,26,AKI-0010|BNM-0193|AKI-0009|BNM-0199|AKI-0008
+official,dense,"untuk instansi pemerintah, irc nr 80 80/90-17 dapat potonga nberapa persen?",BNM-0158,66,OLI-0008|OLI-0052|BNM-0199|OLI-0051|BNM-0193
+official,dense,tolong cek harga girset di cabang padang kerta berapa,SRV-0008,122,OLI-0026|AKI-0009|AKI-0004|AKI-0010|ACC-0015
+official,dense,"untuk bengkel langganan, 185/70r14 dapat potongan berapa persen?",BNC-0006,12,OLI-0012|OLI-0051|BNM-0207|BNM-0193|OLI-0026
+official,dense,"permisi, sisa ban irc 350-8 sp 2 di cabang padang kerta berapa",BNM-0052,15,OLI-0047|BNM-0012|BNM-0191|BNM-0076|BNM-0067
+official,dense,kak info harga tambal & pindah ban mobil dong,SRV-0020,23,ACC-0015|ACC-0010|ACC-0005|LNY-0010|ACC-0009
+official,dense,kak harg arv 300-10 brp,BNM-0053,79,AKI-0015|OLI-0026|AKI-0017|AKI-0014|OLI-0012
+official,dense,biaya biaya perbaikan rangka di sumber urip 3 berapa?,SRV-0018,95,LNY-0002|SRV-0005|OLI-0051|OLI-0049|SRV-0008
+official,dense,"MAU TANYA, STOK NF 2 250-18 DI JLN NENAS BERAPA",BNM-0075,96,OLI-0026|OLI-0003|OLI-0012|OLI-0008|OLI-0051
+official,dense,harga nr 72 90/90-18 di sumber urip 1 berapa,BNM-0048,141,SRV-0005|SRV-0014|AKI-0010|AKI-0014|SRV-0004
+official,dense,ka cabang cabang 3 masih nyetok irc nr 80 80/90-17 ga,BNM-0158,28,BNM-0039|BNM-0035|BNM-0165|BNM-0033|BNM-0156
+official,dense,coba info bisa nego ban irc 275-18 fn 25?,BNM-0078,45,BNM-0207|AKI-0010|BNM-0194|AKI-0009|BNM-0193
+official,dense,kak tambal ban set ada ngga kak,LNY-0010,31,AKI-0009|AKI-0004|AKI-0014|AKI-0010|ACC-0016
+official,dense,cabang pk masih nyetok dunlop 175/65r14 ga?,BNC-0003,52,BNM-0027|BNM-0025|BNM-0039|BNM-0011|BNM-0026
+official,dense,"tolong cek untuk instansi pemerintah, irc nr 65 275-18 dapat potongan berapa persen?",BNM-0080,77,OLI-0008|OLI-0052|OLI-0051|BNM-0193|BNM-0203
+official,dense,"kak kalau bengkel langganan, diskon biaya perbaikan rangka berapa?",SRV-0018,32,SRV-0005|SRV-0019|BNM-0193|OLI-0051|BNM-0203
+official,dense,"permisi, aki mobil 12v 55ah harganya berapa ya",AKI-0008,103,LNY-0004|AKI-0002|LNY-0008|LNY-0002|LNY-0009
+official,dense,tarif perbaikan rangka sekarang brp kak,SRV-0018,256,LNY-0012|LNY-0010|ACC-0015|LNY-0003|LNY-0007
+official,dense,Coba info cabang paye masih nyetok 80/90-17 nr 72 ga?,BNM-0032,42,BNM-0199|BNM-0193|BNM-0185|BNM-0203|AKI-0010
+official,dense,"untuk keluarga, 225/65r17 dapat potongan berapa persen?",BNC-0025,189,OLI-0051|OLI-0012|BNM-0193|BNM-0199|BNM-0207
+official,dense,"Untuk instansi pemerintah, 175/65r14 dapat potongan berapa persen?",BNC-0001,39,OLI-0008|OLI-0051|OLI-0012|BNM-0193|OLI-0052
+official,dense,"permisi, ongkos kuras berapa ya?",SRV-0017,169,OLI-0008|OLI-0026|OLI-0051|SRV-0005|OLI-0012
+official,dense,tolong cek harga ongkos kuras & ganti air radiator,SRV-0017,8,LNY-0009|LNY-0006|LNY-0012|LNY-0011|SPC-0008
+official,dense,nr 76 80/90-14 bisa dikasih harga keluarga?,BNM-0006,134,AKI-0010|AKI-0009|AKI-0017|AKI-0008|BNC-0026
+official,dense,coba info ada diskon untuk ban irc 300-17 gs 45?,BNM-0074,36,BNM-0193|BNM-0203|BNM-0207|BNM-0204|BNM-0194
+official,dense,"mau tanya, biay aongkos pasang ban luar motor di cabang 1 berapa?",SRV-0001,74,OLI-0042|AKI-0002|AKI-0004|AKI-0006|OLI-0030
+official,dense,kampas rem belakang aftermarket bisa diskon berapa?,SPM-0005,7,ACC-0005|ACC-0015|SPC-0002|LNY-0004|LNY-0005
+official,dense,stok 90/90-18 nr 72 di jln nenas berapa,BNM-0048,10,AKI-0017|AKI-0010|AKI-0015|AKI-0014|AKI-0009
+official,dense,"coba info untuk instansi pemerintah, kampas rem belakang motor honda genuine parts dapat potongan berapa persen?",SPM-0004,7,LNY-0003|SPM-0035|LNY-0007|LNY-0005|ACC-0003
+official,dense,stok ban irc 250-17 gs 45 di cabang jalan nenas berapa,BNM-0064,8,BNM-0049|BNM-0043|BNM-0079|BNM-0065|BNM-0083
+official,dense,"permisi, irc rv 300-10 bisa dikasih harga bengkel langganan?",BNM-0053,126,BNM-0168|BNM-0207|BNM-0163|BNM-0157|BNM-0193
+official,dense,"untuk pelanggan umum, oli yamalube matic 0.8 l dapat potongan berapa persen?",OLI-0001,6,OLI-0003|LNY-0002|OLI-0008|OLI-0005|OLI-0009
+official,dense,ongkos tambal ban biasa press berapa ya,SRV-0004,8,OLI-0051|OLI-0012|OLI-0008|OLI-0026|OLI-0003
+official,dense,cabang sumber urip 3 masih nyetok irc nr 93 70/90-17 tubeless ga?,BNM-0147,6,BNM-0154|BNM-0165|BNM-0148|BNM-0156|BNM-0146
+official,dense,coba info berapa mb 67 110/90-12?,BNM-0100,17,OLI-0012|OLI-0026|AKI-0010|AKI-0015|AKI-0017
+official,dense,"mau tanya, stok kabel speedometer motor di jl nenas berapa",SPM-0044,9,SPM-0042|AKI-0001|AKI-0002|AKI-0005|AKI-0006
+official,dense,diskon ban dalam irc rim 14 (300/360-14 (90/80-14)) berapa persen,BNM-0186,9,BNM-0203|BNM-0193|BNM-0204|BNM-0199|BNM-0207
+official,dense,coba info di sumber urip 3 ada irc nr 72 275-17 ga,BNM-0067,52,AKI-0009|AKI-0010|AKI-0014|AKI-0015|AKI-0007
+official,dense,brp harga irc enviro nr 91 90/90-14,BNM-0129,13,BNM-0203|BNM-0199|BNM-0193|BNM-0204|BNM-0185
+official,dense,ada diskon untuk irc nr 83 90/90-14 tubeless?,BNM-0128,12,BNM-0156|BNM-0131|BNM-0154|BNM-0122|BNM-0130
+official,dense,COBA INFO STOK NF 63B 70/90-17 DI CABANG PADANG KERTA BERAPA,BNM-0023,62,AKI-0010|BNM-0199|BNM-0195|BNM-0039|BNM-0198
+official,dense,"mau tanya, 70/80-17 rebonr nr 87 ada ngga kak",BNM-0021,31,AKI-0010|AKI-0009|AKI-0008|BNM-0199|AKI-0007
+official,dense,busi motor aftermarket berapaan kak?,SPM-0011,19,LNY-0004|ACC-0007|LNY-0002|ACC-0003|ACC-0011
+official,dense,"Untuk instansi pemerintah, lampu sein motor dapat potongan brp persen?",SPM-0022,60,SPM-0020|SPM-0045|ACC-0004|SPM-0034|SRV-0016
+official,dense,"permisi, stok 90/90-18 nr 57 ada",BNM-0047,15,BNM-0193|BNM-0199|BNM-0185|BNM-0203|BNM-0204
+official,dense,kak potongan harga 80/90-14 gp 5 ada ga,BNM-0119,6,BNM-0036|BNM-0019|BNM-0152|BNM-0127|BNM-0042
+official,dense,kak nf 67 120/70-17 berapaan kak?,BNM-0173,111,OLI-0051|OLI-0012|OLI-0026|BNM-0199|BNM-0196
+official,dense,tolong cek hagra 275-18 nr 65,BNM-0080,14,AKI-0010|AKI-0015|AKI-0009|BNM-0193|BNM-0207
+official,dense,stok irc nr 72 225-17 di padang kerta berapa,BNM-0057,15,AKI-0010|AKI-0009|BNM-0199|AKI-0015|AKI-0007
+official,dense,"mau tanya, untuk keluarga, aki mobil 12v 65ah dapat potongan berapa persen",AKI-0010,15,AKI-0002|AKI-0001|LNY-0004|AKI-0006|OLI-0012
+official,dense,ban irc 80/90-17 nr 72 kosong ga di pk,BNM-0032,28,BNM-0199|BNM-0193|BNM-0153|BNM-0035|BNM-0158
+official,dense,kak irc nr 76 80/90-14 ready ga?,BNM-0006,12,BNM-0050|BNM-0039|BNM-0010|BNM-0048|BNM-0035
+official,dense,"permisi, cabang cabang 1 masih nyetok 80/80-14 nr 82 ga",BNM-0004,8,BNM-0039|BNM-0035|BNM-0033|BNM-0021|BNM-0034
+official,dense,"permisi, biay abiaya pasang ban mobil di sumber urip 3 berapa?",SRV-0012,384,ACC-0016|AKI-0004|AKI-0010|AKI-0009|AKI-0003
+official,dense,"Mau tanya, ada diskon untuk 80/90-17 enviro nr 91?",BNM-0156,16,BNM-0199|BNM-0193|BNM-0203|BNM-0204|BNM-0197
+official,dense,tolong cek cabang sumber urip 2 masih nyetok irc nr 92 80/90-17 ga,BNM-0153,58,SRV-0014|AKI-0009|AKI-0014|AKI-0010|AKI-0017
+official,dense,"kak untuk bengkel langganan, irc nr 57m 80/90-17 tubetype dapat potongan berapa persen?",BNM-0030,7,BNM-0037|BNM-0040|BNM-0043|BNM-0012|BNM-0212
+official,dense,"mau tanya, untuk bengkel langganan, jok motor dapat potongan berapa persen?",ACC-0007,6,LNY-0004|OLI-0012|BNM-0207|OLI-0026|AKI-0002
+official,dense,biaya perbaikan rangka di cabang paye berapa?,SRV-0018,40,SRV-0008|SRV-0016|SRV-0005|OLI-0051|SRV-0019
+official,dense,biaya biaya servis ringan di nenas berapa?,SRV-0007,8,SRV-0019|SRV-0005|SRV-0016|SRV-0008|SRV-0004
+official,dense,"mau tanya ,ongkos pasang pentil berapa ya?",SRV-0013,303,OLI-0026|OLI-0012|OLI-0008|OLI-0003|AKI-0009
+official,dense,kak cabang cabang 3 masih nyetok enviro nr 91 70/90-14 ga?,BNM-0115,6,BNM-0165|BNM-0148|BNM-0129|BNM-0039|BNM-0156
+official,dense,"kak untuk keluarga, oli castrol magnatec mineral 1 l dapat potongan berapa persen?",OLI-0031,6,OLI-0008|OLI-0005|OLI-0006|OLI-0033|LNY-0002
+official,dense,stok 205/65r15 di pd gkerta brp,BNC-0015,236,BNM-0012|BNM-0050|BNM-0047|BNM-0007|BNM-0039
+official,dense,"kalau bengkel langganan, diskon irc nr 69 80/90-17 berapa?",BNM-0031,71,BNM-0193|BNM-0203|BNM-0199|BNM-0204|BNM-0207
+official,dense,tolong cek mineral 1 l maish ada di cabang 3?,OLI-0031,6,OLI-0038|OLI-0028|OLI-0043|OLI-0034|OLI-0049
+official,dense,"permisi, info harga nr 25 100/90-17 dong",BNM-0169,27,ACC-0015|BNM-0193|BNM-0194|BNC-0040|ACC-0010
+official,dense,"Permisi, cek stok 100/90-18 nr 65 di cabang paye",BNM-0050,18,BNM-0193|BNM-0203|BNM-0207|BNM-0199|BNM-0204
+official,dense,"kak untuk keluarga, tambal dapat potongan berapa persen",SRV-0020,82,OLI-0051|OLI-0026|OLI-0003|OLI-0012|SRV-0005
+official,dense,cabang pk masih nyetok matic 1 l ga?,OLI-0006,243,OLI-0047|OLI-0046|OLI-0001|OLI-0002|OLI-0010
+official,dense,Cabang jalan nenas masih nyetok ban 120/70-13 exato nr 88 tubeless ga?,BNM-0107,22,BNM-0178|BNM-0171|BNM-0146|BNM-0166|BNM-0109
+official,dense,"untuk instansi pemerintah, matic 1 l dapat potongan berapa persen?",OLI-0010,7,OLI-0051|OLI-0008|OLI-0052|SRV-0005|OLI-0049
+official,dense,"permisi, cabang cabang padang kerta masih nyetok kunci busi ga",LNY-0008,41,ACC-0016|OLI-0002|AKI-0004|AKI-0002|SPM-0034
+official,dense,ka cabang jl nenas masih nyetok sp 1h 275-17 ga?,BNM-0068,132,OLI-0047|BNC-0035|AKI-0015|AKI-0017|BNM-0039
+official,dense,"coba info kalau pelanggan umum, diskon sport mp27 90/80-14 berapa?",BNM-0213,7,BNM-0193|BNM-0207|BNM-0203|BNM-0194|BNM-0204
+official,dense,tolong cek harga khusus instansi pemerintah untuk irc nr 72 225-17 berapa,BNM-0057,70,SRV-0005|OLI-0008|OLI-0052|BNM-0193|OLI-0051
+official,dense,"untuk pelanggan umum, matic 0.8 l dapat potongan berapa persen?",OLI-0001,22,OLI-0051|OLI-0012|OLI-0024|OLI-0026|OLI-0023
+official,dense,tolong cek irc sct-001 110/70-12 masih ada di paye?,BNM-0099,8,BNM-0138|BNM-0193|BNM-0207|BNM-0185|BNM-0199
+official,dense,tolong cek ongkos jasa pasang ban mobil & potong dasar berapa ya?,SRV-0012,8,ACC-0015|SRV-0001|LNY-0004|LNY-0003|LNY-0012
+official,dense,Ban irc 80/90-17 nr 41 bisa dikasih harga dinas?,BNM-0029,21,BNM-0199|BNM-0193|BNM-0203|BNM-0197|BNM-0204
+official,dense,"permisi, untuk bengkel rekanan, nr 87z 90/80-14 dapat potongan berapa persen?",BNM-0123,140,BNM-0193|BNM-0199|BNM-0203|BNM-0207|OLI-0012
+official,dense,"mau tanya, ban irc 140/70-14 sct-005r bisa dikasih harga pelanggan umum?",BNM-0142,7,BNM-0193|BNM-0199|BNM-0207|BNM-0203|BNM-0204
+official,dense,victra s98 130/70-13 bisa dikasih harga pelanggan umum,BNM-0215,35,ACC-0015|ACC-0009|ACC-0002|BNC-0039|BNC-0038
+official,dense,ada diskon untuk 90/80-17 exato nr 88,BNM-0162,39,BNM-0193|BNM-0199|BNM-0203|BNM-0204|BNM-0207
+official,dense,Klakson harganya berapa ya,ACC-0013,122,OLI-0026|OLI-0012|OLI-0003|LNY-0002|OLI-0008
+official,dense,"permisi, cek stok ss 530 f 80/90-14 di cabang 1",BNM-0007,6,OLI-0047|BNM-0199|BNM-0012|BNM-0185|BNM-0193
+official,dense,tarif ongkos perbaikan rangka sekarang brp kak,SRV-0018,98,OLI-0051|SRV-0005|BNM-0193|BNM-0203|SRV-0019
+official,dense,ban irc 275-18 tr ada ngga kak,BNM-0081,20,BNM-0207|BNM-0193|BNM-0203|BNM-0204|BNM-0194
+official,dense,"mau tanya, diskon irc nr 57 80/90-18 tubetyep berapa persen",BNM-0046,45,BNM-0193|BNM-0203|BNM-0204|BNM-0199|BNM-0207
+official,dense,"jasa pasang sil sok, laher & karet tromol bisa dikasih harga pelanggan umum?",SRV-0014,12,LNY-0006|LNY-0009|LNY-0012|LNY-0007|SRV-0016
+official,dense,cob ainfo berapa nr 85 100/80-17?,BNM-0167,91,BNM-0199|BNM-0193|BNM-0194|BNM-0207|BNM-0196
+official,dense,"permisi, fdr spotr mp27 90/80-14 ready ga?",BNM-0213,197,BNM-0012|BNM-0007|BNM-0042|BNM-0047|BNM-0048
+official,dense,COBA INFO TARIF BIAYA POTONG DASAR SEKARANG BRP KAK,SRV-0012,25,SRV-0005|SRV-0019|ACC-0015|SRV-0008|LNY-0012
+official,dense,tolong cek harga 100/90-14 sct-004,BNM-0137,6,BNM-0193|BNM-0207|BNM-0194|BNM-0199|BNC-0040
+official,dense,"mau tanya, ongkos ongkos pasang ban ular motor berapa ya?",SRV-0001,17,LNY-0004|SRV-0009|LNY-0002|ACC-0007|AKI-0006
+official,dense,"mau tanya,b iaya kuras di cabang padang kerta berapa?",SRV-0017,442,AKI-0014|AKI-0019|AKI-0015|OLI-0042|AKI-0017
+official,dense,harga khusus instansi pemerintah untuk dashcam brp,ACC-0012,78,SRV-0005|OLI-0008|SRV-0008|SRV-0019|SRV-0016
+official,dense,info harga biaya kolter & stes mesin dong,SRV-0010,23,LNY-0007|LNY-0002|LNY-0009|LNY-0005|ACC-0015
+official,dense,stok ban irc 120/70-17 nr 83 di cabang paye brp,BNM-0174,88,BNM-0193|BNM-0199|BNM-0196|BNM-0207|BNM-0194
+official,dense,tolong cek harga tie rod end mobil bosch,SPC-0013,7,ACC-0007|ACC-0003|ACC-0002|LNY-0008|LNY-0012
+official,dense,"permisi, harga khusus keluarga untuk water pump mobil aftermarket berapa",SPC-0021,7,LNY-0009|LNY-0011|LNY-0006|LNY-0012|LNY-0003
+official,dense,info harga 1 l dong,OLI-0047,6,OLI-0026|OLI-0049|OLI-0051|LNY-0011|OLI-0003
+official,dense,tolong cek cabang padang kerta masih nyetok 225/65r17 ga?,BNC-0025,51,BNC-0028|BNC-0020|BNC-0037|AKI-0010|BNC-0013
+official,dense,stok irc nr 602 75-17 ada?,BNM-0066,44,BNM-0050|BNM-0046|BNM-0047|BNM-0048|BNM-0031
+official,dense,"permisi, 110/70-17 rx-01 f kosong ga di cabang paye",BNM-0044,28,BNM-0193|BNM-0199|BNM-0207|BNM-0194|BNM-0203
+official,dense,kak stok irc mb 86 100/90-12 di sumber urip 3 berapa,BNM-0095,23,OLI-0012|OLI-0003|AKI-0015|OLI-0008|OLI-0026
+official,dense,"coba info untuk bengkel langganan, irc gs 45 80/90-14 dapat potongan berapa persen",BNM-0009,26,BNM-0199|BNM-0207|BNM-0193|BNM-0203|BNM-0204
+official,dense,coba info biaya ongkos ganti v-belt di cabagn 1 berapa?,SRV-0015,157,BNM-0203|BNM-0193|BNM-0207|LNY-0010|BNM-0194
+official,dense,"permisi, stok irc nr 80 70/90-17 di cabang paye berapa",BNM-0149,48,BNM-0199|BNM-0193|BNM-0203|BNM-0207|BNM-0185
+official,dense,Stok irc ss 560 100/80-14 di sumber urip 3 brp,BNM-0016,6,BNM-0012|BNM-0007|OLI-0049|BNM-0111|BNM-0106
+official,dense,tolong cek biaya bersihin pelek id jalan nenas berapa?,SRV-0011,9,ACC-0015|LNY-0003|AKI-0009|SRV-0005|ACC-0005
+official,dense,coba info stok ban irc 80/90-17 nr 41 di sumber urip 1 berapa,BNM-0029,135,SRV-0005|SRV-0004|ACC-0015|BNC-0039|OLI-0008
+official,dense,"permisi, ada diskon untuk ongkos tambal & pindha ban mobil?",SRV-0020,18,LNY-0010|ACC-0015|LNY-0012|ACC-0005|ACC-0002
+official,dense,coba info available busi motor aftermarket?,SPM-0011,10,ACC-0013|ACC-0007|LNY-0008|LNY-0007|SPM-0019
+official,dense,"permisi, harga khusus bengkel rekanan untuk irc enviro nr 91 90/90-17 berapa",BNM-0165,16,BNM-0203|BNM-0193|BNM-0199|BNM-0204|BNM-0207
+official,dense,ban mobil gt radial 205/55r16 bisa dikasih harga bengkel rekanan?,BNC-0018,21,LNY-0004|AKI-0002|LNY-0002|BNC-0020|LNY-0007
+official,dense,"permisi, 300-17 tr harganya berapa ya",BNM-0073,130,OLI-0026|OLI-0003|OLI-0012|LNY-0004|BNM-0193
+official,dense,"permisi, nutuk dinas, irc tr 90/90-14 dapat potongan berapa persen?",BNM-0013,47,BNM-0199|BNM-0193|OLI-0051|BNM-0203|OLI-0012
+official,dense,"mau tanya, 250-18 tr bisa dikasih harga keluarga?",BNM-0077,187,OLI-0051|OLI-0012|OLI-0008|OLI-0026|OLI-0003
+official,dense,CABANG JL NENAS MASIH NYETOK IRC GS 45 300-17 GA?,BNM-0074,155,BNM-0029|BNM-0039|BNM-0027|BNM-0033|BNM-0040
+official,dense,gardan 120 ml berapaan kak,OLI-0017,6,OLI-0012|OLI-0003|OLI-0026|OLI-0008|OLI-0051
+official,dense,coba info 90/90-14 tr bisa dikasih harga pelanggan umum?,BNM-0013,169,SRV-0005|ACC-0015|ACC-0009|ACC-0002|SRV-0004
+official,dense,harga cat pilo kpelek sekarang,SRV-0019,80,AKI-0004|LNY-0012|AKI-0002|AKI-0006|LNY-0011
+official,dense,diskon karet fotostep motor federal parts berapa persen,SPM-0037,11,ACC-0003|BNM-0203|BNM-0193|ACC-0011|LNY-0004
+official,dense,coba info aki motor 12v 5ah bisa dikasih harga pelanggan umum?,AKI-0006,7,ACC-0007|ACC-0013|AKI-0002|ACC-0011|SPM-0019
+official,dense,110/70-17 rx0-1 f ready ga?,BNM-0172,8,BNM-0041|BNM-0044|BNM-0163|BNM-0045|BNM-0157
+official,dense,"mau tany,a stok 90/90-14 gs 45 di paye brp",BNM-0014,32,BNM-0193|BNM-0199|BNM-0207|BNM-0196|BNM-0203
+official,dense,kak cabang sumber urip 3 masih nyetok ban dalam irc rim 18 (275-18) ga?,BNM-0202,86,OLI-0047|BNC-0024|BNC-0016|OLI-0002|AKI-0015
+official,dense,kak dunlop 250/55r16 berapaan kak?,BNC-0019,12,OLI-0026|BNC-0023|BNC-0010|BNC-0026|OLI-0012
+official,dense,berapa irc gp 5 90/90-14,BNM-0127,21,BNM-0019|BNM-0036|BNM-0199|BNM-0042|BNM-0204
+official,dense,kak stok ban irc 70/90-14 nf 59 di caban g2 berapa,BNM-0001,69,OLI-0051|OLI-0012|OLI-0049|BNM-0207|OLI-0008
+official,dense,kak harga 300-17 tr di jalan nenas berapa,BNM-0073,236,LNY-0004|AKI-0009|ACC-0015|AKI-0010|BNC-0023
+official,dense,"coba info sisa ban dalam rim 14 (70/90, 80/80, 80/90-14 (250/275-14)) di padang kerta berapa",BNM-0184,6,BNM-0200|BNM-0187|BNM-0195|BNM-0196|BNM-0183
+official,dense,"permisi, cabang paye masih nyetok ban 130/70-13 victra s98 tubeless ga?",BNM-0215,27,BNM-0111|BNM-0115|BNM-0148|BNM-0156|BNM-0146
+official,dense,kak tarif girset sekarang brp kak,SRV-0008,208,AKI-0009|AKI-0010|AKI-0014|AKI-0004|AKI-0007
+official,dense,"untuk instansi pemerintah, mb 67 110/90-12 dapat potongan berapa persen",BNM-0100,96,OLI-0008|OLI-0012|OLI-0052|OLI-0051|SRV-0005
+official,dense,kak tarif ongkos servis cvt sekarang rbp kak,SRV-0015,29,SRV-0005|SRV-0014|SRV-0016|ACC-0015|SRV-0004
+official,dense,"Untuk bengkel langganan, irc gs 45 275-17 dapat potongan berapa persen?",BNM-0070,16,OLI-0012|BNM-0207|BNM-0193|BNM-0203|BNM-0196
+official,dense,"mau tanya, cabang jl nenas masih nyetok tambal ban set ga",LNY-0010,50,AKI-0017|OLI-0001|AKI-0014|AKI-0018|OLI-0002
+official,dense,"Permisi, berapa ban irc 90/90-14 ss-560f?",BNM-0131,15,OLI-0012|BNM-0012|BNM-0199|BNM-0007|BNM-0207
+grouped,lexical,"mau tanya, gardan 120 ml masih ada di nenas",OLI-0021,6,OLI-0026|OLI-0012|OLI-0008|OLI-0003|OLI-0017
+grouped,dense,coba info nr 85 100/80-17 berapaan kak?,BNM-0167,60,BNM-0199|BNM-0193|AKI-0010|BNM-0203|BNM-0196
+grouped,dense,ka irc exato nr 88 90/80-17 tubeless masih ada di cabang 1?,BNM-0162,13,BNM-0156|BNM-0171|BNM-0165|BNM-0121|BNM-0129
+grouped,dense,coba info cek stok 70/90-17 nf 63b di cabang paye,BNM-0023,84,BNM-0193|BNM-0199|BNM-0196|BNM-0207|BNM-0198
+grouped,dense,coba info cek stok ir cexato nr 88 150/60-17 di sumber urip 2,BNM-0181,204,SRV-0014|ACC-0015|AKI-0010|ACC-0010|SRV-0011
+grouped,dense,"mau tanya, 175/65r14 masih ada di sumber urip 2?",BNC-0003,22,OLI-0047|AKI-0010|AKI-0009|AKI-0015|BNC-0036
+grouped,dense,"permisi, cek stok fan belt mobil di cabang jalan nenas",SPC-0015,38,ACC-0005|ACC-0015|ACC-0002|LNY-0008|ACC-0010
+grouped,dense,cek stok ban mobil dunlop 185/65r15 di sumber urip 3,BNC-0010,7,ACC-0015|ACC-0016|BNC-0023|ACC-0010|BNC-0026
+grouped,dense,harga khusus instansi pemerintah untuk sarung stang berapa,ACC-0015,24,SRV-0005|OLI-0008|SRV-0016|SRV-0019|SRV-0008
+grouped,dense,coba info cek stok aki ns60 mf 12v 45ah di cabang jalan nenas,AKI-0015,6,ACC-0015|AKI-0002|AKI-0010|AKI-0004|AKI-0008
+grouped,dense,harga ongkos paasng pentil di cabang jalan nenas berapa,SRV-0013,6,SRV-0005|SRV-0001|SRV-0016|SRV-0019|SRV-0008
+grouped,dense,155/80r12 harga satuannya berapa,BNC-0037,156,LNY-0004|OLI-0012|OLI-0026|LNY-0002|BNM-0196
+grouped,dense,coba info harga khusus bengkel langganan untuk bridgestone 205/65r15 ebrapa,BNC-0015,8,BNC-0032|BNC-0025|BNC-0022|BNC-0012|BNC-0008
+grouped,dense,irc gs 45 90/90-14 harga satuannya berapa,BNM-0014,16,BNM-0207|BNM-0203|BNM-0193|BNM-0036|BNM-0200
+grouped,dense,"permisi, harga khusus dinas untuk ban irc 70/90-17 ecotrax nr 96 berapa",BNM-0143,8,BNM-0097|BNM-0164|BNM-0126|BNM-0102|BNM-0151
+grouped,dense,harga khusus keluarga untuk irc ss 530 f 80/90-14 berapa,BNM-0007,9,BNM-0203|BNM-0199|BNM-0193|BNM-0204|BNM-0207
+grouped,dense,"mau tanya, harga khusus pelanggan umum untuk irc nf 67 120/70-17 tubeless berapa",BNM-0173,10,BNM-0111|BNM-0106|BNM-0159|BNM-0131|BNM-0134
+grouped,dense,cek stok ban fdr 130/70-17 sport xr evo di sumber urip 2,BNM-0211,86,OLI-0047|OLI-0051|BNM-0193|BNC-0023|BNM-0198
+grouped,dense,kak harga khusus keluarga untuk irc nf 35 70/90-17 tubetype berapa,BNM-0022,10,BNM-0037|BNM-0043|BNM-0063|BNM-0040|BNM-0049
+grouped,dense,tolong cek kampas rem belakang mobil aftermarket berapaan kak?,SPC-0002,15,ACC-0005|ACC-0015|LNY-0003|LNY-0004|LNY-0012
+grouped,dense,"permisi, 250-18 nr 2 harga satuannya berapa",BNM-0076,17,BNM-0193|BNM-0194|BNM-0192|BNM-0203|BNM-0207
+grouped,dense,"mau tanya, cek stok selang radiator ombil di cabang 3",SPC-0017,252,AKI-0001|AKI-0003|AKI-0002|LNY-0012|LNY-0007
+grouped,dense,coba info hargak husus dinas untuk ban mobil bridgestone 185/70r14 berapa,BNC-0005,12,ACC-0015|LNY-0012|BNC-0022|LNY-0005|LNY-0007
+grouped,dense,"mau tanya, cek stok gardan 120 ml di pdg kerta",OLI-0017,9,OLI-0012|OLI-0026|OLI-0008|OLI-0003|OLI-0051
+grouped,dense,cek stok irc nf 25 80/100-17 di cabang jalan nenas,BNM-0037,70,BNM-0193|BNM-0199|BNM-0203|BNM-0194|BNM-0207
+grouped,dense,tolong cek harga seal shock motor honda genuine parts di jln nenas berapa,SPM-0029,8,ACC-0003|ACC-0007|SPM-0032|SPM-0007|SPM-0002
+grouped,dense,"permisi, nf 66 80/90-14 berapaan kak?",BNM-0120,134,OLI-0051|OLI-0012|BNM-0193|BNM-0207|OLI-0008
+grouped,dense,Kak cek stok irc nf 67 90/80-17 tubeless di cabang 3,BNM-0160,8,BNM-0173|BNM-0171|BNM-0040|BNM-0178|BNM-0175
+grouped,dense,"permisi, 70/90-17 nr 80 brpan ka?",BNM-0149,24,BNM-0199|BNM-0193|BNM-0198|BNM-0197|BNM-0195
+grouped,dense,"mau tanya, harga tie rod end mobil di cabang 3 berapa",SPC-0013,28,LNY-0004|LNY-0002|LNY-0005|LNY-0012|ACC-0015
+grouped,dense,"mau tanya, 265/65r17 harga satuannyab erapa",BNC-0030,109,LNY-0004|OLI-0012|OLI-0026|BNM-0207|BNM-0193
+grouped,dense,kak ban mobil bridgestone 185/70r14 harga satuannya berapa,BNC-0005,37,LNY-0004|LNY-0002|LNY-0012|ACC-0015|LNY-0005
+grouped,dense,tolong cek harga khusus bengkel langganan untuk dashcam berapa,ACC-0012,63,ACC-0015|OLI-0026|LNY-0012|BNM-0193|LNY-0002
+grouped,dense,coba info busi motor harga satuannya berapa,SPM-0010,325,ACC-0007|LNY-0004|ACC-0003|LNY-0002|ACC-0011
+grouped,dense,"permisi, harga khusus dinas untuk kampas rem depan motor brp",SPM-0002,46,ACC-0007|ACC-0003|SRV-0001|SPM-0019|SRV-0002
+grouped,dense,"mau tanya, harga irc enviro nr 91 70/90-14 tubeless di cabang jalan nenas berapa",BNM-0115,14,BNM-0154|BNM-0134|BNM-0153|BNM-0146|BNM-0132
+grouped,dense,kak harga 70/90-14 ecotrax nr 96 di jalan nenas berapa,BNM-0113,9,BNM-0097|BNM-0098|BNM-0164|BNM-0126|BNM-0102
+grouped,dense,biaya ganti oli & filter harga satuannya berapa,SRV-0006,9,LNY-0002|OLI-0008|LNY-0009|OLI-0009|LNY-0011
+grouped,dense,kak cek stok gp 22 410-18 di sumber urip 2,BNM-0089,68,OLI-0047|AKI-0014|AKI-0010|AKI-0009|AKI-0015
+grouped,dense,coba info harga khusus bengkel rekanan untuk fdr psort xr evo 100/80-17 berapa,BNM-0209,42,LNY-0004|LNY-0002|BNM-0193|BNM-0212|BNM-0196
+grouped,dense,coba info 300-18 nr 25 harga satuannya berapa,BNM-0083,29,OLI-0026|BNM-0192|LNY-0004|BNM-0194|BNM-0193
+grouped,dense,"permisi, full synthetic 0.8 l masih ada di sumber urip 1?",OLI-0009,10,OLI-0013|OLI-0027|OLI-0050|OLI-0004|OLI-0018
+grouped,dense,coba info harga khusus pelanggan umum untuk nr 25 300-18 berapa,BNM-0083,91,SRV-0005|ACC-0015|SRV-0019|SRV-0004|SRV-0008
+grouped,dense,"permisi, harga sct-007 130/70-13 di cabang 3 berapa",BNM-0110,9,BNC-0007|BNC-0010|BNC-0023|BNM-0207|BNM-0141
+grouped,dense,coba info harga ongkos kuras di submer urip 2 berapa,SRV-0017,138,OLI-0051|SRV-0005|OLI-0008|LNY-0004|OLI-0049
+grouped,dense,harga ban irc 100/90-18 nr 25 di pk berapa,BNM-0049,16,BNM-0193|BNM-0203|BNM-0207|BNM-0194|BNM-0204
+grouped,dense,coba info filter oli mobil masih ada di pk?,SPC-0003,49,LNY-0002|LNY-0009|LNY-0003|LNY-0006|LNY-0005
+grouped,dense,coba info sct-001 130/80-12 masih ada id paye?,BNM-0103,54,BNM-0193|AKI-0008|BNM-0199|BNC-0024|AKI-0007
+grouped,dense,tolong cek harga khusus bengkel rekanan untuk enviro nr 91 90/90-14 brp,BNM-0129,39,BNM-0193|BNM-0207|BNM-0203|BNM-0199|BNM-0185
+grouped,dense,"mau tanya, bebek/sport 1 l berapaan kak",OLI-0016,14,OLI-0011|OLI-0025|OLI-0026|BNM-0209|LNY-0004
+grouped,dense,"mau tanya, aki massiv mobil 12v 55ah masih ada di cabang 3?",AKI-0011,7,AKI-0006|AKI-0005|AKI-0002|AKI-0001|AKI-0004
+grouped,dense,"permisi, harga khusus instansi pemerintah untuk kampas kopling set mobil aftermarket berapa",SPC-0022,40,ACC-0015|LNY-0003|ACC-0005|ACC-0002|LNY-0010
+grouped,dense,harga khusus keluarga untukn r 82 80/80-14 berapa,BNM-0116,83,SRV-0005|LNY-0004|BNM-0193|BNM-0203|OLI-0051
+grouped,dense,tolong cek cek stok ban dalam rim 16 (70/90-16) di jln nenas,BNM-0188,14,BNM-0193|BNM-0199|BNM-0196|BNM-0194|BNM-0198
+grouped,dense,ongkos tambal harga satuannya berapa,SRV-0020,193,OLI-0051|OLI-0026|OLI-0012|OLI-0008|OLI-0049
+grouped,dense,ban dalam rim 14 (70/90-41) berapaan kak?,BNM-0182,16,BNM-0192|BNM-0196|BNM-0194|OLI-0026|BNM-0187
+grouped,dense,coba info 205/55r16 masih ada di pdg kerta?,BNC-0019,37,BNC-0018|AKI-0010|BNM-0020|BNM-0021|BNM-0047
+grouped,dense,coba info harga khusus pelanggan umum untuk irc tr 275-18 berapa,BNM-0081,58,SRV-0005|BNM-0193|ACC-0015|BNM-0203|BNM-0207
+grouped,dense,tolong cek cek stok irc nr 82 100/70-14 tubeless di sumber urip 1,BNM-0132,14,BNM-0146|BNM-0154|BNM-0111|BNM-0147|BNM-0153
+grouped,dense,harga khusus dinas untuk 215/60r16 berapa,BNC-0020,23,SRV-0005|SRV-0019|SRV-0016|BNM-0203|BNM-0193
+grouped,dense,kak ban 110/70-14 sct-006 tubeless berapaan kak?,BNM-0138,9,BNM-0111|BNM-0106|BNM-0142|BNM-0137|BNM-0136
+grouped,dense,195/65r15 masih ada di pdg kerta?,BNC-0014,130,BNM-0050|BNC-0013|BNM-0039|BNM-0199|BNM-0031
+grouped,dense,"mau tanya, cek stok karet footstep motor di cabang 3",SPM-0040,26,ACC-0007|ACC-0003|ACC-0013|LNY-0002|ACC-0011
+grouped,dense,cek stok irc nr 25 275-17 di pdg kerta,BNM-0065,30,BNC-0023|BNM-0193|BNM-0194|BNM-0207|BNM-0203
+grouped,dense,Kak tr 350-18 berapaan kak?,BNM-0088,76,OLI-0012|OLI-0026|OLI-0003|OLI-0051|OLI-0008
+grouped,dense,tolong cek ban dalam irc rim 17 (275-17 (80/90-17)) masih ada di padang kerta?,BNM-0198,10,BNM-0199|BNM-0197|BNM-0193|BNM-0203|BNM-0204
+grouped,dense,kak ban irc 140/70-17 rx-01 r masih ada di sumber urip 3?,BNM-0180,9,BNM-0163|BNM-0045|OLI-0047|BNM-0041|BNM-0176
+grouped,dense,cek stok 80/90-14 tr di jl nenas,BNM-0008,153,OLI-0051|BNM-0199|BNM-0193|OLI-0047|BNM-0207
+grouped,dense,cek stok 80/90-14 ss 530 f di padang kerta,BNM-0007,13,BNM-0199|BNM-0193|BNM-0203|BNM-0185|BNM-0204
+grouped,dense,cek stok 265/65r17 di sumber urip 1,BNC-0030,27,BNC-0023|OLI-0047|OLI-0051|BNC-0026|BNC-0029
+grouped,dense,ongkos kuras harga satuannya berapa,SRV-0017,165,OLI-0008|OLI-0051|OLI-0049|OLI-0012|OLI-0026
+grouped,dense,185/65r15 berapaan kak?,BNC-0039,134,OLI-0026|OLI-0012|OLI-0003|OLI-0051|OLI-0049
+grouped,dense,irc exato nr 88 150/60-17 masiha da di cabang 1?,BNM-0181,60,BNM-0021|BNM-0020|BNM-0039|BNM-0046|BNM-0047
+grouped,dense,Coba info harga ban irc 110/80-14 sct-005f di cabang jalan nenas berapa,BNM-0139,18,BNM-0193|BNM-0207|BNM-0203|BNM-0199|BNM-0204
+grouped,dense,gs 45 80/90-14 harga satuannya berapa,BNM-0009,8,LNY-0004|BNM-0207|BNM-0193|BNM-0036|BNM-0082
+grouped,dense,"mau tanya, harga khusus keluarga untuk oli pertamina enduro matic 0.8 l berapa",OLI-0023,16,LNY-0002|OLI-0008|OLI-0005|OLI-0009|LNY-0004
+grouped,dense,tolong cek 250-17 tr harga satuannya berapa,BNM-0063,69,OLI-0026|BNM-0196|BNM-0194|BNM-0193|BNM-0192
+grouped,dense,110/70-13 VICTRA S98 HARGA SATUANNYA BERAPA,BNM-0214,20,OLI-0026|OLI-0012|BNM-0207|BNM-0193|BNM-0194
+grouped,dense,"permisi, harga ban irc 130/80-12 sct-001 di sumber urip 3 brp",BNM-0103,56,LNY-0002|OLI-0049|BNM-0193|SRV-0005|BNM-0203
+grouped,dense,tolong cek harga girset di cabang padang kerta berapa,SRV-0008,122,OLI-0026|AKI-0009|AKI-0004|AKI-0010|ACC-0015
+grouped,dense,"Mau tanya, harga irc nr 82 100/90-12 di jalan nenas berapa",BNM-0096,33,BNM-0193|BNM-0199|BNM-0203|AKI-0010|BNM-0207
+grouped,dense,Cek stok 195r15c di jln nenas,BNC-0032,72,BNC-0033|BNC-0010|BNC-0023|BNC-0026|BNC-0007
+grouped,dense,SETRUM HARGA SATUANNYA BERAPA,SRV-0005,52,OLI-0026|OLI-0012|OLI-0051|OLI-0049|OLI-0003
+grouped,dense,"Permisi, irc nr 72 90/90-18 masih ada di sumber urip 1?",BNM-0048,14,AKI-0010|BNM-0199|OLI-0047|BNM-0193|BNM-0165
+grouped,dense,ban irc 90/90-14 ss-530r masih ada di cabang 3?,BNM-0130,44,BNM-0012|BNM-0007|BNM-0039|BNM-0047|BNM-0011
+grouped,dense,kak cek stok ban mobil dunlop 185/70r14 di sumber urip 3,BNC-0007,22,ACC-0016|SRV-0014|AKI-0010|AKI-0009|AKI-0014
+grouped,dense,coba info harga khusus dinas untuk 100/70-14 nr 82 brp,BNM-0015,95,SRV-0005|BNM-0193|LNY-0004|SRV-0019|BNM-0199
+grouped,dense,harga nr 72 90/90-18 di sumber urip 1 berapa,BNM-0048,141,SRV-0005|SRV-0014|AKI-0010|AKI-0014|SRV-0004
+grouped,dense,"mau tanya, cek stok 130/70-13 sct-007 di paye",BNM-0110,46,OLI-0047|BNC-0023|BNC-0010|BNC-0026|BNM-0193
+grouped,dense,cek stok ban irc 300-17 nr 25 d icabang 1,BNM-0071,23,BNC-0023|BNM-0194|BNM-0193|OLI-0047|BNC-0024
+grouped,dense,"permisi, irc nr 80 70/90-17b erapaan kak?",BNM-0028,12,BNM-0156|BNM-0165|BNM-0050|BNM-0199|BNM-0035
+grouped,dense,nr 76a 90/80-14 berapaan kak?,BNM-0010,56,OLI-0026|BNM-0199|OLI-0051|BNM-0193|BNM-0207
+grouped,dense,ban irc 275-18 tr masih ada di sumber urip 3?,BNM-0081,253,AKI-0010|AKI-0014|AKI-0015|AKI-0009|OLI-0047
+grouped,dense,full ysnthetic 0.8 l masih ada di cabang paye?,OLI-0027,29,OLI-0051|OLI-0003|OLI-0004|OLI-0049|OLI-0052
+grouped,dense,irc gp 21 701/00-19 berapaan kak?,BNM-0051,8,BNM-0207|BNM-0193|BNM-0199|BNM-0203|BNM-0204
+grouped,dense,kak harga biaya pasang pentil di jln nenas berapa,SRV-0013,36,OLI-0026|OLI-0003|OLI-0012|LNY-0004|LNY-0012
+grouped,dense,"permisi, kabel kopling motor masih ada di sumber urip 3?",SPM-0028,8,LNY-0007|AKI-0001|AKI-0003|SPM-0026|LNY-0005
+grouped,dense,coba info cek stok fan belt mobil di cabang 2,SPC-0014,23,ACC-0015|ACC-0002|ACC-0005|ACC-0008|LNY-0012
+grouped,dense,Harga ban irc 110/70-17 gp 211 di sumber urip 2 berapa,BNM-0170,181,OLI-0049|BNM-0193|BNM-0199|BNM-0207|BNM-0203
+grouped,dense,sarung stang masih ada di jalan nenas?,ACC-0015,10,ACC-0009|ACC-0016|BNC-0029|BNC-0019|BNC-0023
+grouped,dense,kak harga khusus pelanggan umum untuk gs 45 275-18 berapa,BNM-0082,14,LNY-0004|BNM-0193|ACC-0015|BNM-0203|BNM-0194
+grouped,dense,"permisi, cek stok ban irc 350-10 vs di nenas",BNM-0055,16,BNM-0193|BNM-0204|BNM-0199|BNM-0203|BNM-0207
+grouped,dense,coba info harga khusus pelanggan umum untuk aki ns60 fm 12v 45ah brp,AKI-0015,102,BNM-0094|BNM-0016|BNC-0040|BNM-0093|LNY-0007
+grouped,dense,TOLONG CEK 130/80-12 SCT-001 MASIH ADA DI CABANG PADANG KERTA?,BNM-0103,30,OLI-0047|BNM-0012|BNM-0007|BNM-0050|BNM-0025
+grouped,dense,Coba info harga aki gs astra mobil 12v 45ah di cabang 1 berapa,AKI-0007,7,AKI-0002|AKI-0001|AKI-0004|ACC-0015|AKI-0006
+grouped,dense,busi motor aftermarket berapaan kak?,SPM-0011,19,LNY-0004|ACC-0007|LNY-0002|ACC-0003|ACC-0011
+grouped,dense,harga khusus pelanggan umum untuk irc exato nr 88 90/80-14 tubeless berapa,BNM-0124,11,BNM-0171|BNM-0121|BNM-0166|BNM-0105|BNM-0181
+grouped,dense,kak nf 67 120/70-17 berapaan kak?,BNM-0173,111,OLI-0051|OLI-0012|OLI-0026|BNM-0199|BNM-0196
+grouped,dense,"PERMISI, AKI MOBIL 12V 60AH MASIH ADA DI CABANG 2?",AKI-0012,70,AKI-0002|AKI-0006|AKI-0004|AKI-0001|AKI-0005
+grouped,dense,harga khusus dinas untuk sct-001 130/80-12 berapa,BNM-0103,10,BNM-0137|BNM-0136|BNM-0141|BNM-0139|BNM-0138
+grouped,dense,Harga ban irc 250-17 nr 6 di pk berapa,BNM-0061,20,BNM-0193|BNM-0201|BNM-0194|BNM-0196|BNM-0203
+grouped,dense,karet footstep motor harga satuannya brp,SPM-0037,62,ACC-0007|ACC-0011|ACC-0003|LNY-0004|ACC-0013
+grouped,dense,coba info harga irc gs 45 80/90-14 di paye brp,BNM-0009,35,BNM-0203|BNM-0207|BNM-0193|BNM-0199|BNM-0204
+grouped,dense,tolong cek cek stok nr 82 100/70-17 di cabang padang kerta,BNM-0040,64,BNM-0193|BNM-0199|BNM-0207|BNM-0194|BNM-0196
+grouped,dense,tolong cek hargay tx7l-bs di paye berapa,AKI-0018,21,OLI-0026|OLI-0051|OLI-0012|LNY-0004|OLI-0003
+grouped,dense,"mau tanya, klakson motor berapaan kak",ACC-0013,7,ACC-0007|AKI-0002|AKI-0004|AKI-0006|AKI-0001
+grouped,dense,"mau tanya, harga khusus keluarga untuk roller set motor berapa",SPM-0014,7,SPM-0016|ACC-0007|ACC-0003|SRV-0001|ACC-0011
+grouped,dense,harga kabel gas motor di cabang padang kerta berapa,SPM-0025,163,LNY-0007|LNY-0009|AKI-0002|SPM-0026|SRV-0001
+grouped,dense,90/90-14 ss-530r masih ada di cabang 1,BNM-0130,14,BNM-0012|BNM-0007|BNM-0039|BNM-0011|BNM-0048
+grouped,dense,kak ban irc 300-17 gs 45 harga satuannya berapa,BNM-0074,10,LNY-0004|BNM-0082|BNM-0064|LNY-0002|BNM-0070
+grouped,dense,tolong cek mineral 1 l maish ada di cabang 3?,OLI-0031,6,OLI-0038|OLI-0028|OLI-0043|OLI-0034|OLI-0049
+grouped,dense,kak cat pilok pelek bodi ringan berapaan kak?,SRV-0019,45,OLI-0026|OLI-0012|OLI-0003|SPM-0045|LNY-0004
+grouped,dense,"mau tanya, bebek/sport 1 l harga satuannya berapa",OLI-0016,19,OLI-0011|OLI-0026|LNY-0011|OLI-0025|LNY-0004
+grouped,dense,"Permisi, cek stok 100/90-18 nr 65 di cabang paye",BNM-0050,18,BNM-0193|BNM-0203|BNM-0207|BNM-0199|BNM-0204
+grouped,dense,275-18 gs 45 masih ada di paye?,BNM-0082,8,BNM-0207|BNM-0193|BNM-0203|BNM-0194|BNM-0201
+grouped,dense,"mau tanya, harga khusus keluarga untuk kampas rem belakang mobil berapa",SPC-0001,20,LNY-0004|ACC-0005|LNY-0003|LNY-0005|LNY-0012
+grouped,dense,kak ganti oli harga satuannya berapa,SRV-0006,352,LNY-0002|OLI-0008|OLI-0005|OLI-0009|OLI-0006
+grouped,dense,tolong cek harga khusus instansi pemerintah untuk irc nr 72 225-17 berapa,BNM-0057,70,SRV-0005|OLI-0008|OLI-0052|BNM-0193|OLI-0051
+grouped,dense,tolong cek irc sct-001 110/70-12 masih ada di paye?,BNM-0099,8,BNM-0138|BNM-0193|BNM-0207|BNM-0185|BNM-0199
+grouped,dense,hagra khusus bengkel langganan untuk pewangi mobil berapa,ACC-0010,15,LNY-0003|LNY-0010|ACC-0015|LNY-0005|LNY-0001
+grouped,dense,coba info 215/55r17 masih ada di cabang jalan nenas?,BNC-0040,12,AKI-0010|BNC-0022|BNC-0023|AKI-0009|BNC-0017
+grouped,dense,"permisi, cek stok ss 530 f 80/90-14 di cabang 1",BNM-0007,6,OLI-0047|BNM-0199|BNM-0012|BNM-0185|BNM-0193
+grouped,dense,cek stok ss-530r 90/90-14 di pdg kerta,BNM-0130,47,BNM-0193|BNM-0199|BNM-0203|BNM-0204|BNM-0185
+grouped,dense,kak cek stok 100/80-14 gp 5 di sumber urip 3,BNM-0133,179,AKI-0014|OLI-0047|AKI-0015|AKI-0017|AKI-0010
+grouped,dense,70/90-14 NF 59 MASIH ADA DI CABANG 1?,BNM-0001,16,BNM-0021|BNM-0025|BNM-0027|OLI-0047|BNM-0002
+grouped,dense,coba info harga khusus bengkel langganan untuk 250-18 nf 2 berapa,BNM-0075,44,LNY-0004|LNY-0002|BNM-0192|OLI-0012|BNM-0201
+grouped,dense,harga khusus keluarga untuk ss-530r 90/90-14 bearpa,BNM-0130,9,LNY-0004|LNY-0002|ACC-0015|BNM-0131|BNM-0203
+grouped,dense,kak irc nr 25 100/90-17 masih ada di sumber urip 3?,BNM-0169,45,AKI-0010|AKI-0009|AKI-0015|AKI-0014|OLI-0047
+grouped,dense,harga khusus instansi pemerintah untuk dashcam brp,ACC-0012,78,SRV-0005|OLI-0008|SRV-0008|SRV-0019|SRV-0016
+grouped,dense,tolong cek karet footstep motor harga satuannya berapa,SPM-0038,211,ACC-0007|ACC-0003|LNY-0004|LNY-0002|ACC-0011
+grouped,dense,COBA INFO KAMPAS REM DEPAN YAMAHA GENUINE PARTS HARGA SATUANNYA BERAPA,SPM-0001,20,ACC-0015|LNY-0005|LNY-0007|ACC-0002|ACC-0005
+grouped,dense,"permisi, harga oli pertamina fastron semi sintetis 1 l di jalan nenas berapa",OLI-0035,8,LNY-0002|OLI-0009|OLI-0008|OLI-0037|OLI-0005
+grouped,dense,Cek stok ban mobil dunlop 175/65r14 di pdg kerta,BNC-0003,6,BNC-0026|BNC-0010|BNC-0023|BNC-0007|BNC-0029
+grouped,dense,tolong cek harga irc ban dalam rim 14 (300/360-14 (90/80-14)) di paye berapa,BNM-0186,8,BNM-0207|BNM-0193|BNM-0203|BNM-0199|BNM-0204
+grouped,dense,"permisi, harga khusus bengkel langganan untuk roller set motor berapa",SPM-0015,38,SPM-0016|ACC-0007|ACC-0003|ACC-0011|SPM-0019
+grouped,dense,"permisi, harga khusus keluarga untuk water pump mobil aftermarket berapa",SPC-0021,7,LNY-0009|LNY-0011|LNY-0006|LNY-0012|LNY-0003
+grouped,dense,cek stok 90/80-17 exato nr 88 di cabang 3,BNM-0162,66,BNM-0193|BNM-0199|BNM-0194|BNM-0207|BNM-0198
+grouped,dense,"permisi, harga water pump mobil di padang kerta berapa",SPC-0020,7,LNY-0009|LNY-0011|LNY-0006|LNY-0012|LNY-0003
+grouped,dense,"Mau tanya, ban dalam irc rim 16 (90/100-16) masih ada di cabang jalan nenas?",BNM-0190,13,BNM-0199|BNM-0197|BNM-0193|BNM-0185|BNM-0196
+grouped,dense,irc mb 67 110/90-12 berapaan kak?,BNM-0100,11,OLI-0012|BNM-0207|BNM-0199|BNM-0094|BNM-0093
+grouped,dense,"mau tany,a cek stok 100/80-17 exato nr 88 di sumber urip 2",BNM-0166,56,AKI-0014|AKI-0017|AKI-0015|OLI-0001|AKI-0018
+grouped,dense,harag khusus pelanggan umum untuk xp 1 l berapa,OLI-0049,21,ACC-0015|SRV-0005|AKI-0007|ACC-0002|AKI-0008
+grouped,dense,"permisi, harga khusus bengkel rekanan untuk irc enviro nr 91 90/90-17 berapa",BNM-0165,16,BNM-0203|BNM-0193|BNM-0199|BNM-0204|BNM-0207
+grouped,dense,tolong cek harga kabel gas motor di cabang paye berapa,SPM-0024,249,LNY-0007|LNY-0009|LNY-0002|AKI-0002|AKI-0001
+grouped,dense,"mau tanya, cek stok irc nf 25 275-18 di cabang 2",BNM-0078,33,BNM-0207|BNM-0193|BNM-0194|BNM-0203|BNM-0201
+grouped,dense,gardan 120 ml berapaan kak,OLI-0017,6,OLI-0012|OLI-0003|OLI-0026|OLI-0008|OLI-0051
+grouped,dense,"permisi, irc nr 72 90/90-17 masih ad adi pdg kerta?",BNM-0038,15,BNM-0199|BNM-0193|BNM-0204|BNM-0185|BNM-0203
+grouped,dense,kak cek stok bohlam lapmu depan motor di cabang 3,SPM-0020,88,ACC-0003|ACC-0007|ACC-0011|ACC-0013|LNY-0012
+grouped,dense,"Mau tanya, harga ban 90/90-14 nr 83 tubeless di jalan nenas berapa",BNM-0128,13,BNM-0153|BNM-0154|BNM-0167|BNM-0169|BNM-0158
+grouped,dense,"permisi, harga khusus keluarga untuk aki motor 12v 3.5ah brp",AKI-0001,8,LNY-0002|ACC-0011|ACC-0007|ACC-0013|LNY-0004
+grouped,dense,kak irc nr 83 90/90-14 tubeless masih ada di sumber urip 3?,BNM-0128,12,BNM-0156|BNM-0165|BNM-0129|BNM-0121|BNM-0148
+grouped,dense,kak dunlop 250/55r16 berapaan kak?,BNC-0019,12,OLI-0026|BNC-0023|BNC-0010|BNC-0026|OLI-0012
+grouped,dense,cek stok nf 67 70/90-14 di padang kerta,BNM-0002,61,BNM-0193|BNM-0199|OLI-0047|BNM-0207|BNM-0185
+grouped,dense,Tolong cek harga khusus pelanggan umum untuk kabel gas motor berapa,SPM-0025,103,LNY-0009|LNY-0007|SRV-0001|ACC-0007|LNY-0002
+grouped,dense,"mau tanya, cek stok selang radiator mobil ngk di pk",SPC-0018,112,AKI-0002|LNY-0003|LNY-0006|AKI-0001|LNY-0012
+grouped,dense,cek stok aki mobil 12v 55ah dis umber urip 2,AKI-0011,7,AKI-0010|AKI-0009|AKI-0008|AKI-0007|SRV-0014
+grouped,dense,coba info harga khusus instansi pemerintah untuk 100/70-14 nr 82 berapa,BNM-0015,149,SRV-0005|OLI-0008|OLI-0052|SRV-0008|SRV-0019
+grouped,dense,"mau tanya, harga ban irc 70/90-17 nr 73 di padang kerta berapa",BNM-0027,54,BNM-0199|BNM-0193|BNM-0207|BNM-0203|BNM-0196
+grouped,dense,harga 80/90-14 ss-530r di cabang paye berapa,BNM-0122,28,BNM-0193|BNM-0207|BNM-0203|BNM-0199|BNM-0184
+grouped,dense,kak harga 300-17 tr di jalan nenas berapa,BNM-0073,236,LNY-0004|AKI-0009|ACC-0015|AKI-0010|BNC-0023
+grouped,dense,harga khusus bengkel rekanan untuk honda mpx bebek/sport 1 l berapa,OLI-0011,11,LNY-0004|LNY-0002|LNY-0011|LNY-0013|LNY-0012
+grouped,dense,"Mau tanya, harga khusus dinas untuk ban irc 80/80-14 nr 82 berapa",BNM-0004,57,BNM-0193|BNM-0203|BNM-0199|BNM-0207|BNM-0204
+grouped,dense,"mau tanya, cek stok irc nr 80 80/90-17 di sumber urip 2",BNM-0035,63,AKI-0010|AKI-0014|AKI-0009|AKI-0015|AKI-0017
+grouped,dense,Pasang kelistrikan berapaan kak?,SRV-0016,330,OLI-0026|OLI-0012|OLI-0003|OLI-0011|OLI-0051
+grouped,dense,"ongkos pasang sil sok, laher & karet tromol berapaan kak",SRV-0014,88,LNY-0002|OLI-0012|OLI-0026|OLI-0003|LNY-0012

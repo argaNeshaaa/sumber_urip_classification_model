@@ -1,0 +1,94 @@
+{
+  "method": "dictionary exact longest nonoverlap + optional fuzzy suggestions",
+  "labels": [
+    "tanya_harga",
+    "tanya_diskon",
+    "cek_stok",
+    "lainnya"
+  ],
+  "products": 446,
+  "indexed_aliases": 2205,
+  "ambiguous_indexed_aliases": 83,
+  "metrics": [
+    {
+      "split": "grouped_test",
+      "entity": "branch",
+      "rows": 450,
+      "labeled": 224,
+      "resolved": 217,
+      "ambiguous": 0,
+      "strict_recall": 0.96875,
+      "candidate_recall": 0.96875,
+      "resolved_precision": 1.0,
+      "false_positive_rate_empty": 0.0
+    },
+    {
+      "split": "grouped_test",
+      "entity": "customer_type",
+      "rows": 450,
+      "labeled": 67,
+      "resolved": 67,
+      "ambiguous": 0,
+      "strict_recall": 1.0,
+      "candidate_recall": 1.0,
+      "resolved_precision": 1.0,
+      "false_positive_rate_empty": 0.0
+    },
+    {
+      "split": "grouped_test",
+      "entity": "product",
+      "rows": 450,
+      "labeled": 351,
+      "resolved": 287,
+      "ambiguous": 48,
+      "strict_recall": 0.8034188034,
+      "candidate_recall": 0.9401709402,
+      "resolved_precision": 0.9825783972,
+      "false_positive_rate_empty": 0.0404040404
+    },
+    {
+      "split": "official_test",
+      "entity": "branch",
+      "rows": 688,
+      "labeled": 252,
+      "resolved": 239,
+      "ambiguous": 0,
+      "strict_recall": 0.9484126984,
+      "candidate_recall": 0.9484126984,
+      "resolved_precision": 1.0,
+      "false_positive_rate_empty": 0.0
+    },
+    {
+      "split": "official_test",
+      "entity": "customer_type",
+      "rows": 688,
+      "labeled": 155,
+      "resolved": 155,
+      "ambiguous": 1,
+      "strict_recall": 0.9741935484,
+      "candidate_recall": 0.9806451613,
+      "resolved_precision": 0.9741935484,
+      "false_positive_rate_empty": 0.0075046904
+    },
+    {
+      "split": "official_test",
+      "entity": "product",
+      "rows": 688,
+      "labeled": 598,
+      "resolved": 518,
+      "ambiguous": 56,
+      "strict_recall": 0.8545150502,
+      "candidate_recall": 0.9481605351,
+      "resolved_precision": 0.9864864865,
+      "false_positive_rate_empty": 0.0333333333
+    }
+  ],
+  "limitations": [
+    "synthetic evaluation",
+    "some branch/customer aliases are assumptions",
+    "no automatic fuzzy selection",
+    "multiple products require clarification",
+    "no live inventory or price lookup",
+    "no intent model loaded in this notebook"
+  ]
+}

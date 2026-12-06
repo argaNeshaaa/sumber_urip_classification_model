@@ -1,0 +1,35 @@
+{
+  "mode": "mock",
+  "retrieval": "lexical",
+  "intent_labels": [
+    "cek_stok",
+    "lainnya",
+    "tanya_diskon",
+    "tanya_harga"
+  ],
+  "functional_passed": 22,
+  "functional_total": 22,
+  "fallback_tests": 3,
+  "live": {
+    "attempted": true,
+    "validated": true,
+    "generation": "llm_validated",
+    "answer": "Harga daftar Yamalube Matic 0.8 L adalah Rp46.500. Data simulasi, bukan informasi aktual UMKM."
+  },
+  "versions": {
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3"
+  },
+  "limitations": [
+    "rule-based guardrails not exhaustive",
+    "no production authorization",
+    "no live backend",
+    "no multi-turn state",
+    "no local SLM",
+    "restricted LLM output",
+    "synthetic tests"
+  ]
+}

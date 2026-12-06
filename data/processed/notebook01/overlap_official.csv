@@ -1,0 +1,4 @@
+pair,shared_templates,shared_texts
+train vs val,87,4
+train vs test,79,5
+val vs test,52,1

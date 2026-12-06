@@ -1,0 +1,26 @@
+{
+  "attempted": true,
+  "results": [
+    {
+      "message": "harga OLI-0001",
+      "http_status": 200,
+      "status": "ready",
+      "generation": "fallback",
+      "latency_ms": 562.9148479999913
+    },
+    {
+      "message": "stok OLI-0001 di paye",
+      "http_status": 200,
+      "status": "ready",
+      "generation": "llm_validated",
+      "latency_ms": 1780.3002140001354
+    },
+    {
+      "message": "diskon OLI-0001 untuk rekanan",
+      "http_status": 200,
+      "status": "ready",
+      "generation": "llm_validated",
+      "latency_ms": 2553.041265000047
+    }
+  ]
+}

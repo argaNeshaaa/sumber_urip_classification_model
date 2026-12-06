@@ -1,0 +1,54 @@
+{
+  "dense_enabled": true,
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "documents": 446,
+  "data_mode": "mock",
+  "normalization": "entity_resolver.normalize",
+  "functional_tests_passed": 10,
+  "metrics": [
+    {
+      "split": "official",
+      "method": "lexical",
+      "n": 598,
+      "recall_at_1": 0.9013377926421404,
+      "recall_at_3": 0.9749163879598662,
+      "recall_at_5": 0.9949832775919732,
+      "mrr": 0.9388021515651249
+    },
+    {
+      "split": "official",
+      "method": "dense",
+      "n": 598,
+      "recall_at_1": 0.3010033444816054,
+      "recall_at_3": 0.4782608695652174,
+      "recall_at_5": 0.5468227424749164,
+      "mrr": 0.4166476357820399
+    },
+    {
+      "split": "grouped",
+      "method": "lexical",
+      "n": 351,
+      "recall_at_1": 0.8974358974358975,
+      "recall_at_3": 0.9772079772079773,
+      "recall_at_5": 0.9971509971509972,
+      "mrr": 0.9380816714150048
+    },
+    {
+      "split": "grouped",
+      "method": "dense",
+      "n": 351,
+      "recall_at_1": 0.27635327635327633,
+      "recall_at_3": 0.41595441595441596,
+      "recall_at_5": 0.5042735042735043,
+      "mrr": 0.3853369268627392
+    }
+  ],
+  "limitations": [
+    "synthetic query and catalog",
+    "snapshot inventory",
+    "unconfirmed discount rules",
+    "semantic search only suggests candidates",
+    "production FS provider not implemented",
+    "domain guardrails not implemented"
+  ]
+}

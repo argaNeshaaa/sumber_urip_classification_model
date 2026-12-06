@@ -1,0 +1,167 @@
+{
+  "price": {
+    "intent": "tanya_harga",
+    "data_mode": "mock",
+    "status": "ready",
+    "facts": {
+      "product_id": "OLI-0001",
+      "canonical_name": "Yamalube Matic 0.8 L",
+      "category": "Oli",
+      "brand": "Yamalube",
+      "selling_price": 46500,
+      "currency": "IDR",
+      "source": "mock_products.csv",
+      "data_source": "synthetic"
+    },
+    "sources": [
+      "mock_products.csv"
+    ],
+    "notice": "Data sintetis/snapshot untuk demo; bukan data operasional aktual."
+  },
+  "stock": {
+    "intent": "cek_stok",
+    "data_mode": "mock",
+    "status": "ready",
+    "facts": {
+      "product_id": "OLI-0001",
+      "canonical_name": "Yamalube Matic 0.8 L",
+      "category": "Oli",
+      "brand": "Yamalube",
+      "branch_id": "BR03",
+      "status": "available_data",
+      "stock_qty": 24,
+      "as_of_date": "2026-10-31",
+      "source": "mock_inventory.csv"
+    },
+    "sources": [
+      "mock_inventory.csv"
+    ],
+    "notice": "Data sintetis/snapshot untuk demo; bukan data operasional aktual."
+  },
+  "discount": {
+    "intent": "tanya_diskon",
+    "data_mode": "mock",
+    "status": "ready",
+    "facts": {
+      "product_id": "OLI-0001",
+      "canonical_name": "Yamalube Matic 0.8 L",
+      "category": "Oli",
+      "brand": "Yamalube",
+      "customer_type": "rekanan",
+      "status": "simulation_only",
+      "mode": "otomatis",
+      "product_cap_pct": 12.0,
+      "default_pct_of_cap": 100.0,
+      "maximum_pct_of_cap": 100.0,
+      "default_discount_pct": 12.0,
+      "maximum_discount_pct": 12.0,
+      "rule_status": "ASUMSI SIMULASI - perlu konfirmasi pemilik",
+      "source": "mock_discount_rules.csv + mock_discount_limits.csv"
+    },
+    "sources": [
+      "mock_discount_rules.csv + mock_discount_limits.csv"
+    ],
+    "notice": "Data sintetis/snapshot untuk demo; bukan data operasional aktual."
+  },
+  "ambiguous": {
+    "intent": "tanya_harga",
+    "data_mode": "mock",
+    "status": "needs_clarification",
+    "facts": {},
+    "sources": [],
+    "reason": "product_ambiguous",
+    "candidates": [
+      {
+        "product_id": "OLI-0001",
+        "canonical_name": "Yamalube Matic 0.8 L",
+        "category": "Oli",
+        "brand": "Yamalube"
+      },
+      {
+        "product_id": "OLI-0005",
+        "canonical_name": "Federal Oil Matic 0.8 L",
+        "category": "Oli",
+        "brand": "Federal Oil"
+      },
+      {
+        "product_id": "OLI-0014",
+        "canonical_name": "Shell Advance Matic 0.8 L",
+        "category": "Oli",
+        "brand": "Shell Advance"
+      },
+      {
+        "product_id": "OLI-0023",
+        "canonical_name": "Pertamina Enduro Matic 0.8 L",
+        "category": "Oli",
+        "brand": "Pertamina Enduro"
+      },
+      {
+        "product_id": "OLI-0024",
+        "canonical_name": "TOP 1 Matic 0.8 L",
+        "category": "Oli",
+        "brand": "TOP 1"
+      },
+      {
+        "product_id": "OLI-0046",
+        "canonical_name": "SGO Ecstar Matic 0.8 L",
+        "category": "Oli",
+        "brand": "SGO Ecstar"
+      }
+    ]
+  },
+  "unknown": {
+    "intent": "tanya_harga",
+    "data_mode": "mock",
+    "status": "needs_clarification",
+    "facts": {},
+    "sources": [],
+    "reason": "product_not_found",
+    "candidates": [
+      {
+        "product_id": "OLI-0051",
+        "canonical_name": "Evalube 2T Pro 0.7 L",
+        "category": "Oli",
+        "brand": "Evalube"
+      },
+      {
+        "product_id": "OLI-0026",
+        "canonical_name": "TOP 1 Gardan 120 ml",
+        "category": "Oli",
+        "brand": "TOP 1"
+      },
+      {
+        "product_id": "OLI-0003",
+        "canonical_name": "Yamalube Gardan 120 ml",
+        "category": "Oli",
+        "brand": "Yamalube"
+      },
+      {
+        "product_id": "OLI-0049",
+        "canonical_name": "Pertamina Prima XP 1 L",
+        "category": "Oli",
+        "brand": "Pertamina Prima"
+      },
+      {
+        "product_id": "OLI-0012",
+        "canonical_name": "Honda MPX Gardan 120 ml",
+        "category": "Oli",
+        "brand": "Honda MPX"
+      }
+    ]
+  },
+  "missing_branch": {
+    "intent": "cek_stok",
+    "data_mode": "mock",
+    "status": "needs_clarification",
+    "facts": {},
+    "sources": [],
+    "reason": "branch_required"
+  },
+  "other": {
+    "intent": "lainnya",
+    "data_mode": "mock",
+    "status": "requires_domain_check",
+    "facts": {},
+    "sources": []
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "environment": "local TestClient offline",
+  "n": 30,
+  "p50_ms": 13.95800550005788,
+  "p95_ms": 26.954930549982237
+}

@@ -1,0 +1,84 @@
+alias,candidate_ids,candidate_count
+full synthetic 0.8 l,"['OLI-0004', 'OLI-0009', 'OLI-0013', 'OLI-0018', 'OLI-0022', 'OLI-0027']",6
+gardan 120 ml,"['OLI-0003', 'OLI-0008', 'OLI-0012', 'OLI-0017', 'OLI-0021', 'OLI-0026']",6
+matic 0.8 l,"['OLI-0001', 'OLI-0005', 'OLI-0014', 'OLI-0023', 'OLI-0024', 'OLI-0046']",6
+185/65r15,"['BNC-0008', 'BNC-0009', 'BNC-0010', 'BNC-0011', 'BNC-0039']",5
+bebek/sport 1 l,"['OLI-0007', 'OLI-0011', 'OLI-0016', 'OLI-0020', 'OLI-0025']",5
+matic 1 l,"['OLI-0002', 'OLI-0006', 'OLI-0010', 'OLI-0015', 'OLI-0019']",5
+mineral 1 l,"['OLI-0028', 'OLI-0031', 'OLI-0034', 'OLI-0038', 'OLI-0043']",5
+175/65r14,"['BNC-0001', 'BNC-0002', 'BNC-0003', 'BNC-0004']",4
+265/65r17,"['BNC-0027', 'BNC-0028', 'BNC-0029', 'BNC-0030']",4
+busi motor,"['SPM-0008', 'SPM-0009', 'SPM-0010', 'SPM-0011']",4
+diesel 6 l,"['OLI-0030', 'OLI-0033', 'OLI-0037', 'OLI-0042']",4
+karet footstep motor,"['SPM-0037', 'SPM-0038', 'SPM-0039', 'SPM-0040']",4
+semi sintetis 1 l,"['OLI-0029', 'OLI-0035', 'OLI-0039', 'OLI-0044']",4
+185/70r14,"['BNC-0005', 'BNC-0006', 'BNC-0007']",3
+195/65r15,"['BNC-0012', 'BNC-0013', 'BNC-0014']",3
+205/55r16,"['BNC-0017', 'BNC-0018', 'BNC-0019']",3
+215/65r16,"['BNC-0022', 'BNC-0023', 'BNC-0024']",3
+aki motor 12v 3.5ah,"['AKI-0001', 'AKI-0003', 'AKI-0005']",3
+aki motor 12v 5ah,"['AKI-0002', 'AKI-0004', 'AKI-0006']",3
+filter oli mobil,"['SPC-0003', 'SPC-0004', 'SPC-0005']",3
+full sintetis 4 l,"['OLI-0032', 'OLI-0036', 'OLI-0041']",3
+kabel kopling motor,"['SPM-0026', 'SPM-0027', 'SPM-0028']",3
+kabel speedometer motor,"['SPM-0042', 'SPM-0043', 'SPM-0044']",3
+kampas rem belakang motor,"['SPM-0003', 'SPM-0004', 'SPM-0005']",3
+roller set motor,"['SPM-0014', 'SPM-0015', 'SPM-0016']",3
+shock belakang motor,"['SPM-0030', 'SPM-0031', 'SPM-0032']",3
+water pump mobil,"['SPC-0019', 'SPC-0020', 'SPC-0021']",3
+100/70-14 nr 82,"['BNM-0015', 'BNM-0132']",2
+100/80-17 rx-01 f,"['BNM-0041', 'BNM-0168']",2
+100/90-17 nr 25,"['BNM-0043', 'BNM-0169']",2
+110/70-17 rx-01 f,"['BNM-0044', 'BNM-0172']",2
+120/70-17 rx-01 r,"['BNM-0045', 'BNM-0176']",2
+195r15c,"['BNC-0032', 'BNC-0033']",2
+205/65r15,"['BNC-0015', 'BNC-0016']",2
+215/60r16,"['BNC-0020', 'BNC-0021']",2
+225/65r17,"['BNC-0025', 'BNC-0026']",2
+70/90-17 nr 80,"['BNM-0028', 'BNM-0149']",2
+80/100-17 nf 25,"['BNM-0037', 'BNM-0159']",2
+80/80-14 nr 82,"['BNM-0004', 'BNM-0116']",2
+80/90-17 nr 80,"['BNM-0035', 'BNM-0158']",2
+aki mobil 12v 45ah,"['AKI-0007', 'AKI-0009']",2
+aki mobil 12v 55ah,"['AKI-0008', 'AKI-0011']",2
+ban irc 100/70-14 nr 82,"['BNM-0015', 'BNM-0132']",2
+ban irc 100/80-17 rx-01 f,"['BNM-0041', 'BNM-0168']",2
+ban irc 100/90-17 nr 25,"['BNM-0043', 'BNM-0169']",2
+ban irc 110/70-17 rx-01 f,"['BNM-0044', 'BNM-0172']",2
+ban irc 120/70-17 rx-01 r,"['BNM-0045', 'BNM-0176']",2
+ban irc 70/90-17 nr 80,"['BNM-0028', 'BNM-0149']",2
+ban irc 80/100-17 nf 25,"['BNM-0037', 'BNM-0159']",2
+ban irc 80/80-14 nr 82,"['BNM-0004', 'BNM-0116']",2
+ban irc 80/90-17 nr 80,"['BNM-0035', 'BNM-0158']",2
+bohlam lampu depan motor,"['SPM-0020', 'SPM-0021']",2
+fan belt mobil,"['SPC-0014', 'SPC-0015']",2
+filter udara mobil,"['SPC-0006', 'SPC-0007']",2
+irc nf 25 80/100-17,"['BNM-0037', 'BNM-0159']",2
+irc nr 25 100/90-17,"['BNM-0043', 'BNM-0169']",2
+irc nr 80 70/90-17,"['BNM-0028', 'BNM-0149']",2
+irc nr 80 80/90-17,"['BNM-0035', 'BNM-0158']",2
+irc nr 82 100/70-14,"['BNM-0015', 'BNM-0132']",2
+irc nr 82 80/80-14,"['BNM-0004', 'BNM-0116']",2
+irc rx-01 f 100/80-17,"['BNM-0041', 'BNM-0168']",2
+irc rx-01 f 110/70-17,"['BNM-0044', 'BNM-0172']",2
+irc rx-01 r 120/70-17,"['BNM-0045', 'BNM-0176']",2
+kabel gas motor,"['SPM-0024', 'SPM-0025']",2
+kampas kopling set motor,"['SPM-0035', 'SPM-0036']",2
+kampas rem belakang aftermarket,"['SPC-0002', 'SPM-0005']",2
+kampas rem belakang mobil,"['SPC-0001', 'SPC-0002']",2
+kampas rem cakram motor,"['SPM-0006', 'SPM-0007']",2
+kampas rem depan motor,"['SPM-0001', 'SPM-0002']",2
+lampu sein motor,"['SPM-0022', 'SPM-0023']",2
+nf 25 80/100-17,"['BNM-0037', 'BNM-0159']",2
+nr 25 100/90-17,"['BNM-0043', 'BNM-0169']",2
+nr 80 70/90-17,"['BNM-0028', 'BNM-0149']",2
+nr 80 80/90-17,"['BNM-0035', 'BNM-0158']",2
+nr 82 100/70-14,"['BNM-0015', 'BNM-0132']",2
+nr 82 80/80-14,"['BNM-0004', 'BNM-0116']",2
+rantai roda motor,"['SPM-0018', 'SPM-0019']",2
+rx-01 f 100/80-17,"['BNM-0041', 'BNM-0168']",2
+rx-01 f 110/70-17,"['BNM-0044', 'BNM-0172']",2
+rx-01 r 120/70-17,"['BNM-0045', 'BNM-0176']",2
+selang radiator mobil,"['SPC-0017', 'SPC-0018']",2
+semi sintetis 4 l,"['OLI-0040', 'OLI-0045']",2
+shockbreaker depan mobil,"['SPC-0011', 'SPC-0012']",2

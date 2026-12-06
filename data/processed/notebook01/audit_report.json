@@ -1,0 +1,106 @@
+{
+  "seed": 42,
+  "source": "synthetic handoff DS",
+  "input_sha256": {
+    "intent_dataset.csv": "3e4df471327bc78a8ac7d6df3c5e7513df811afc5a641e30231f509e8dfeb42d",
+    "intent_labels.csv": "04462a34cf1fa863baae2ad0dd8a46c6b3e8712db5fa7478869a4279587a3cc4",
+    "product_alias_dictionary.csv": "8355c69389fd596f93223e727eab544bd7323f58ddecfedd0760c16e37cfbdbe",
+    "branch_aliases.csv": "eb5accd1813225875bdcbe25da62627ad256901e5e6c1c77e8873a1df14a5f98",
+    "customer_type_aliases.csv": "1be202472796d979f81e53ca4dce13ee36267c34231995b94b7a25b44b93f959",
+    "knowledge_base_products.csv": "bfd04db0a802e6d2e932ed21941f0ea812003abb92cb03f68dedecc465dcb37c",
+    "discount_rules_by_customer_type.csv": "82273193f92f61de623d7ac4eec10dcda21e68421a42b45a6502dc5c18393fac",
+    "discount_limit_by_category.csv": "bf5d7493437900192782074ec2b35b00e63c0247b93c61c5955e3a8839f35e6e",
+    "inventory_current_for_answers.csv": "49f1748636484b3485e9bd8b7289067fea262f618b6d4c4fde5b7e7251c21aef"
+  },
+  "rows_original": 2878,
+  "rows_grouped_unique": 2848,
+  "original_overlap": [
+    {
+      "pair": "train vs val",
+      "shared_templates": 87,
+      "shared_texts": 4
+    },
+    {
+      "pair": "train vs test",
+      "shared_templates": 79,
+      "shared_texts": 5
+    },
+    {
+      "pair": "val vs test",
+      "shared_templates": 52,
+      "shared_texts": 1
+    }
+  ],
+  "grouped_overlap": [
+    {
+      "pair": "train vs val",
+      "shared_templates": 0,
+      "shared_texts": 0
+    },
+    {
+      "pair": "train vs test",
+      "shared_templates": 0,
+      "shared_texts": 0
+    },
+    {
+      "pair": "val vs test",
+      "shared_templates": 0,
+      "shared_texts": 0
+    }
+  ],
+  "original_counts": {
+    "test": {
+      "cek_stok": 212,
+      "lainnya": 90,
+      "tanya_diskon": 195,
+      "tanya_harga": 191
+    },
+    "train": {
+      "cek_stok": 456,
+      "lainnya": 441,
+      "tanya_diskon": 466,
+      "tanya_harga": 533
+    },
+    "val": {
+      "cek_stok": 69,
+      "lainnya": 75,
+      "tanya_diskon": 76,
+      "tanya_harga": 74
+    }
+  },
+  "grouped_counts": {
+    "test": {
+      "cek_stok": 134,
+      "lainnya": 99,
+      "tanya_diskon": 67,
+      "tanya_harga": 150
+    },
+    "train": {
+      "cek_stok": 469,
+      "lainnya": 407,
+      "tanya_diskon": 534,
+      "tanya_harga": 549
+    },
+    "val": {
+      "cek_stok": 134,
+      "lainnya": 72,
+      "tanya_diskon": 134,
+      "tanya_harga": 99
+    }
+  },
+  "entity_checks": {
+    "missing_product_refs": [],
+    "missing_branch_refs": [],
+    "missing_customer_refs": [],
+    "missing_inventory_product_refs": [],
+    "ambiguous_aliases": 83,
+    "inventory_duplicate_keys": 0,
+    "negative_stock": 0,
+    "products_discount_above_15": 67,
+    "inventory_snapshot_dates": [
+      "2026-10-31"
+    ]
+  },
+  "labels_changed": false,
+  "grouped_split_status": "experimental_pending_team_approval"
+}
