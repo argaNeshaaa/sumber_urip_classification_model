@@ -101,7 +101,10 @@ class ContextBuilder:
         if intent=='tanya_diskon' and ct not in {'umum','rekanan','keluarga','pemerintah'}: return {**result,'reason':'customer_required'}
         d=self.r.by_id[pid]
         facts={'product_id':pid,'canonical_name':d['canonical_name'],'category':d['category'],'brand':d['brand']}
-        if intent=='cek_stok': facts.update(branch_id=bid,**self.p.stock(pid,bid,allowed_branch_ids=allowed_branch_ids))
+        if intent=='cek_stok':
+            if allowed_branch_ids is not None and bid not in allowed_branch_ids:
+                return {**result,'status':'rejected','reason':'branch_scope_conflict'}
+            facts.update(branch_id=bid,**self.p.stock(pid,bid,allowed_branch_ids=allowed_branch_ids))
         elif intent=='tanya_diskon': facts.update(customer_type=ct,**self.p.discount(pid,ct))
         else: facts.update(self.p.price(pid))
         if self.p.mode=='backend':
