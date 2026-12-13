@@ -6,13 +6,20 @@ import joblib
 from scipy.sparse import load_npz
 
 class Retriever:
-    def __init__(self, path):
+    def __init__(self, path, catalog=None):
         self.path=Path(path)
         self.config=json.loads((self.path/'config.json').read_text())
         sys.path.insert(0,str(self.path/'resolver'))
         from entity_resolver import EntityResolver, normalize
         self.normalize=normalize
-        self.resolver=EntityResolver(self.path/'resolver')
+        self.resolver=EntityResolver(self.path/'resolver',catalog=catalog)
+        if catalog is not None:
+            from catalog_service import build_lexical
+            self.docs=catalog
+            self.by_id={d['product_id']:d for d in self.docs}
+            self.vectorizer,self.lex=build_lexical(self.docs,self.normalize)
+            self.dense=False
+            return
         self.docs=json.loads((self.path/'documents.json').read_text())
         self.by_id={d['product_id']:d for d in self.docs}
         self.vectorizer=joblib.load(self.path/'tfidf.joblib')
@@ -34,6 +41,7 @@ class Retriever:
         np.put_along_axis(result,ids,scores,axis=1)
         return result
     def search(self, query, k=5, method=None, category=None, brand=None, candidate_ids=None):
+        if not self.docs: return []
         method=method or 'lexical'
         scores=self.scores([query],method)[0]
         allowed=set(candidate_ids) if candidate_ids is not None else None
@@ -97,7 +105,9 @@ class ContextBuilder:
         elif intent=='tanya_diskon': facts.update(customer_type=ct,**self.p.discount(pid,ct))
         else: facts.update(self.p.price(pid))
         if self.p.mode=='backend':
-            facts['canonical_name']=facts.get('product_name',facts['canonical_name'])
+            if self.r.normalize(facts.get('product_name',''))!=self.r.normalize(facts['canonical_name']):
+                return {**result,'status':'unavailable','reason':'catalog_identity_changed'}
+            facts['canonical_name']=facts['product_name']
             facts['category']=facts.get('category_name',facts['category'])
         status='ready' if facts.get('status') not in {'not_applicable','unavailable','rule_conflict'} else facts['status']
         return {**result,'status':status,'facts':facts,'sources':[facts['source']],'notice':'Data sintetis/snapshot untuk demo; bukan data operasional aktual.' if self.p.mode=='mock' else None}

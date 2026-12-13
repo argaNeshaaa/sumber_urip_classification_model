@@ -57,9 +57,13 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 class EntityResolver:
-    def __init__(self, data_dir):
+    def __init__(self, data_dir, catalog=None):
         path=Path(data_dir)
-        products=read_csv(path/'product_alias_dictionary.csv')
+        if catalog is None:
+            products=read_csv(path/'product_alias_dictionary.csv')
+        else:
+            # Do not reuse DS aliases when product identity has not been reconciled.
+            products=[{**d,'alias':d['canonical_name']} for d in catalog]
         branches=read_csv(path/'branch_aliases.csv')
         customers=read_csv(path/'customer_type_aliases.csv')
         self.catalog={r['product_id']:{'product_id':r['product_id'],'canonical_name':r['canonical_name'],'category':r['category'],'brand':r['brand']} for r in products}

@@ -69,7 +69,7 @@ def create_app(settings=None, transport=None):
             if u.scheme!='https' or not u.hostname or u.username or u.password or u.query or u.fragment or not fskey: raise RuntimeError('Backend requires HTTPS FS_API_BASE_URL and FS_API_KEY')
             provider=BackendAPIProvider(url,fskey,transport)
         try:
-            app.state.bot=ChatService(ROOT/'runtime',llm=llm,provider=provider)
+            app.state.bot=ChatService(ROOT/'runtime',llm=llm,provider=provider,catalog_interval=int(cfg.get('CATALOG_REFRESH_INTERVAL_SECONDS','300')))
             app.state.mode=mode; app.state.llm_enabled=bool(llm)
             yield
         finally:
@@ -92,7 +92,11 @@ def create_app(settings=None, transport=None):
         return response
     def check_branch(req, bot):
         allowed=set(req.allowed_branch_ids)
-        explicit=bot.r.resolver.extract(req.message)['branch']['candidate_ids']
+        # Branch aliases are static, but catalog access may fail during refresh.
+        try:
+            explicit=bot.r.resolver.extract(req.message)['branch']['candidate_ids']
+        except Exception:
+            raise HTTPException(503,'Catalog unavailable')
         if (req.branch_id and req.branch_id not in allowed) or not set(explicit)<=allowed: raise HTTPException(403,'Branch access denied')
     @app.get('/health')
     def health():

@@ -21,16 +21,34 @@ class GeminiClient:
         return json.loads(data['candidates'][0]['content']['parts'][0]['text'])['answer']
 
 class ChatService:
-    def __init__(self,root,llm=None,threshold=.70,provider=None):
+    def __init__(self,root,llm=None,threshold=.70,provider=None,catalog_interval=300):
         root=Path(root); sys.path.insert(0,str(root/'model')); sys.path.insert(0,str(root/'retriever'))
         from inference import predict_intent
         from retrieval_service import Retriever,MockProvider,ContextBuilder
-        self.predict=predict_intent; self.r=Retriever(root/'retriever'); self.builder=ContextBuilder(self.r,provider if provider is not None else MockProvider(root/'retriever')); self.llm=llm; self.threshold=threshold
+        self.predict=predict_intent
+        self.provider=provider if provider is not None else MockProvider(root/'retriever')
+        self.llm=llm; self.threshold=threshold
+        self.cache=None
+        if provider is not None:
+            from catalog_service import CatalogCache
+            self.cache=CatalogCache(provider,lambda docs: Retriever(root/'retriever',catalog=docs),catalog_interval)
+            self.cache.get()
+        else:
+            self.local_retriever=Retriever(root/'retriever')
+    @property
+    def r(self):
+        return self.cache.get() if self.cache else self.local_retriever
     def chat(self,message,branch_id=None,customer_type=None,confirmed_product_id=None,use_llm=True,allowed_branch_ids=None,history=None):
-        base={'success':True,'intent':None,'confidence':None,'data_mode':self.builder.p.mode,'sources':[],'candidates':[],'generation':'deterministic','needs_clarification':False}
+        base={'success':True,'intent':None,'confidence':None,'data_mode':self.provider.mode,'sources':[],'candidates':[],'generation':'deterministic','needs_clarification':False}
         def out(status,answer,**kw): return {**base,'status':status,'answer':answer,'needs_clarification':status=='needs_clarification',**kw}
         if not isinstance(message,str) or not message.strip() or len(message)>500: return out('invalid_input','Masukkan pertanyaan 1–500 karakter.',success=False)
-        q=self.r.normalize(message)
+        try:
+            r=self.r
+        except Exception:
+            return out('unavailable','Katalog produk belum dapat diakses.',success=False)
+        from retrieval_service import ContextBuilder
+        builder=ContextBuilder(r,self.provider)
+        q=r.normalize(message)
         if DENY.search(q): return out('rejected','Maaf, saya hanya membantu informasi operasional yang diizinkan.')
         if re.fullmatch(r'(?:hai|halo|hello|selamat pagi|selamat siang|selamat sore|selamat malam)[!. ]*',q): return out('ready','Halo! Saya dapat membantu mencari harga, stok, dan diskon produk.',intent='lainnya')
         pred=self.predict(message); base.update(intent=pred['intent'],confidence=pred['confidence'])
@@ -41,7 +59,7 @@ class ChatService:
         if not hits: return out('needs_clarification' if pred['intent']!='lainnya' else 'unsupported','Saya hanya memiliki data harga, stok, dan diskon. Mohon sebutkan informasi produk yang dibutuhkan.',routing='no_signal')
         intent=hits[0]; base.update(intent=intent,model_intent=pred['intent'],routing='rule_agrees' if intent==pred['intent'] else 'rule_override')
         if pred['confidence']<self.threshold and intent!=pred['intent']: return out('needs_clarification','Mohon pertegas apakah ingin mengetahui harga, stok, atau diskon.')
-        try: ctx=self.builder.build(message,intent,branch_id=branch_id,customer_type=customer_type,confirmed_product_id=confirmed_product_id,allowed_branch_ids=allowed_branch_ids)
+        try: ctx=builder.build(message,intent,branch_id=branch_id,customer_type=customer_type,confirmed_product_id=confirmed_product_id,allowed_branch_ids=allowed_branch_ids)
         except Exception as exc:
             logging.getLogger('uvicorn.error').warning('retrieval_failed type=%s',type(exc).__name__)
             return out('unavailable','Data belum dapat diakses.',success=False)
