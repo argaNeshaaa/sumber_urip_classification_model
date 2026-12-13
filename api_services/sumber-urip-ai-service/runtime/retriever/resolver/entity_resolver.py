@@ -68,7 +68,7 @@ class EntityResolver:
         customers=read_csv(path/'customer_type_aliases.csv')
         self.catalog={r['product_id']:{'product_id':r['product_id'],'canonical_name':r['canonical_name'],'category':r['category'],'brand':r['brand']} for r in products}
         self.product=AliasIndex((r[key],r['product_id']) for r in products for key in ('alias','canonical_name','product_id'))
-        self.branch=AliasIndex((r['alias'],r['branch_id']) for r in branches)
+        self.branch=AliasIndex((r[key],r['branch_id']) for r in branches for key in ('alias','branch_id'))
         self.customer=AliasIndex((r['alias'],r['customer_type']) for r in customers)
 
     def extract(self, text):

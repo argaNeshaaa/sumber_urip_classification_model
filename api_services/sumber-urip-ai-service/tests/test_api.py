@@ -24,6 +24,11 @@ class MockTests(unittest.TestCase):
     def test_stock(self): self.assertEqual(self.post('/chat',body('stok OLI-0001 di paye')).json()['facts']['stock_qty'],24)
     def test_active_branch(self): self.assertEqual(self.post('/chat',body('stok OLI-0001',branch_id='BR03')).json()['facts']['branch_id'],'BR03')
     def test_branch_deny(self): self.assertEqual(self.post('/chat',body('stok OLI-0001 di padang kerta')).status_code,403)
+    def test_explicit_branch_code_deny(self):
+        self.assertEqual(self.post('/chat',body('stok OLI-0001 di BR01',branch_id='BR03')).status_code,403)
+    def test_branch_code_entity(self):
+        result=self.post('/extract-entities',{'message':'stok OLI-0001 di br03'}).json()
+        self.assertEqual(result['branch']['id'],'BR03')
     def test_active_branch_deny(self): self.assertEqual(self.post('/chat',body('stok OLI-0001',branch_id='BR01')).status_code,403)
     def test_ambiguous_branches_deny(self): self.assertEqual(self.post('/chat',body('stok OLI-0001 di paye dan padang kerta')).status_code,403)
     def test_discount(self): self.assertEqual(self.post('/chat',body('diskon OLI-0001 untuk rekanan')).json()['status'],'ready')
@@ -85,7 +90,17 @@ class BackendTests(unittest.TestCase):
             self.assertEqual(r.url.params['product_id'],'OLI-0001')
             return httpx.Response(200,json={'product_id':'OLI-0001','product_name':'Federal Oil Matic 1 L','branch_id':'BR03','branch_name':'Paye','is_service':False,'stock_qty':7,'minimum_stock':3,'as_of_date':'2026-12-11'})
         result=self.call('Kalau di cabang BR03 stoknya berapa?',handler,history=[{'role':'user','content':'Berapa harga Federal Oil Matic 1 L?'},{'role':'assistant','content':'Harga lama Rp1.'}])
+        self.assertEqual(result['status'],'ready',result)
         self.assertEqual(result['facts']['stock_qty'],7)
+        self.assertEqual(result['facts']['branch_id'],'BR03')
+    def test_history_explicit_branch_overrides_active(self):
+        def handler(r):
+            self.assertEqual(r.url.params['branch_id'],'BR02')
+            self.assertEqual(r.headers['X-Allowed-Branches'],'BR01,BR02')
+            return httpx.Response(200,json={'product_id':'OLI-0001','product_name':'Federal Oil Matic 1 L','branch_id':'BR02','branch_name':'Jalan Nenas','is_service':False,'stock_qty':7,'minimum_stock':3,'as_of_date':'2026-12-11'})
+        result=self.call('Kalau di cabang BR02 stoknya berapa?',handler,branch_id='BR01',allowed_branch_ids=['BR01','BR02'],history=[{'role':'user','content':'Berapa harga Federal Oil Matic 1 L?'}])
+        self.assertEqual(result['status'],'ready',result)
+        self.assertEqual(result['facts']['branch_id'],'BR02')
     def test_inactive_not_resolved(self):
         result=self.call('harga OLD-0001',lambda r:self.fail('unexpected request'))
         self.assertEqual(result['status'],'needs_clarification')
