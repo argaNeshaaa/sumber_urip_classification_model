@@ -26,7 +26,7 @@ class ChatService:
         from inference import predict_intent
         from retrieval_service import Retriever,MockProvider,ContextBuilder
         self.predict=predict_intent; self.r=Retriever(root/'retriever'); self.builder=ContextBuilder(self.r,provider if provider is not None else MockProvider(root/'retriever')); self.llm=llm; self.threshold=threshold
-    def chat(self,message,branch_id=None,customer_type=None,confirmed_product_id=None,use_llm=True):
+    def chat(self,message,branch_id=None,customer_type=None,confirmed_product_id=None,use_llm=True,allowed_branch_ids=None,history=None):
         base={'success':True,'intent':None,'confidence':None,'data_mode':self.builder.p.mode,'sources':[],'candidates':[],'generation':'deterministic','needs_clarification':False}
         def out(status,answer,**kw): return {**base,'status':status,'answer':answer,'needs_clarification':status=='needs_clarification',**kw}
         if not isinstance(message,str) or not message.strip() or len(message)>500: return out('invalid_input','Masukkan pertanyaan 1–500 karakter.',success=False)

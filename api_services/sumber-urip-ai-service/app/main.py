@@ -19,11 +19,17 @@ Message=Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,max_l
 class TextRequest(BaseModel):
     model_config=ConfigDict(extra='forbid')
     message: Message
+class HistoryMessage(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    role: Literal['user','assistant']
+    content: Annotated[str,StringConstraints(min_length=1,max_length=8000)]
+
 class ChatRequest(TextRequest):
+    history: list[HistoryMessage]=Field(default_factory=list,max_length=8)
     branch_id: Branch|None=None
     customer_type: Customer|None=None
     allowed_branch_ids: list[Branch]=Field(min_length=1,max_length=3)
-    confirmed_product_id: Annotated[str,StringConstraints(min_length=1,max_length=40,pattern=r'^[A-Za-z0-9_-]+$')]|None=None
+    confirmed_product_id: Annotated[str,StringConstraints(min_length=1,max_length=10,pattern=r'^[A-Za-z0-9_-]+$')]|None=None
 class RetrieveRequest(ChatRequest):
     intent: Intent
 class ChatResponse(BaseModel):
@@ -99,12 +105,12 @@ def create_app(settings=None, transport=None):
     def retrieve(req: RetrieveRequest):
         # Use same routing and guards as chat; no bypass to direct data provider.
         bot=app.state.bot; check_branch(req,bot)
-        result=bot.chat(req.message,req.branch_id,req.customer_type,confirmed_product_id=req.confirmed_product_id,use_llm=False)
+        result=bot.chat(req.message,req.branch_id,req.customer_type,confirmed_product_id=req.confirmed_product_id,allowed_branch_ids=req.allowed_branch_ids,history=[h.model_dump() for h in req.history],use_llm=False)
         if result['intent']!=req.intent and result['status']=='ready': raise HTTPException(422,'Intent mismatch')
         return {k:v for k,v in result.items() if k!='answer'}
     @app.post('/chat',response_model=ChatResponse,dependencies=[Depends(auth)])
     def chat(req: ChatRequest):
         bot=app.state.bot; check_branch(req,bot)
-        return bot.chat(req.message,req.branch_id,req.customer_type,confirmed_product_id=req.confirmed_product_id)
+        return bot.chat(req.message,req.branch_id,req.customer_type,confirmed_product_id=req.confirmed_product_id,allowed_branch_ids=req.allowed_branch_ids,history=[h.model_dump() for h in req.history])
     return app
 app=create_app()
