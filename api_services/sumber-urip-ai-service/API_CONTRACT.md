@@ -1,33 +1,20 @@
-# API contract v0.6 — usulan AE → FS
+# API contract v0.7 — FS integration candidate
 
-Status: diuji dengan TestClient dan backend simulasi, belum disepakati FS. Semua endpoint POST membutuhkan header `X-API-Key` server-to-server. Jangan letakkan key di React. HTTPS wajib untuk koneksi eksternal. `/health` publik dan hanya menunjukkan kesiapan runtime lokal, bukan ketersediaan Gemini/FS. `/docs` dan `/openapi.json` tersedia jika ENABLE_DOCS=true; matikan pada deployment publik.
+Basis: ENDPOINT_INTERNAL_AI_UNTUK_AE.md dari tim FS. Live integration belum diverifikasi.
 
-## Endpoint
-- GET /health
-- POST /predict-intent: {"message":"stok OLI-0001 di paye"}
-- POST /extract-entities: schema sama (diagnostik, bukan otorisasi).
-- POST /chat: endpoint utama.
-- POST /retrieve: schema /chat + `intent`, tidak memakai LLM; guardrails dan branch scope tetap berlaku; intent mismatch pada ready menghasilkan 422.
-
-## POST /chat
+## FS → AE
+POST /chat dengan X-API-Key (AI_SERVICE_KEY di AE = AI_SERVICE_API_KEY di FS).
 ```json
-{"message":"stok OLI-0001 di paye", "branch_id":"BR03", "customer_type":"umum", "allowed_branch_ids":["BR03"]}
+{"message":"Kalau di cabang BR02 stoknya berapa?","branch_id":"BR01","allowed_branch_ids":["BR01","BR02"],"customer_type":"umum","history":[{"role":"user","content":"Berapa harga Federal Oil Matic 1 L?"}]}
 ```
-`message` wajib (1–500 karakter). `allowed_branch_ids` wajib (1–3 cabang BR01/BR02/BR03), **harus dibentuk Express dari izin user terautentikasi, bukan dari body browser**. `branch_id` opsional: cabang aktif, harus termasuk scope. Cabang eksplisit di pesan juga dicek; bila tidak sah, 403. `customer_type` opsional: umum/rekanan/keluarga/pemerintah; FS harus memvalidasi jenis pelanggan dan kebijakan akses. `confirmed_product_id` opsional: pilihan kandidat yang secara eksplisit dikonfirmasi user; FS harus memvalidasi terhadap kandidat percakapan sebelumnya. Tidak ada state percakapan di server. Kirim ulang pesan asli bersama ID terkonfirmasi. Jangan gunakan ranking sebagai konfirmasi. Backend FS tetap bertanggung jawab atas hak akses produk, diskon dan data aktual; service key tidak membuktikan identitas kasir.
+History opsional maksimal 8 pesan kronologis (role user/assistant; batas defensif 8000 karakter per content). Message 1–500 karakter. confirmed_product_id opsional maksimal 10 karakter dan harus divalidasi FS terhadap pilihan pengguna. Branch aktif dan eksplisit harus berada dalam allowed_branch_ids dari sesi server, bukan body browser. customer_type server menjadi otoritatif untuk diskon; konflik teks meminta klarifikasi.
+POST /retrieve memakai schema yang sama plus intent; tanpa Gemini. /predict-intent dan /extract-entities tetap diagnostik. /health publik hanya kesiapan lokal. Semua POST membutuhkan key.
+Response /chat: answer non-kosong, intent, success, status, data_mode, generation, needs_clarification, facts, candidates, sources, reason, routing, confidence, model_intent. FS memetakan tanya_harga→harga, cek_stok→stok, tanya_diskon→diskon, lainnya→out_konten. intent dapat null pada penolakan awal; FS harus menangani. HTTP 200 bukan jaminan ready.
 
-Contoh response (mock):
-```json
-{"success":true,"status":"ready","intent":"cek_stok","data_mode":"mock","generation":"deterministic","answer":"Stok Yamalube Matic 0.8 L di Paye: 24 unit (snapshot 2026-10-31). Data simulasi, bukan informasi aktual UMKM.","needs_clarification":false,"sources":["mock_inventory.csv"],"candidates":[],"facts":{"product_id":"OLI-0001","branch_id":"BR03","stock_qty":24,"as_of_date":"2026-10-31"}}
-```
-Response aktual dapat menambahkan confidence, model_intent, routing, reason dan fakta katalog. Status 200 tidak berarti semua permintaan berhasil: periksa `status`, `success`, `data_mode` dan `needs_clarification`. Status domain: ready, needs_clarification, rejected, unsupported, unavailable, not_applicable, rule_conflict. HTTP 401 key salah/hilang; 403 cabang tidak diizinkan; 422 schema invalid atau intent mismatch; 500 kegagalan internal. LLM failure menghasilkan generation=fallback tanpa mengganti sumber fakta. Frontend tampilkan pesan dan pilihan kandidat; jangan render jawaban sebagai HTML mentah.
-
-## Kontrak usulan FS → AI (backend provider)
-Atur FS_API_BASE_URL=https://host-fs/internal/ai/ dan FS_API_KEY terpisah. GET dengan header X-API-Key. Respons JSON langsung (bukan envelope). Identitas harus cocok dengan query. FS menghitung harga/diskon sesuai business logic dan otorisasi; jangan kirim harga modal atau data pribadi.
-
-| Route relatif | Query | JSON response contoh |
-|---|---|---|
-| price | product_id | {"product_id":"OLI-0001","selling_price":46500,"currency":"IDR"} |
-| stock | product_id, branch_id | {"product_id":"OLI-0001","branch_id":"BR03","stock_qty":0,"as_of_date":"2026-12-05"} |
-| discount | product_id, customer_type | {"product_id":"OLI-0001","customer_type":"rekanan","default_discount_pct":5,"maximum_discount_pct":10} |
-
-Harga integer nonnegatif dalam rupiah, stok integer nonnegatif, tanggal ISO YYYY-MM-DD, diskon angka 0–100 dengan default <= maksimum. Validasi aturan bisnis yang lebih ketat dilakukan FS. Jika gagal HTTP, data salah, timeout atau ID tidak cocok, hasil unavailable; tidak fallback ke mock. Endpoint di atas hanya usulan; perlu penyesuaian dengan FS. Backend tidak boleh mengirim harga/diskon yang belum sah. Katalog statis tetap berasal dari DS; sinkronisasi ID katalog FS harus diverifikasi. Untuk mode backend, scope user dipercaya dari Express; FS wajib menerapkan akses yang benar sebelum meneruskan request dan mengamankan internal provider.
+## AE → FS
+FS_API_BASE_URL=https://HOST/api/v1/internal/ai/; FS_API_KEY di AE = FS_INTERNAL_API_KEY di FS. Semua GET read-only dengan X-API-Key. Key pasangan ini berbeda dari key FS→AE.
+- price: product_id; response product_id, product_name, category_name, selling_price, currency IDR, is_active.
+- stock: product_id, branch_id; wajib X-Allowed-Branches (scope sesi, dipisah koma); response product_id, product_name, branch_id, branch_name, is_service, stock_qty, minimum_stock, as_of_date. Jasa memiliki kedua stok null.
+- discount: product_id, customer_type; response product_id, product_name, customer_type, mode, default_discount_pct, maximum_discount_pct, selling_price, estimated_price_after_default_discount, estimated_price_after_max_discount, currency.
+- catalog: full snapshot products, total, last_updated. Setiap produk: product_id, product_name, category_name, subcategory, brand, size_spec, is_active. Refresh lazy default 300 detik. /products tidak diperlukan.
+JSON langsung, tanpa envelope. HTTP errors, schema invalid, ID mismatch dan katalog expired gagal refresh tidak boleh fallback ke mock. Alias cabang DS perlu verifikasi. Jangan kirim key ke frontend. /health bukan probe FS atau Gemini.

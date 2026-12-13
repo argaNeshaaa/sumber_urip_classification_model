@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Sumber Urip AI Service",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "paths": {
     "/health": {
@@ -249,7 +249,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "maxLength": 40,
+                "maxLength": 10,
                 "minLength": 1,
                 "pattern": "^[A-Za-z0-9_-]+$"
               },
@@ -258,6 +258,14 @@
               }
             ],
             "title": "Confirmed Product Id"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoryMessage"
+            },
+            "maxItems": 8,
+            "title": "History"
           }
         },
         "additionalProperties": false,
@@ -469,7 +477,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "maxLength": 40,
+                "maxLength": 10,
                 "minLength": 1,
                 "pattern": "^[A-Za-z0-9_-]+$"
               },
@@ -488,6 +496,14 @@
               "lainnya"
             ],
             "title": "Intent"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoryMessage"
+            },
+            "maxItems": 8,
+            "title": "History"
           }
         },
         "additionalProperties": false,
@@ -554,6 +570,31 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "HistoryMessage": {
+        "type": "object",
+        "title": "HistoryMessage",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "content"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000,
+            "title": "Content"
+          }
+        }
       }
     },
     "securitySchemes": {

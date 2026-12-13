@@ -1,4 +1,4 @@
-"""Notebook 5 runtime. Mock data only; no transaction writes."""
+"""Read-only chatbot runtime for mock or live FS facts."""
 import re, json, sys, urllib.request, logging
 from pathlib import Path
 
@@ -58,8 +58,9 @@ class ChatService:
         # Fail closed: ML alone cannot authorize arbitrary questions.
         if not hits: return out('needs_clarification' if pred['intent']!='lainnya' else 'unsupported','Saya hanya memiliki data harga, stok, dan diskon. Mohon sebutkan informasi produk yang dibutuhkan.',routing='no_signal')
         intent=hits[0]; base.update(intent=intent,model_intent=pred['intent'],routing='rule_agrees' if intent==pred['intent'] else 'rule_override')
+        from conversation_context import resolve_history_product as resolve_reference
         # Explicit follow-up stock/price/discount markers are still subject to the domain gate.
-        if pred['confidence']<self.threshold and intent!=pred['intent']: return out('needs_clarification','Mohon pertegas apakah ingin mengetahui harga, stok, atau diskon.')
+        if pred['confidence']<self.threshold and intent!=pred['intent'] and not (history and re.search(r'\b(stoknya|harganya|diskonnya)\b',q) and resolve_reference(message,history,r.resolver)): return out('needs_clarification','Mohon pertegas apakah ingin mengetahui harga, stok, atau diskon.')
         from conversation_context import resolve_history_product
         inferred_id=None
         if confirmed_product_id is None:
@@ -73,8 +74,8 @@ class ChatService:
             reasons={'branch_required':'Cabang mana yang ingin diperiksa?','branch_ambiguous':'Pilih satu cabang terlebih dahulu.','customer_required':'Kategori pelanggan apa yang dimaksud?','customer_ambiguous':'Pilih satu kategori pelanggan.','customer_scope_conflict':'Kategori pelanggan tidak sesuai konteks yang diotorisasi backend.'}
             return out(status,reasons.get(ctx.get('reason'),'Mohon sebutkan nama lengkap atau kode produk. Kandidat berikut hanya saran.'),reason=ctx.get('reason'))
         if status=='not_applicable': return out(status,'Stok fisik tidak berlaku untuk jasa servis.')
-        if status!='ready': return out(status,'Informasi tidak tersedia atau aturan belum dapat dipastikan. Jangan gunakan sebagai dasar transaksi.')
-        f=ctx['facts']; name=f['canonical_name']; notice=' Data simulasi, bukan informasi aktual UMKM.' if self.builder.p.mode=='mock' else ''
+        if status!='ready': return out(status,'Informasi tidak tersedia atau aturan belum dapat dipastikan. Jangan gunakan sebagai dasar transaksi.',success=False,reason=ctx.get('reason'))
+        f=ctx['facts']; name=f['canonical_name']; notice=' Data simulasi, bukan informasi aktual UMKM.' if self.provider.mode=='mock' else ''
         if intent=='tanya_harga':
             price='Rp'+format(f['selling_price'],',').replace(',','.')
             allowed=[f'Harga daftar {name} adalah {price}.'+notice,f'{name} memiliki harga daftar {price}.'+notice]
@@ -83,7 +84,7 @@ class ChatService:
             allowed=[f'Stok {name} di {branch}: {qty} unit (snapshot {date}).'+notice,f'Pada snapshot {date}, stok {name} di {branch} adalah {qty} unit.'+notice]
         else:
             allowed=[f'Simulasi diskon {name} untuk {f["customer_type"]}: default {f["default_discount_pct"]:g}%, maksimum {f["maximum_discount_pct"]:g}%. Aturan belum dikonfirmasi pemilik.']
-        if self.builder.p.mode=='backend' and intent=='tanya_diskon':
+        if self.provider.mode=='backend' and intent=='tanya_diskon':
             if f['mode']=='inactive':
                 allowed=[f'Aturan diskon {name} sedang tidak aktif.']
             else:

@@ -74,7 +74,7 @@ def create_app(settings=None, transport=None):
             yield
         finally:
             if provider: provider.close()
-    app=FastAPI(title='Sumber Urip AI Service',version='0.6.0',lifespan=lifespan,docs_url='/docs' if cfg.get('ENABLE_DOCS','false').lower()=='true' else None,redoc_url=None,openapi_url='/openapi.json' if cfg.get('ENABLE_DOCS','false').lower()=='true' else None)
+    app=FastAPI(title='Sumber Urip AI Service',version='0.7.0',lifespan=lifespan,docs_url='/docs' if cfg.get('ENABLE_DOCS','false').lower()=='true' else None,redoc_url=None,openapi_url='/openapi.json' if cfg.get('ENABLE_DOCS','false').lower()=='true' else None)
     def auth(key: str|None=Depends(key_header)):
         expected=cfg.get('AI_SERVICE_KEY','')
         if not key or not expected or not secrets.compare_digest(key.encode(),expected.encode()): raise HTTPException(401,'Unauthorized')
@@ -100,7 +100,7 @@ def create_app(settings=None, transport=None):
         if (req.branch_id and req.branch_id not in allowed) or not set(explicit)<=allowed: raise HTTPException(403,'Branch access denied')
     @app.get('/health')
     def health():
-        return {'status':'ok','data_mode':app.state.mode,'llm_enabled':app.state.llm_enabled,'version':'0.6.0'}
+        return {'status':'ok','data_mode':app.state.mode,'llm_enabled':app.state.llm_enabled,'version':'0.7.0'}
     @app.post('/predict-intent',dependencies=[Depends(auth)])
     def predict(req: TextRequest): return app.state.bot.predict(req.message)
     @app.post('/extract-entities',dependencies=[Depends(auth)])

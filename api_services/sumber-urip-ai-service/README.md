@@ -17,10 +17,10 @@ Compose bind localhost saja. Gunakan reverse proxy HTTPS yang sesuai VPS sebelum
 Buat venv, install `pip install -r requirements.txt`, set environment variables pada shell, lalu `uvicorn app.main:app --host 127.0.0.1 --port 8000`. `.env` tidak otomatis dibaca jika menjalankan Uvicorn langsung tanpa konfigurasi env file. `python -m unittest discover -s tests -v` menjalankan integration tests (tanpa key Gemini, FS simulasi).
 
 ## Mode backend
-Jangan aktifkan sampai FS menyepakati kontrak di API_CONTRACT.md. DATA_MODE=backend membutuhkan HTTPS FS_API_BASE_URL dan FS_API_KEY. Tidak ada fallback CSV bila backend gagal. Data katalog statis harus sinkron dengan FS. Otorisasi user berasal dari Express yang dipercaya, bukan browser. Jangan membuka API diagnostik untuk pengguna umum. Tambahkan rate limiting di proxy/Express.
+Aktifkan hanya pada staging setelah konfigurasi dan validasi kontrak di API_CONTRACT.md. DATA_MODE=backend membutuhkan HTTPS FS_API_BASE_URL dan FS_API_KEY. Tidak ada fallback CSV bila backend gagal. Gunakan FS_API_BASE_URL=https://HOST/api/v1/internal/ai/. Katalog aktif diambil saat startup dan refresh lazy setelah CATALOG_REFRESH_INTERVAL_SECONDS (default 300); tidak ada fallback katalog lokal. Otorisasi user berasal dari Express yang dipercaya, bukan browser. Jangan membuka API diagnostik untuk pengguna umum. Tambahkan rate limiting di proxy/Express.
 
 ## Batasan
-Klarifikasi stateless; kirim ulang pesan asli + confirmed_product_id. Regex guardrails dan hybrid routing masih baseline; evaluasi independen, load testing, live Gemini melalui API, Docker build dan deployment belum dilakukan di Notebook 6. `/health` bukan probe koneksi eksternal. Versi library model dipertahankan dari Notebook 5; uji install pada image Python 3.13 sebelum deployment. Tidak ada SLM lokal atau transaksi write.
+Klarifikasi stateless; kirim ulang pesan asli + confirmed_product_id yang divalidasi FS. History maksimal 8 pesan mendukung referensi produk konservatif. Regex guardrails dan hybrid routing masih baseline; evaluasi independen, load testing, live Gemini melalui API, Docker build dan deployment belum dilakukan di Notebook 6. `/health` bukan probe koneksi eksternal. Versi library model dipertahankan dari Notebook 5; uji install pada image Python 3.13 sebelum deployment. Tidak ada SLM lokal atau transaksi write.
 
 
 ## Notebook 7 release candidate
