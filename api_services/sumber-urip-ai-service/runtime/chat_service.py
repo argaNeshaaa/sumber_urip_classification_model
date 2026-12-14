@@ -51,6 +51,15 @@ class ChatService:
         q=r.normalize(message)
         if DENY.search(q): return out('rejected','Maaf, saya hanya membantu informasi operasional yang diizinkan.')
         if re.fullmatch(r'(?:hai|halo|hello|selamat pagi|selamat siang|selamat sore|selamat malam)[!. ]*',q): return out('ready','Halo! Saya dapat membantu mencari harga, stok, dan diskon produk.',intent='lainnya')
+        from conversation_context import resolve_variant_followup
+        variant=resolve_variant_followup(message,history,r.resolver) if confirmed_product_id is None else None
+        if variant:
+            original,pid=variant
+            # Re-run guards, intent and retrieval on original question, with current
+            # authorized branch/customer scope, never old numeric facts.
+            if DENY.search(r.normalize(original)):
+                return out('rejected','Maaf, saya hanya membantu informasi operasional yang diizinkan.')
+            return self.chat(original,branch_id,customer_type,confirmed_product_id=pid,use_llm=use_llm,allowed_branch_ids=allowed_branch_ids,history=None)
         pred=self.predict(message); base.update(intent=pred['intent'],confidence=pred['confidence'])
         hits=[i for i,p in SIGNALS.items() if re.search(p,q)]
         if 'tanya_diskon' in hits and 'tanya_harga' in hits: hits.remove('tanya_harga')

@@ -74,7 +74,7 @@ class ProductMatcher:
             # Preserve ambiguity with other variants when no distinguishing numeric spec.
             return result(exact+partial,'normalized',resolved=True)
         if partial:
-            return result(partial,'partial_token',resolved=True)
+            return result(partial,'partial_token',resolved=len(words)>=2)
         if fuzzy:
             return result(fuzzy,'fuzzy_suggestion')
         return result([], 'none')
