@@ -28,7 +28,7 @@ def resolve_variant_followup(message,history,resolver):
     if matcher is None or not history:
         return None
     from product_matching import FOLLOWUP
-    if not FOLLOWUP.fullmatch(resolver.normalize(message)):
+    if not FOLLOWUP.fullmatch(matcher.normalize(message)):
         return None
     # Only immediately preceding user question; do not reuse assistant facts.
     previous=next((h.get('content','') for h in reversed(history) if h.get('role')=='user'),None)

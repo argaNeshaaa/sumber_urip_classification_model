@@ -56,7 +56,9 @@ class BackendTests(unittest.TestCase):
                 ],'total':6,'last_updated':'2026-12-11T08:00:00Z'})
             return handler(r)
         with TestClient(create_app(cfg,httpx.MockTransport(dispatch))) as c:
-            return c.post('/chat',json=body(message,**kw),headers=AUTH).json()
+            response=c.post('/chat',json=body(message,**kw),headers=AUTH)
+            self.assertEqual(response.status_code,200,response.text)
+            return response.json()
     def test_live_price(self):
         def handler(r):
             self.assertEqual(r.url.path,'/api/v1/internal/ai/price')
