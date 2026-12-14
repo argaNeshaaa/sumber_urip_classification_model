@@ -72,7 +72,18 @@ class ChatService:
         status=ctx['status']; base.update(sources=ctx.get('sources',[]),candidates=ctx.get('candidates',[]),facts=ctx.get('facts',{}))
         if status=='needs_clarification':
             reasons={'branch_required':'Cabang mana yang ingin diperiksa?','branch_ambiguous':'Pilih satu cabang terlebih dahulu.','customer_required':'Kategori pelanggan apa yang dimaksud?','customer_ambiguous':'Pilih satu kategori pelanggan.','customer_scope_conflict':'Kategori pelanggan tidak sesuai konteks yang diotorisasi backend.'}
-            return out(status,reasons.get(ctx.get('reason'),'Mohon sebutkan nama lengkap atau kode produk. Kandidat berikut hanya saran.'),reason=ctx.get('reason'))
+            reason=ctx.get('reason')
+            candidates=base['candidates']
+            if reason in ('product_ambiguous','product_not_found') and self.provider.mode=='backend':
+                names=[d['canonical_name'] for d in candidates[:5]]
+                if names:
+                    prefix='Ada beberapa produk yang cocok.' if reason=='product_ambiguous' else 'Apakah produk yang dimaksud salah satu berikut?'
+                    answer=prefix+' Pilih produk: '+'; '.join(names)+'.'
+                    if len(candidates)>5: answer+=' Masih ada varian lain; sebutkan ukuran atau tipe.'
+                else:
+                    answer='Produk belum ditemukan. Mohon periksa nama, merek atau ukuran produk.'
+                return out(status,answer,reason=reason)
+            return out(status,reasons.get(reason,'Mohon sebutkan nama lengkap atau kode produk. Kandidat berikut hanya saran.'),reason=reason)
         if status=='not_applicable': return out(status,'Stok fisik tidak berlaku untuk jasa servis.')
         if status!='ready': return out(status,'Informasi tidak tersedia atau aturan belum dapat dipastikan. Jangan gunakan sebagai dasar transaksi.',success=False,reason=ctx.get('reason'))
         f=ctx['facts']; name=f['canonical_name']; notice=' Data simulasi, bukan informasi aktual UMKM.' if self.provider.mode=='mock' else ''

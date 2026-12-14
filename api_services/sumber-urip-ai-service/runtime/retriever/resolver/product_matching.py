@@ -55,16 +55,18 @@ class ProductMatcher:
         exact=[]; partial=[]; fuzzy=[]
         for pid,name,nt,bt,st in self.rows:
             attrs=nt|st
+            qt=ts-({'oli'} if 'oil' in nt else set())
+            qw=words-({'oli'} if 'oil' in nt else set())
             if not nums<=attrs:
                 continue
-            if ts==nt:
+            if qt==nt:
                 exact.append(pid)
-            elif ts<=attrs and words<=nt:
+            elif qt<=attrs and qw<=nt:
                 partial.append(pid)
-            elif len(words)>=2:
+            elif len(qw)>=2:
                 # Brand abbreviations and minor typo suggestions; no automatic fuzzy selection.
-                missing=words-nt
-                if len(missing)==1 and len(words&nt)>=1:
+                missing=qw-nt
+                if len(missing)==1 and len(qw&nt)>=1:
                     word=next(iter(missing))
                     if len(word)>=4 and any(len(t)>=4 and SequenceMatcher(None,word,t,autojunk=False).ratio()>=.80 for t in nt if not any(c.isdigit() for c in t)):
                         fuzzy.append(pid)

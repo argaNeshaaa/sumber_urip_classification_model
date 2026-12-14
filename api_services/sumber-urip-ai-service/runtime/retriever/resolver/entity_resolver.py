@@ -82,7 +82,7 @@ class EntityResolver:
             # Explicit IDs remain authoritative. For names, check full normalized
             # query so a shorter exact name cannot hide a conflicting size.
             id_match=any(m['alias']==normalize(pid) for m in p['matches'] for pid in m['candidate_ids'])
-            if not id_match:
+            if not id_match and p['status']!='ambiguous':
                 improved=self.matcher.match(text,entities)
                 if improved['candidate_ids'] or p['status']=='not_found':
                     p=improved
