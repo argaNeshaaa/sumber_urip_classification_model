@@ -6,13 +6,20 @@ import joblib
 from scipy.sparse import load_npz
 
 class Retriever:
-    def __init__(self, path):
+    def __init__(self, path, catalog=None):
         self.path=Path(path)
         self.config=json.loads((self.path/'config.json').read_text())
         sys.path.insert(0,str(self.path/'resolver'))
         from entity_resolver import EntityResolver, normalize
         self.normalize=normalize
-        self.resolver=EntityResolver(self.path/'resolver')
+        self.resolver=EntityResolver(self.path/'resolver',catalog=catalog)
+        if catalog is not None:
+            from catalog_service import build_lexical
+            self.docs=catalog
+            self.by_id={d['product_id']:d for d in self.docs}
+            self.vectorizer,self.lex=build_lexical(self.docs,self.normalize)
+            self.dense=False
+            return
         self.docs=json.loads((self.path/'documents.json').read_text())
         self.by_id={d['product_id']:d for d in self.docs}
         self.vectorizer=joblib.load(self.path/'tfidf.joblib')
@@ -34,6 +41,7 @@ class Retriever:
         np.put_along_axis(result,ids,scores,axis=1)
         return result
     def search(self, query, k=5, method=None, category=None, brand=None, candidate_ids=None):
+        if not self.docs: return []
         method=method or 'lexical'
         scores=self.scores([query],method)[0]
         allowed=set(candidate_ids) if candidate_ids is not None else None
@@ -53,7 +61,7 @@ class MockProvider:
     def price(self,pid):
         r=self.products.loc[pid]
         return {'selling_price':int(r.selling_price),'currency':'IDR','source':'mock_products.csv','data_source':str(r.data_source)}
-    def stock(self,pid,bid):
+    def stock(self,pid,bid,allowed_branch_ids=None):
         if self.products.loc[pid].category=='Jasa servis': return {'status':'not_applicable','source':'mock_inventory.csv'}
         if (pid,bid) not in self.inventory.index: return {'status':'unavailable','source':'mock_inventory.csv'}
         r=self.inventory.loc[(pid,bid)]
@@ -67,7 +75,7 @@ class MockProvider:
 
 class ContextBuilder:
     def __init__(self,retriever,provider): self.r=retriever; self.p=provider
-    def build(self, message, intent, branch_id=None, customer_type=None, confirmed_product_id=None):
+    def build(self, message, intent, branch_id=None, customer_type=None, confirmed_product_id=None,allowed_branch_ids=None):
         # Intent dan domain gate disediakan Notebook 5; lainnya tidak diteruskan otomatis.
         result={'intent':intent,'data_mode':self.p.mode,'status':'needs_clarification','facts':{},'sources':[]}
         if intent not in {'tanya_harga','tanya_diskon','cek_stok'}:
@@ -85,12 +93,24 @@ class ContextBuilder:
         if b['status']=='ambiguous' and intent=='cek_stok': return {**result,'reason':'branch_ambiguous'}
         if c['status']=='ambiguous' and intent=='tanya_diskon': return {**result,'reason':'customer_ambiguous'}
         bid=b['id'] or branch_id; ct=c['id'] or customer_type
+        if self.p.mode=='backend' and intent=='tanya_diskon':
+            if customer_type is None or (c['id'] and c['id']!=customer_type):
+                return {**result,'reason':'customer_scope_conflict'}
+            ct=customer_type
         if intent=='cek_stok' and bid not in {'BR01','BR02','BR03'}: return {**result,'reason':'branch_required'}
         if intent=='tanya_diskon' and ct not in {'umum','rekanan','keluarga','pemerintah'}: return {**result,'reason':'customer_required'}
         d=self.r.by_id[pid]
         facts={'product_id':pid,'canonical_name':d['canonical_name'],'category':d['category'],'brand':d['brand']}
-        if intent=='cek_stok': facts.update(branch_id=bid,**self.p.stock(pid,bid))
+        if intent=='cek_stok':
+            if allowed_branch_ids is not None and bid not in allowed_branch_ids:
+                return {**result,'status':'rejected','reason':'branch_scope_conflict'}
+            facts.update(branch_id=bid,**self.p.stock(pid,bid,allowed_branch_ids=allowed_branch_ids))
         elif intent=='tanya_diskon': facts.update(customer_type=ct,**self.p.discount(pid,ct))
         else: facts.update(self.p.price(pid))
+        if self.p.mode=='backend':
+            if self.r.normalize(facts.get('product_name',''))!=self.r.normalize(facts['canonical_name']):
+                return {**result,'status':'unavailable','reason':'catalog_identity_changed'}
+            facts['canonical_name']=facts['product_name']
+            facts['category']=facts.get('category_name',facts['category'])
         status='ready' if facts.get('status') not in {'not_applicable','unavailable','rule_conflict'} else facts['status']
         return {**result,'status':status,'facts':facts,'sources':[facts['source']],'notice':'Data sintetis/snapshot untuk demo; bukan data operasional aktual.' if self.p.mode=='mock' else None}

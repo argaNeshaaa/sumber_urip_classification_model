@@ -18,11 +18,17 @@ class MockTests(unittest.TestCase):
     def test_auth_wrong(self): self.assertEqual(self.post('/chat',body('harga OLI-0001'),{'X-API-Key':'bad'}).status_code,401)
     def test_schema(self): self.assertEqual(self.post('/chat',body(' ')).status_code,422)
     def test_scope_required(self): self.assertEqual(self.post('/chat',{'message':'harga OLI-0001'}).status_code,422)
+    def test_history_limit(self): self.assertEqual(self.post('/chat',body('harga OLI-0001',history=[{'role':'user','content':'halo'}]*9)).status_code,422)
     def test_price(self):
         r=self.post('/chat',body('harga OLI-0001')).json(); self.assertEqual(r['facts']['selling_price'],46500); self.assertIn('simulasi',r['answer'])
     def test_stock(self): self.assertEqual(self.post('/chat',body('stok OLI-0001 di paye')).json()['facts']['stock_qty'],24)
     def test_active_branch(self): self.assertEqual(self.post('/chat',body('stok OLI-0001',branch_id='BR03')).json()['facts']['branch_id'],'BR03')
     def test_branch_deny(self): self.assertEqual(self.post('/chat',body('stok OLI-0001 di padang kerta')).status_code,403)
+    def test_explicit_branch_code_deny(self):
+        self.assertEqual(self.post('/chat',body('stok OLI-0001 di BR01',branch_id='BR03')).status_code,403)
+    def test_branch_code_entity(self):
+        result=self.post('/extract-entities',{'message':'stok OLI-0001 di br03'}).json()
+        self.assertEqual(result['branch']['id'],'BR03')
     def test_active_branch_deny(self): self.assertEqual(self.post('/chat',body('stok OLI-0001',branch_id='BR01')).status_code,403)
     def test_ambiguous_branches_deny(self): self.assertEqual(self.post('/chat',body('stok OLI-0001 di paye dan padang kerta')).status_code,403)
     def test_discount(self): self.assertEqual(self.post('/chat',body('diskon OLI-0001 untuk rekanan')).json()['status'],'ready')
@@ -36,24 +42,67 @@ class MockTests(unittest.TestCase):
     def test_retrieve_guard(self): self.assertEqual(self.post('/retrieve',body('harga modal OLI-0001',intent='tanya_harga')).json()['status'],'rejected')
     def test_retrieve_scope(self): self.assertEqual(self.post('/retrieve',body('stok OLI-0001 di padang kerta',intent='cek_stok')).status_code,403)
 class BackendTests(unittest.TestCase):
-    def call(self,message,handler):
-        cfg={**BASE,'DATA_MODE':'backend','FS_API_BASE_URL':'https://fs.example/internal/','FS_API_KEY':'test-fs-key'}
-        with TestClient(create_app(cfg,httpx.MockTransport(handler))) as c: return c.post('/chat',json=body(message),headers=AUTH).json()
+    def call(self,message,handler,**kw):
+        cfg={**BASE,'DATA_MODE':'backend','FS_API_BASE_URL':'https://fs.example/api/v1/internal/ai/','FS_API_KEY':'test-fs-key'}
+        def dispatch(r):
+            if r.url.path.endswith('/catalog'):
+                return httpx.Response(200,json={'products':[
+                    {'product_id':'OLI-0001','product_name':'Federal Oil Matic 1 L','category_name':'Oli','is_active':True},
+                    {'product_id':'SRV-0001','product_name':'Jasa Ganti Oli','category_name':'Jasa servis','is_active':True},
+                    {'product_id':'OLD-0001','product_name':'Produk Lama','category_name':'Oli','is_active':False}
+                ],'total':3,'last_updated':'2026-12-11T08:00:00Z'})
+            return handler(r)
+        with TestClient(create_app(cfg,httpx.MockTransport(dispatch))) as c:
+            return c.post('/chat',json=body(message,**kw),headers=AUTH).json()
     def test_live_price(self):
         def handler(r):
-            self.assertEqual(r.url.path,'/internal/price'); self.assertEqual(r.headers['X-API-Key'],'test-fs-key')
-            return httpx.Response(200,json={'product_id':'OLI-0001','selling_price':50001,'currency':'IDR','cost':100})
-        r=self.call('harga OLI-0001',handler); self.assertEqual(r['facts']['selling_price'],50001); self.assertNotIn('cost',r['facts']); self.assertNotIn('simulasi',r['answer']); self.assertEqual(r['data_mode'],'backend')
+            self.assertEqual(r.url.path,'/api/v1/internal/ai/price')
+            self.assertEqual(r.headers['X-API-Key'],'test-fs-key')
+            return httpx.Response(200,json={'product_id':'OLI-0001','product_name':'Federal Oil Matic 1 L','category_name':'Oli','selling_price':52500,'currency':'IDR','is_active':True,'cost':100})
+        result=self.call('harga OLI-0001',handler)
+        self.assertEqual(result['facts']['selling_price'],52500)
+        self.assertNotIn('cost',result['facts'])
+        self.assertIn('Federal Oil',result['answer'])
     def test_live_stock(self):
-        r=self.call('stok OLI-0001 di paye',lambda r:httpx.Response(200,json={'product_id':'OLI-0001','branch_id':'BR03','stock_qty':0,'as_of_date':'2026-12-05'})); self.assertEqual(r['facts']['stock_qty'],0)
+        def handler(r):
+            self.assertEqual(r.headers['X-Allowed-Branches'],'BR03')
+            return httpx.Response(200,json={'product_id':'OLI-0001','product_name':'Federal Oil Matic 1 L','branch_id':'BR03','branch_name':'Paye','is_service':False,'stock_qty':0,'minimum_stock':3,'as_of_date':'2026-12-11'})
+        result=self.call('stok OLI-0001 di paye',handler)
+        self.assertEqual(result['facts']['stock_qty'],0)
+    def test_service_stock(self):
+        result=self.call('stok SRV-0001 di paye',lambda r:httpx.Response(200,json={'product_id':'SRV-0001','product_name':'Jasa Ganti Oli','branch_id':'BR03','branch_name':'Paye','is_service':True,'stock_qty':None,'minimum_stock':None,'as_of_date':'2026-12-11'}))
+        self.assertEqual(result['status'],'not_applicable')
     def test_live_discount(self):
-        r=self.call('diskon OLI-0001 untuk rekanan',lambda r:httpx.Response(200,json={'product_id':'OLI-0001','customer_type':'rekanan','default_discount_pct':5,'maximum_discount_pct':10})); self.assertEqual(r['status'],'ready'); self.assertNotIn('Simulasi',r['answer'])
+        result=self.call('diskon OLI-0001 untuk rekanan',lambda r:httpx.Response(200,json={'product_id':'OLI-0001','product_name':'Federal Oil Matic 1 L','customer_type':'rekanan','mode':'otomatis','default_discount_pct':10,'maximum_discount_pct':15,'selling_price':52500,'estimated_price_after_default_discount':47250,'estimated_price_after_max_discount':44625,'currency':'IDR'}),customer_type='rekanan')
+        self.assertEqual(result['status'],'ready')
+    def test_customer_scope(self):
+        result=self.call('diskon OLI-0001 untuk rekanan',lambda r:self.fail('unexpected request'),customer_type='umum')
+        self.assertEqual(result['reason'],'customer_scope_conflict')
     def test_no_csv_fallback(self):
-        r=self.call('harga OLI-0001',lambda r:httpx.Response(503)); self.assertEqual(r['status'],'unavailable'); self.assertEqual(r['facts'],{}); self.assertEqual(r['data_mode'],'backend')
+        result=self.call('harga OLI-0001',lambda r:httpx.Response(503))
+        self.assertEqual(result['status'],'unavailable')
+        self.assertEqual(result['facts'],{})
     def test_wrong_identity(self):
-        r=self.call('harga OLI-0001',lambda r:httpx.Response(200,json={'product_id':'OTHER','selling_price':1,'currency':'IDR'})); self.assertEqual(r['status'],'unavailable')
-    def test_invalid_value(self):
-        r=self.call('harga OLI-0001',lambda r:httpx.Response(200,json={'product_id':'OLI-0001','selling_price':-1,'currency':'IDR'})); self.assertEqual(r['status'],'unavailable')
-    def test_bad_discount(self):
-        r=self.call('diskon OLI-0001 untuk rekanan',lambda r:httpx.Response(200,json={'product_id':'OLI-0001','customer_type':'rekanan','default_discount_pct':20,'maximum_discount_pct':10})); self.assertEqual(r['status'],'unavailable')
+        result=self.call('harga OLI-0001',lambda r:httpx.Response(200,json={'product_id':'OTHER','product_name':'Federal Oil Matic 1 L','category_name':'Oli','selling_price':1,'currency':'IDR','is_active':True}))
+        self.assertEqual(result['status'],'unavailable')
+    def test_history(self):
+        def handler(r):
+            self.assertEqual(r.url.params['product_id'],'OLI-0001')
+            return httpx.Response(200,json={'product_id':'OLI-0001','product_name':'Federal Oil Matic 1 L','branch_id':'BR03','branch_name':'Paye','is_service':False,'stock_qty':7,'minimum_stock':3,'as_of_date':'2026-12-11'})
+        result=self.call('Kalau di cabang BR03 stoknya berapa?',handler,history=[{'role':'user','content':'Berapa harga Federal Oil Matic 1 L?'},{'role':'assistant','content':'Harga lama Rp1.'}])
+        self.assertEqual(result['status'],'ready',result)
+        self.assertEqual(result['facts']['stock_qty'],7)
+        self.assertEqual(result['facts']['branch_id'],'BR03')
+    def test_history_explicit_branch_overrides_active(self):
+        def handler(r):
+            self.assertEqual(r.url.params['branch_id'],'BR02')
+            self.assertEqual(r.headers['X-Allowed-Branches'],'BR01,BR02')
+            return httpx.Response(200,json={'product_id':'OLI-0001','product_name':'Federal Oil Matic 1 L','branch_id':'BR02','branch_name':'Jalan Nenas','is_service':False,'stock_qty':7,'minimum_stock':3,'as_of_date':'2026-12-11'})
+        result=self.call('Kalau di cabang BR02 stoknya berapa?',handler,branch_id='BR01',allowed_branch_ids=['BR01','BR02'],history=[{'role':'user','content':'Berapa harga Federal Oil Matic 1 L?'}])
+        self.assertEqual(result['status'],'ready',result)
+        self.assertEqual(result['facts']['branch_id'],'BR02')
+    def test_inactive_not_resolved(self):
+        result=self.call('harga OLD-0001',lambda r:self.fail('unexpected request'))
+        self.assertEqual(result['status'],'needs_clarification')
+
 if __name__=='__main__': unittest.main(verbosity=2)

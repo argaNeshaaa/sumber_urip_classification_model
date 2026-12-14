@@ -19,11 +19,17 @@ Message=Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,max_l
 class TextRequest(BaseModel):
     model_config=ConfigDict(extra='forbid')
     message: Message
+class HistoryMessage(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    role: Literal['user','assistant']
+    content: Annotated[str,StringConstraints(min_length=1,max_length=8000)]
+
 class ChatRequest(TextRequest):
+    history: list[HistoryMessage]=Field(default_factory=list,max_length=8)
     branch_id: Branch|None=None
     customer_type: Customer|None=None
     allowed_branch_ids: list[Branch]=Field(min_length=1,max_length=3)
-    confirmed_product_id: Annotated[str,StringConstraints(min_length=1,max_length=40,pattern=r'^[A-Za-z0-9_-]+$')]|None=None
+    confirmed_product_id: Annotated[str,StringConstraints(min_length=1,max_length=10,pattern=r'^[A-Za-z0-9_-]+$')]|None=None
 class RetrieveRequest(ChatRequest):
     intent: Intent
 class ChatResponse(BaseModel):
@@ -63,12 +69,12 @@ def create_app(settings=None, transport=None):
             if u.scheme!='https' or not u.hostname or u.username or u.password or u.query or u.fragment or not fskey: raise RuntimeError('Backend requires HTTPS FS_API_BASE_URL and FS_API_KEY')
             provider=BackendAPIProvider(url,fskey,transport)
         try:
-            app.state.bot=ChatService(ROOT/'runtime',llm=llm,provider=provider)
+            app.state.bot=ChatService(ROOT/'runtime',llm=llm,provider=provider,catalog_interval=int(cfg.get('CATALOG_REFRESH_INTERVAL_SECONDS','300')))
             app.state.mode=mode; app.state.llm_enabled=bool(llm)
             yield
         finally:
             if provider: provider.close()
-    app=FastAPI(title='Sumber Urip AI Service',version='0.6.0',lifespan=lifespan,docs_url='/docs' if cfg.get('ENABLE_DOCS','false').lower()=='true' else None,redoc_url=None,openapi_url='/openapi.json' if cfg.get('ENABLE_DOCS','false').lower()=='true' else None)
+    app=FastAPI(title='Sumber Urip AI Service',version='0.7.0',lifespan=lifespan,docs_url='/docs' if cfg.get('ENABLE_DOCS','false').lower()=='true' else None,redoc_url=None,openapi_url='/openapi.json' if cfg.get('ENABLE_DOCS','false').lower()=='true' else None)
     def auth(key: str|None=Depends(key_header)):
         expected=cfg.get('AI_SERVICE_KEY','')
         if not key or not expected or not secrets.compare_digest(key.encode(),expected.encode()): raise HTTPException(401,'Unauthorized')
@@ -86,11 +92,15 @@ def create_app(settings=None, transport=None):
         return response
     def check_branch(req, bot):
         allowed=set(req.allowed_branch_ids)
-        explicit=bot.r.resolver.extract(req.message)['branch']['candidate_ids']
+        # Branch aliases are static, but catalog access may fail during refresh.
+        try:
+            explicit=bot.r.resolver.extract(req.message)['branch']['candidate_ids']
+        except Exception:
+            raise HTTPException(503,'Catalog unavailable')
         if (req.branch_id and req.branch_id not in allowed) or not set(explicit)<=allowed: raise HTTPException(403,'Branch access denied')
     @app.get('/health')
     def health():
-        return {'status':'ok','data_mode':app.state.mode,'llm_enabled':app.state.llm_enabled,'version':'0.6.0'}
+        return {'status':'ok','data_mode':app.state.mode,'llm_enabled':app.state.llm_enabled,'version':'0.7.0'}
     @app.post('/predict-intent',dependencies=[Depends(auth)])
     def predict(req: TextRequest): return app.state.bot.predict(req.message)
     @app.post('/extract-entities',dependencies=[Depends(auth)])
@@ -99,12 +109,12 @@ def create_app(settings=None, transport=None):
     def retrieve(req: RetrieveRequest):
         # Use same routing and guards as chat; no bypass to direct data provider.
         bot=app.state.bot; check_branch(req,bot)
-        result=bot.chat(req.message,req.branch_id,req.customer_type,confirmed_product_id=req.confirmed_product_id,use_llm=False)
+        result=bot.chat(req.message,req.branch_id,req.customer_type,confirmed_product_id=req.confirmed_product_id,allowed_branch_ids=req.allowed_branch_ids,history=[h.model_dump() for h in req.history],use_llm=False)
         if result['intent']!=req.intent and result['status']=='ready': raise HTTPException(422,'Intent mismatch')
         return {k:v for k,v in result.items() if k!='answer'}
     @app.post('/chat',response_model=ChatResponse,dependencies=[Depends(auth)])
     def chat(req: ChatRequest):
         bot=app.state.bot; check_branch(req,bot)
-        return bot.chat(req.message,req.branch_id,req.customer_type,confirmed_product_id=req.confirmed_product_id)
+        return bot.chat(req.message,req.branch_id,req.customer_type,confirmed_product_id=req.confirmed_product_id,allowed_branch_ids=req.allowed_branch_ids,history=[h.model_dump() for h in req.history])
     return app
 app=create_app()

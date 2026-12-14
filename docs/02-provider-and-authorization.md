@@ -1,0 +1,3 @@
+# Tahap 02 — FS provider dan scope
+
+Provider mengikuti kontrak FS: harga dan status aktif, stok fisik/jasa nullable, tanggal ISO, nama cabang, diskon serta estimasi dari FS. Scope diteruskan sebagai header per request (tidak memodifikasi header client bersama). Katalog memiliki schema dan method full/delta; penggunaan runtime tahap 03. HTTP error dan data invalid tetap fail closed. Kategori pelanggan dari request FS menjadi batas konservatif: konflik eksplisit meminta klarifikasi. Konfirmasi kebijakan ini dengan FS. Nama dari response FS dipakai; pemetaan katalog lama belum aman sampai tahap 03. Belum diuji runtime.
