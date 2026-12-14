@@ -59,6 +59,9 @@ class ChatService:
             # authorized branch/customer scope, never old numeric facts.
             if DENY.search(r.normalize(original)):
                 return out('rejected','Maaf, saya hanya membantu informasi operasional yang diizinkan.')
+            explicit=set(r.resolver.extract(original)['branch']['candidate_ids'])
+            if allowed_branch_ids is not None and not explicit<=set(allowed_branch_ids):
+                return out('rejected','Akses cabang tidak diizinkan.',success=False,reason='branch_scope_conflict')
             return self.chat(original,branch_id,customer_type,confirmed_product_id=pid,use_llm=use_llm,allowed_branch_ids=allowed_branch_ids,history=None)
         pred=self.predict(message); base.update(intent=pred['intent'],confidence=pred['confidence'])
         hits=[i for i,p in SIGNALS.items() if re.search(p,q)]
