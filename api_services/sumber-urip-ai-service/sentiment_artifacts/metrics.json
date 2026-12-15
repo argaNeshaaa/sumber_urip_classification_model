@@ -1,0 +1,45 @@
+{
+  "train_size": 1500,
+  "test_size": 500,
+  "metrics": {
+    "negative": {
+      "precision": 0.8313253012048193,
+      "recall": 0.80859375,
+      "f1-score": 0.8198019801980198,
+      "support": 256.0
+    },
+    "positive": {
+      "precision": 0.8047808764940239,
+      "recall": 0.8278688524590164,
+      "f1-score": 0.8161616161616162,
+      "support": 244.0
+    },
+    "accuracy": 0.818,
+    "macro avg": {
+      "precision": 0.8180530888494215,
+      "recall": 0.8182313012295082,
+      "f1-score": 0.817981798179818,
+      "support": 500.0
+    },
+    "weighted avg": {
+      "precision": 0.8183716219459511,
+      "recall": 0.818,
+      "f1-score": 0.8180254825482548,
+      "support": 500.0
+    }
+  },
+  "labels": [
+    "negative",
+    "positive"
+  ],
+  "confusion_matrix": [
+    [
+      207,
+      49
+    ],
+    [
+      42,
+      202
+    ]
+  ]
+}
