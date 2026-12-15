@@ -7,9 +7,11 @@ Run from AI service directory with its dependencies installed. For dense demo in
 
 The confirmation must come from the user's explicit choice. Dense ranking is used for unresolved product suggestions; exact alias resolution and existing guardrails still apply. This is an alternate demo, not a replacement for TF-IDF and not a new benchmark. Record actual run output before marking the dense end-to-end quest complete.
 
-## Telegram mock demo
+## Telegram adapter (mock default; live opt-in)
 
-Create a bot using BotFather and configure TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USER_IDS (comma-separated numeric IDs), TELEGRAM_BRANCH_ID, AI_BASE_URL and AI_SERVICE_KEY privately. Start a mock-mode AI service and run python experiments/telegram_demo.py. Only allowlisted private users are accepted; never use production credentials. Test /start, price, stock, discount and invalid input. No live Telegram run has been verified.
+Create a bot using BotFather and configure TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USER_IDS (comma-separated numeric IDs), TELEGRAM_BRANCH_ID, AI_BASE_URL and AI_SERVICE_KEY privately. Start the intended AI service and run `python -u experiments/telegram_demo.py`. Default TELEGRAM_DATA_MODE=mock. Only allowlisted private users are accepted. Candidate lists show up to five products; reply with a number within five minutes to confirm the original query. History is isolated by user, bounded to eight messages, and cleared by /start or /reset or process restart.
+
+For approved backend staging only, set TELEGRAM_DATA_MODE=backend, TELEGRAM_LIVE_APPROVED=true, AI_BASE_URL=http://127.0.0.1:8001 (verify actual port), TELEGRAM_BRANCH_ID to the approved branch and TELEGRAM_ALLOWED_CUSTOMER_TYPES to the approved comma-separated categories. TELEGRAM_CUSTOMER_TYPE defaults to umum and must be in that scope. Every allowlisted account must be authorized for the same configured branch and customer scope; use separate instances with different bots for different scopes or implement server-side identity mapping. Do not expose credentials or grant arbitrary users access. Adapter checks /health and response mode, no mock fallback. Test /start, prices, ambiguous variants, numeric selection, stock, discount rules, forbidden branches, unauthorized users and /reset. Live backend adapter has not been tested.
 
 ## Local generation
 
