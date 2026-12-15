@@ -13,7 +13,24 @@ Create a bot using BotFather and configure TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_
 
 ## Sentiment model
 
-Prepare an approved anonymized CSV with text,label (positive or negative). Run python experiments/train_sentiment.py feedback.csv. The pipeline deduplicates, uses a stratified holdout, and saves model and metrics. Review template leakage separately; no real feedback dataset, trained model or measured scores are claimed. Do not expose untrusted Joblib files or customer text.
+**Status: trained and evaluated — offline baseline v1.** The committed [feedback.csv](../feedback.csv) contains 2,000 synthetic Indonesian customer-service reviews (975 positive, 1,025 negative; 245 group IDs). These are not actual customer reviews. Word TF-IDF (unigrams and bigrams) and Logistic Regression with balanced class weighting were trained using a stratified random 75:25 split (seed 42). 
+
+| Metric | Test result |
+|---|---:|
+| Accuracy | 81.80% |
+| Macro precision | 81.81% |
+| Macro recall | 81.82% |
+| Macro F1 | 81.80% |
+
+The test set comprises 500 reviews; 409 were classified correctly. See [metrics.json](../sentiment_artifacts/metrics.json) for the classification report and confusion matrix, and [sentiment.joblib](../sentiment_artifacts/sentiment.joblib) for the exported model.
+
+From the AI service directory, with runtime requirements installed, reproduce training without overwriting the committed baseline:
+
+```bash
+python experiments/train_sentiment.py feedback.csv --output sentiment_reproduction
+```
+
+The script normalizes text, checks conflicting labels, deduplicates and saves model and metrics. Group IDs are not yet used for splitting, and independent label validation and semantic leakage checks remain pending. Results are synthetic-data baseline measurements, not evidence of real customer performance. FastAPI serving and FS dashboard integration are not implemented. For additional training and inference instructions see [main README](../../../README.md). Only load trusted Joblib artifacts; do not expose personal customer data.
 
 ## Local generation
 
