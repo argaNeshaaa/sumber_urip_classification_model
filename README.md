@@ -31,7 +31,7 @@ Pengguna dapat menanyakan harga jual produk, ketersediaan stok per cabang, dan d
 |---|---|---|
 | `tanya_harga` | Menanyakan harga jual produk | Berapa harga Yamalube Matic 0.8 L? |
 | `cek_stok` | Menanyakan stok produk per cabang | Stok OLI-0001 di Paye masih ada? |
-| `tanya_diskon` | Menanyakan aturan diskon pelanggan | Diskon OLI-0001 untuk rekanan berapa? |
+| `tanya_diskon` | Menanyakan diskon produk dan kebijakan diskon umum | Diskon OLI-0001 untuk rekanan berapa? / Apa aturan diskon? |
 | `lainnya` | Kategori pertanyaan lain, termasuk sebagian pertanyaan di luar domain | Apa yang bisa kamu bantu? |
 
 Label `lainnya` bukan satu-satunya mekanisme keamanan; pemeriksaan domain dan informasi sensitif dilakukan melalui guardrails terpisah.
@@ -372,6 +372,7 @@ AI service mendukung dua mode:
 | `GET /internal/ai/price` | `product_id` |
 | `GET /internal/ai/stock` | `product_id`, `branch_id` |
 | `GET /internal/ai/discount` | `product_id`, `customer_type` |
+| `GET /internal/ai/discount-rules` | Tidak ada |
 
 Express.js harus membentuk `allowed_branch_ids` berdasarkan hak akses user yang telah diautentikasi, bukan mempercayai input browser. AI service key dan FS provider key harus berbeda dan hanya tersedia pada backend. Jika backend gagal, AI service mengembalikan status unavailable tanpa diam-diam mengganti fakta aktual dengan mock data. Business logic dan database tetap menjadi tanggung jawab FS.
 
@@ -450,3 +451,9 @@ Repository ini merupakan dokumentasi bersama pengembangan AI Engineering. Kontri
 ---
 
 **Sumber Urip AI Microservice** | Asah 2026 Capstone Project
+
+### Discount policy queries (development)
+
+Chatbot mendukung pertanyaan aturan diskon tanpa product ID, batas kategori (mis. "Berapa batas maksimal diskon kategori oli?"), dan perbandingan tipe pelanggan. Mode backend mengambil data read-only dari `/api/v1/internal/ai/discount-rules`; diskon efektif produk tetap dari `/discount`. Kebijakan dirender deterministik tanpa mengarang nilai, dan kegagalan backend tidak menggunakan CSV mock.
+
+FS dapat mengirim `allowed_customer_types` pada request /chat dan /retrieve berdasarkan otorisasi admin di server. Tanpa field tersebut, hanya tipe pelanggan aktif yang diizinkan untuk pertanyaan diskon pelanggan; jika field disediakan, kategori eksplisit di message dapat dipakai selama termasuk scope. Tidak mengubah transaksi POS. Lihat [API contract](api_services/sumber-urip-ai-service/API_CONTRACT.md). Integrasi kode dan test cases tersedia; pengujian runtime dan live endpoint perlu dikonfirmasi sebelum deployment.
