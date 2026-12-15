@@ -8,22 +8,23 @@
 
 ## 1. Project Overview
 
-Repository ini mendokumentasikan pengembangan AI chatbot berbahasa Indonesia untuk mendukung pencarian informasi operasional Kios Sumber Urip, sebuah usaha bengkel dan penjualan suku cadang dengan tiga cabang. Chatbot dirancang sebagai microservice pendukung sistem POS dan inventory, bukan sebagai pengganti database atau business logic aplikasi utama.
+Sumber Urip AI adalah chatbot berbahasa Indonesia untuk admin dan kasir Kios Sumber Urip, usaha bengkel dan penjualan suku cadang dengan tiga cabang. Chatbot mendukung Smart Workshop POS & Multi-Branch Inventory dengan informasi harga jual, stok, diskon produk, dan kebijakan diskon. Pelanggan bukan pengguna langsung website internal.
 
-Pengguna dapat menanyakan harga jual produk, ketersediaan stok per cabang, dan diskon berdasarkan kategori pelanggan menggunakan bahasa natural. Sistem menggabungkan Machine Learning, entity resolution, information retrieval, rule-based guardrails, dan Generative AI untuk memberikan jawaban berbasis fakta yang tersedia.
+Sistem menggabungkan Machine Learning, entity resolution, information retrieval, business rules, dan Generative AI. AI service bersifat read-only; database, otorisasi pengguna dan transaksi tetap menjadi tanggung jawab aplikasi Full-Stack (FS).
 
-**Status:** pipeline AI dan tujuh notebook telah dikembangkan dan dievaluasi. AI service v0.7.0 telah dilaporkan berjalan pada VPS Instabox untuk staging. Data yang digunakan masih berupa **data simulasi (mock)**, bukan data operasional aktual. Integrasi backend Full-Stack (FS) masih dalam tahap persiapan.
+**Status release:** v0.7.0 staging, branch konsolidasi `capstone/reviewer-checklist` dengan runtime dari `feature/improved-product-resolution`. Pipeline Notebook 01–07 telah dievaluasi. Deployment VPS dan respons diskon website serta komunikasi dasar Telegram dalam mode mock telah dilaporkan/didemonstrasikan oleh tim. Hasil tersebut bukan bukti bahwa seluruh perubahan konsolidasi sudah terdeploy atau lulus regression test. Integrasi backend tersedia dalam kode; acceptance live untuk versi konsolidasi masih diperlukan. 
 
 ### Panduan reviewer
 
-| Tujuan | Lokasi yang perlu dibuka |
+| Tujuan | Lokasi |
 |---|---|
-| Memahami tahapan pengembangan | [notebook/](notebook/) |
-| Melihat hasil eksperimen model dan retrieval | [Notebook 02 outputs](notebook02_outputs.zip), [Notebook 03 outputs](notebook03_outputs.zip), [Notebook 04 outputs](notebook04_outputs.zip) |
-| Melihat pengujian akhir dan error analysis | [Notebook 07 outputs](notebook07_outputs.zip) |
-| Meninjau source code aplikasi | [AI service](api_services/sumber-urip-ai-service/) |
-| Memahami kontrak integrasi API | [API_CONTRACT.md](api_services/sumber-urip-ai-service/API_CONTRACT.md) |
-| Menjalankan aplikasi | Bagian 6 README ini |
+| Pipeline dan model | [Notebook 01–07](notebook/), [Notebook 02 outputs](notebook02_outputs.zip) |
+| Entity resolution dan retrieval | [Notebook 03](notebook03_outputs.zip), [Notebook 04](notebook04_outputs.zip), [catatan runtime](docs/) |
+| Evaluasi dan error analysis | [Notebook 07 outputs](notebook07_outputs.zip), bagian 10 |
+| Menjalankan API | Bagian 11, [service README](api_services/sumber-urip-ai-service/README.md) |
+| Kontrak dan acceptance FS | [API contract](api_services/sumber-urip-ai-service/API_CONTRACT.md), [FS acceptance](api_services/sumber-urip-ai-service/FS_ACCEPTANCE.md) |
+| Telegram dan eksperimen | Bagian 14–16, [panduan eksperimen](api_services/sumber-urip-ai-service/experiments/README.md) |
+| Pemetaan reviewer quest | Bagian 17 |
 
 ## 2. Scope & Features
 
@@ -42,54 +43,57 @@ Label `lainnya` bukan satu-satunya mekanisme keamanan; pemeriksaan domain dan in
 | BR02 | Jalan Nenas |
 | BR03 | Paye |
 
-Fitur tambahan: klarifikasi produk ambigu, ekstraksi entitas produk/cabang/tipe pelanggan, pemeriksaan scope cabang, validasi respons LLM, serta deterministic fallback ketika LLM tidak tersedia atau responsnya tidak valid. Chatbot bersifat read-only dan tidak menjalankan transaksi atau mengubah stok.
+Fitur runtime: improved product matching, klarifikasi varian, konteks percakapan, ekstraksi produk/cabang/tipe pelanggan, pertanyaan kebijakan diskon tanpa produk, otorisasi cabang dan kategori pelanggan, validasi respons LLM, serta deterministic fallback. Antarmuka tambahan Telegram mendukung pengguna allowlisted, pilihan kandidat bernomor dan history sementara. Chatbot bersifat read-only dan tidak menjalankan transaksi atau mengubah stok.
 
 ## 3. System Architecture
 
-Diagram berikut menunjukkan arsitektur target integrasi. Pada staging saat ini, sumber fakta menggunakan mock data; koneksi backend FS aktual belum diaktifkan.
+Arsitektur berikut menggambarkan runtime konsolidasi dan jalur integrasi yang didukung. Website mengakses Express terlebih dahulu. Telegram dapat menggunakan instance mock terpisah atau backend yang sama setelah otorisasi dan pengujian.
 
 ```mermaid
 flowchart TD
-    U[Pengguna / Kasir] --> R[React Frontend]
+    U[Admin / Kasir] --> R[React Frontend]
     R --> E[Express.js Backend]
-    P[Postman - Staging] --> A[FastAPI AI Service]
-    E -->|HTTPS + API key + branch scope| A
-    A --> G[Guardrails]
+    E -->|HTTPS, API key, server scope| A[FastAPI AI Service]
+    TG[Telegram Bot API] --> TA[Telegram Adapter - allowlist]
+    TA --> A
+    A --> G[Input Validation and Guardrails]
     G -->|Ditolak| O[Respons penolakan]
     G -->|Lolos| I[Hybrid Intent Routing]
-    I --> N[Entity Resolution & Scope Check]
-    N -->|Perlu klarifikasi| C[Respons klarifikasi]
-    N -->|Entitas valid| T[TF-IDF Retrieval / Context Builder]
+    I --> N[Improved Entity Resolution and Context]
+    N -->|Ambigu| C[Klarifikasi dan kandidat]
+    N --> T[Context Builder / Retrieval Router]
     T --> D{Data Provider}
-    D -->|Mock staging| M[CSV Data Simulasi]
-    D -.->|Target integrasi| F[Internal FS API]
-    F -.-> DB[(PostgreSQL)]
+    D -->|mock| M[CSV Simulasi]
+    D -->|backend| F[FS Internal API]
+    F --> DB[(PostgreSQL)]
     M --> B[Structured Facts]
-    F -.-> B
-    B --> L[Gemini - Pemilihan Jawaban]
-    B --> K[Deterministic Answer]
+    F --> B
+    B -->|Produk| L[Gemini - pilihan jawaban]
+    B -->|Kebijakan diskon / tanpa LLM| K[Deterministic Answer]
     L --> V[Response Validation]
     V -->|Valid| H[Final Response]
     V -->|Gagal| K
     K --> H
 ```
 
-LLM tidak menjadi sumber kebenaran harga, stok, maupun diskon. Informasi numerik berasal dari data provider; Gemini digunakan untuk pemilihan jawaban yang diizinkan dan responsnya divalidasi. Retrieval index membantu menemukan kandidat, bukan otomatis mengonfirmasi produk ambigu.
+Backend FS menyediakan /price, /stock, /discount, /discount-rules dan /catalog. TF-IDF membantu retrieval kandidat; hasil ranking bukan konfirmasi produk. Gemini bukan sumber fakta bisnis.
 
-### Technology stack
+## 4. Technology Stack
 
 | Layer | Teknologi / metode |
 |---|---|
 | Data & ML | Python, Pandas, NumPy, scikit-learn, Joblib |
 | Intent classification | Word + Character TF-IDF, Logistic Regression, Linear SVM (pembanding) |
-| Entity extraction | Dictionary-based matching, alias mapping, fuzzy suggestions |
+| Entity extraction | Alias dictionary, normalized volume, partial/reordered token matching, conservative fuzzy suggestions |
 | Information retrieval | TF-IDF lexical retrieval; multilingual MiniLM + FAISS sebagai eksperimen dense retrieval |
 | Generative AI | Google Gemini API, structured facts, response validation, deterministic fallback |
 | API | FastAPI, Pydantic, Uvicorn, HTTPX |
+| Messaging | Telegram Bot API, BotFather, HTTPX long polling |
+| Local generation (eksperimen) | Ollama |
 | Deployment | Docker, Docker Compose, Debian VPS, Instabox Publish Port (HTTPS) |
 | Evaluation | Google Colab, unittest, FastAPI TestClient; Postman untuk pengujian eksternal |
 
-## 4. Development Pipeline (Notebook 01–07)
+## 5. Dataset & Development Pipeline (Notebook 01–07)
 
 Notebook berada di folder [`notebook/`](notebook/). Jalankan sesuai urutan apabila ingin mengulang seluruh eksperimen; reviewer yang hanya ingin menguji API dapat langsung menjalankan standalone service.
 
@@ -130,9 +134,7 @@ Berdasarkan [audit_report.json](data/processed/notebook01/audit_report.json), di
 
 Rasio terbesar/terkecil 1,35:1 menunjukkan ketimpangan relatif ringan pada train. Konfigurasi LR terpilih menggunakan weight=none; resampling tidak diterapkan. Evaluasi menggunakan Macro F1 agar setiap kelas berbobot sama. Grouped test memiliki distribusi berbeda (150, 67, 134, 99); hasil per kelas tetap perlu diperhatikan.
 
-## 5. Evaluation Results
-
-### 5.1 Intent classification
+## 6. Intent Classification
 
 | Model (tuned, grouped test) | Accuracy | Macro F1 |
 |---|---:|---:|
@@ -152,7 +154,23 @@ Logistic Regression dengan Word + Character TF-IDF dan C=4 dipilih berdasarkan g
 
 Sumber: [metadata model](data/processed/notebook02/model/metadata.json) dan [tuning results](data/processed/notebook02/tuning_results.csv). Tuning membantu SVM pada grouped test, tetapi tidak menjamin peningkatan LR pada unseen data. Pemilihan LR dilakukan berdasarkan validation, bukan test. Official split mengandung overlap sehingga bukan estimasi generalisasi utama.
 
-### 5.2 Entity resolution
+## 7. Improved Product Resolution
+
+Peningkatan runtime menggunakan ProductMatcher dan alias dictionary pada katalog mock serta backend. Tidak ada training ulang intent classifier. Katalog mock dan FS berbeda; product ID tidak boleh dianggap identik antar mode.
+
+| Teknik | Contoh |
+|---|---|
+| Exact ID / alias | harga OLI-0005 |
+| Partial token | harga Federal Oil Matic |
+| Reordered token | harga Matic Federal Oil 1 L |
+| Normalisasi volume | 1L, 1000 ml, 1 liter |
+| Fuzzy suggestion | harga Fedral Oil Matic |
+| Klarifikasi varian | pilih kandidat atau kirim pesan asli + confirmed_product_id |
+| Context follow-up | yang 1 liter (setelah pertanyaan varian ambigu) |
+
+Spesifikasi numerik tidak boleh diabaikan untuk memilih produk. Fuzzy suggestions memerlukan konfirmasi, dan hasil kosong/ambigu tidak menjadi dasar pengambilan fakta. History hanya membantu resolusi referensi, bukan sumber harga atau stok. Lihat [catatan product matching](docs/07-hybrid-product-matching.md) dan [regression fix](docs/11-conversation-history-regression-fix.md).
+
+### Baseline evaluasi Notebook 03
 
 Katalog evaluasi mencakup 446 produk, 2.205 alias terindeks, dan 83 alias ambigu.
 
@@ -164,7 +182,11 @@ Katalog evaluasi mencakup 446 produk, 2.205 alias terindeks, dan 83 alias ambigu
 | Branch strict recall | 96,88% |
 | Customer type strict recall | 100% |
 
-### 5.3 Retrieval comparison
+Angka di atas merupakan baseline Notebook 03, bukan hasil benchmark Improved Product Matcher. Pengujian ulang diperlukan untuk mengukur perubahan kualitas.
+
+## 8. Retrieval & Discount Rules
+
+### Benchmark retrieval Notebook 04
 
 Evaluasi pada 351 query produk dari grouped test Notebook 04:
 
@@ -175,7 +197,31 @@ Evaluasi pada 351 query produk dari grouped test Notebook 04:
 
 TF-IDF dipilih sebagai retrieval default karena memberikan hasil lebih baik pada katalog dan dataset evaluasi ini. Dense retrieval tetap disimpan sebagai eksperimen pembanding. Recall@5 mengukur keberadaan produk target dalam lima kandidat teratas, bukan akurasi jawaban chatbot.
 
-### 5.4 Integrated chatbot evaluation
+### Routing diskon
+
+Intent tetap `tanya_diskon`, dengan sub-routing berdasarkan isi pertanyaan:
+
+| Pertanyaan | Endpoint FS |
+|---|---|
+| Diskon produk tertentu | /discount (product_id, customer_type) |
+| Aturan diskon pelanggan / perbandingan kebijakan | /discount-rules |
+| Batas standar diskon kategori produk | /discount-rules |
+
+Mode mock memakai aturan simulasi dari CSV. Diskon default = batas diskon produk × persentase penggunaan batas / 100. Mode backend memakai hasil perhitungan produk dari FS, bukan rumus mock. Field `default_pct_of_limit` dan `max_pct_of_limit` disampaikan sebagai persentase dari batas, bukan potongan langsung dari harga jual; semantiknya masih perlu dikonfirmasi dengan FS. Aturan kebijakan dirender deterministik dan catatan bebas backend tidak diteruskan.
+
+Tipe pelanggan yang dikenali: umum, rekanan, keluarga, pemerintah. Entity resolution mengambil tipe eksplisit dari message; kategori tersebut harus termasuk scope server pada mode backend. Jika tidak disebutkan, gunakan konteks customer_type bila tersedia. Kebijakan umum dapat menampilkan aturan yang diizinkan tanpa product ID; pertanyaan produk ambigu tetap meminta klarifikasi. Tidak mengubah diskon transaksi.
+
+## 9. Generative AI & Guardrails
+
+Gemini API digunakan untuk memilih satu jawaban dari allowed_answers yang dibangun berdasarkan structured facts. System prompt meminta JSON dengan jawaban yang sama persis; keluaran di luar daftar, exception, atau LLM tidak tersedia menggunakan deterministic fallback. Kebijakan diskon dirender langsung tanpa LLM.
+
+Guardrails memeriksa input, sinyal intent, informasi sensitif, scope cabang/pelanggan, identitas fakta backend, dan hasil LLM. Tidak ada akses write, harga modal atau data transaksi. Regex dan validasi ini bukan jaminan keamanan menyeluruh; pengujian adversarial dan otorisasi tetap diperlukan.
+
+## 10. Evaluation Results
+
+Metrik ML, entity resolution dan retrieval historis terdapat pada bagian 6–8. Tabel berikut berasal dari Notebook 07, sebelum konsolidasi runtime.
+
+### 10.1 Integrated chatbot evaluation — historis
 
 | Pengujian | Hasil |
 |---|---:|
@@ -188,7 +234,7 @@ TF-IDF dipilih sebagai retrieval default karena memberikan hasil lebih baik pada
 
 Pada 20 pertanyaan operasional baru, hybrid routing meningkatkan intent accuracy dari 80% menjadi 100% dan Macro F1 dari 82,58% menjadi 100%. Namun, keberhasilan menjawab pertanyaan tetap 65% karena beberapa kasus masih meminta klarifikasi yang tidak diperlukan. Angka 100% **bukan akurasi chatbot secara keseluruhan**.
 
-### 5.5 Latency & LLM reliability
+### 10.2 Latency & LLM reliability — historis
 
 | Metrik | Hasil Notebook 07 (Colab) |
 |---|---:|
@@ -203,7 +249,19 @@ Latency offline diukur menggunakan FastAPI TestClient, tanpa jaringan publik, ba
 
 Hasil lengkap tersedia dalam [notebook07_outputs.zip](notebook07_outputs.zip), termasuk `challenge_results.csv`, `challenge_errors.csv`, `intent_comparison.csv`, `regression_tests.txt`, `latency.json`, `live_reliability.json`, dan `metadata.json`.
 
-## 6. Getting Started — Standalone AI Service
+### 10.3 Status pengujian versi konsolidasi
+
+| Bukti | Status |
+|---|---|
+| Historical regression suite | 29/29 (Notebook 07) |
+| Test methods dalam tests/test_api.py | 60 tersedia; hasil eksekusi belum dicatat |
+| Telegram mock dasar | Komunikasi pesan dan jawaban telah didemonstrasikan pada versi sebelumnya |
+| Telegram kandidat, history, dan backend | Implementasi tersedia; pengujian terbaru belum dicatat |
+| FS discount-rules dan runtime konsolidasi | Acceptance live belum dicatat |
+
+Jumlah test methods bukan jumlah test yang lulus. Jangan menggabungkan skor historis dengan klaim performa runtime baru.
+
+## 11. Getting Started — Standalone AI Service
 
 ### Prerequisites
 
@@ -214,14 +272,14 @@ Hasil lengkap tersedia dalam [notebook07_outputs.zip](notebook07_outputs.zip), t
 
 Tidak diperlukan GPU, FAISS, Google Colab, atau Google Drive untuk menjalankan runtime lexical yang sudah diekspor.
 
-### 6.1 Clone repository
+### 11.1 Clone repository
 
 ```bash
-git clone https://github.com/argaNeshaaa/sumber_urip_classification_model.git
+git clone --branch capstone/reviewer-checklist https://github.com/argaNeshaaa/sumber_urip_classification_model.git
 cd sumber_urip_classification_model/api_services/sumber-urip-ai-service
 ```
 
-### 6.2 Environment configuration
+### 11.2 Environment configuration
 
 Linux/macOS:
 
@@ -253,7 +311,7 @@ FS_API_KEY=
 
 `ENABLE_DOCS=true` hanya untuk pengujian lokal. Gunakan `false` pada deployment publik. Biarkan Gemini API key kosong untuk pengujian deterministik; model dapat diaktifkan dengan key dan ID model yang tersedia untuk akun pengguna. Jangan commit `.env` atau membagikan secret.
 
-### 6.3 Build & run
+### 11.3 Build & run
 
 ```bash
 docker compose config --quiet
@@ -280,7 +338,7 @@ docker compose logs --tail=50 ai
 docker compose down
 ```
 
-### 6.4 Menjalankan integration tests
+### 11.4 Menjalankan integration tests
 
 Test suite tidak disertakan dalam Docker image runtime. Jalankan dari folder AI service menggunakan Python 3.13 dan virtual environment:
 
@@ -293,7 +351,7 @@ python -m unittest discover -s tests -v
 
 Pada Windows, gunakan `python -m venv .venv` dan `.venv\Scripts\Activate.ps1`. Pengujian menggunakan mock dan backend simulasi, tanpa kebutuhan Gemini API key. Gunakan artefak model terpercaya saja; Joblib tidak aman untuk memuat file dari sumber tak dikenal.
 
-## 7. API Documentation
+## 12. API Documentation
 
 | Method | Endpoint | Fungsi | API key |
 |---|---|---|---|
@@ -350,33 +408,107 @@ Respons aktual dapat memuat metadata tambahan. HTTP 200 tidak selalu berarti per
 | 422 | Schema tidak valid atau intent mismatch |
 | 500 | Kesalahan internal |
 
-Nilai `generation` dapat berupa `deterministic`, `llm_validated`, atau `fallback`. Untuk klarifikasi produk, kirim ulang pesan asli dengan `confirmed_product_id` yang telah dipilih secara eksplisit oleh pengguna. Service tidak menyimpan state percakapan.
+Nilai `generation` dapat berupa `deterministic`, `llm_validated`, atau `fallback`. Untuk klarifikasi produk, kirim ulang pesan asli dengan `confirmed_product_id` yang telah dipilih secara eksplisit oleh pengguna. FastAPI tidak menyimpan state percakapan; history maksimal 8 pesan dikirim oleh pemanggil. Adapter Telegram menyimpan history sementara per pengguna.
 
 Dokumentasi lengkap: [API_CONTRACT.md](api_services/sumber-urip-ai-service/API_CONTRACT.md) dan [openapi.json](api_services/sumber-urip-ai-service/openapi.json).
 
-## 8. Deployment & Full-Stack Integration
+## 13. Full-Stack Integration
 
-AI service dikemas menggunakan Docker Compose, dengan konfigurasi awal 2 vCPU, limit RAM 2 GiB, restart policy `unless-stopped`, healthcheck, dan log rotation 10 MB × 3 file. Port default pada host adalah loopback `127.0.0.1:8000`.
+Mode `mock` menggunakan data sintetis/snapshot. Mode `backend` menggunakan HTTPS internal API FS dengan katalog aktif dan refresh lazy default 300 detik. Tidak ada fallback CSV apabila backend gagal.
 
-Staging menggunakan VPS Debian dan Instabox Publish Port untuk akses HTTPS. URL staging dan service key diberikan secara privat kepada reviewer atau tim FS sesuai kebutuhan. Ketersediaan URL bergantung pada runtime VPS/provider; tidak ada klaim SLA 24/7. Lihat [DEPLOY_VPS.md](api_services/sumber-urip-ai-service/DEPLOY_VPS.md) untuk panduan deployment. Pengujian eksternal melalui Postman dapat menggunakan URL HTTPS yang diberikan.
+Base URL: `https://HOST/api/v1/internal/ai/`.
 
-### Integrasi backend (usulan, belum final)
+| Endpoint GET | Query parameter | Fungsi |
+|---|---|---|
+| /price | product_id | Harga jual |
+| /stock | product_id, branch_id | Stok cabang; X-Allowed-Branches wajib |
+| /discount | product_id, customer_type | Diskon efektif dan estimasi harga |
+| /discount-rules | Tidak ada | Kebijakan dan batas kategori |
+| /catalog | Tidak ada untuk full snapshot | Sinkronisasi katalog aktif |
 
-AI service mendukung dua mode:
+Express membentuk branch scope dan customer scope berdasarkan hak akses admin, bukan input browser. API key FS→AE dan AE→FS berbeda. Contoh request dari server dengan otorisasi semua kategori:
 
-- `mock`: data simulasi dari katalog, inventory snapshot, dan aturan diskon.
-- `backend`: mengambil fakta dari internal API FS melalui HTTPS. Belum terintegrasi dengan backend aktual.
+```json
+{
+  "message": "Apa perbedaan diskon keluarga dan pemerintah?",
+  "branch_id": "BR03",
+  "allowed_branch_ids": ["BR03"],
+  "customer_type": "pemerintah",
+  "allowed_customer_types": ["umum", "rekanan", "keluarga", "pemerintah"]
+}
+```
 
-| Internal endpoint usulan FS | Query parameter |
+Tanpa allowed_customer_types, scope pelanggan backend terbatas pada customer_type aktif. Field opsional ini belum dihapus dari implementasi. Jangan mengirim daftar hak akses dari browser. Respons aturan umum memiliki facts.query_type=discount_rules, by_customer_type dan limit_by_category tanpa product_id. Detail: [API_CONTRACT.md](api_services/sumber-urip-ai-service/API_CONTRACT.md).
+
+## 14. Telegram Integration
+
+Bot dibuat melalui [BotFather](https://t.me/BotFather) dan menggunakan Telegram Bot API long polling; tidak membutuhkan webhook atau port inbound tambahan. Hanya private chat dengan User ID terdaftar yang diproses. Adapter memanggil FastAPI /chat, bukan model atau database secara langsung.
+
+| Konfigurasi | Fungsi |
 |---|---|
-| `GET /internal/ai/price` | `product_id` |
-| `GET /internal/ai/stock` | `product_id`, `branch_id` |
-| `GET /internal/ai/discount` | `product_id`, `customer_type` |
-| `GET /internal/ai/discount-rules` | Tidak ada |
+| TELEGRAM_BOT_TOKEN | Token privat BotFather |
+| TELEGRAM_ALLOWED_USER_IDS | ID numerik dipisahkan koma |
+| TELEGRAM_BRANCH_ID | Cabang yang diizinkan (default BR03) |
+| AI_BASE_URL | URL AI service yang dimaksud |
+| AI_SERVICE_KEY | Key AI service tersebut |
+| TELEGRAM_DATA_MODE | mock (default) atau backend |
+| TELEGRAM_LIVE_APPROVED | true hanya setelah persetujuan live |
+| TELEGRAM_ALLOWED_CUSTOMER_TYPES | Scope pelanggan bersama |
+| TELEGRAM_CUSTOMER_TYPE | Konteks default (umum) |
 
-Express.js harus membentuk `allowed_branch_ids` berdasarkan hak akses user yang telah diautentikasi, bukan mempercayai input browser. AI service key dan FS provider key harus berbeda dan hanya tersedia pada backend. Jika backend gagal, AI service mengembalikan status unavailable tanpa diam-diam mengganti fakta aktual dengan mock data. Business logic dan database tetap menjadi tanggung jawab FS.
+Jalankan dari folder service setelah mengatur secret secara privat dan memastikan /health menunjukkan mode yang benar:
 
-## 9. Repository Structure
+```bash
+python -u experiments/telegram_demo.py
+```
+
+Contoh alur: "harga Federal Oil Matic" → kandidat produk → balas nomor 1–5 dalam lima menit. History maksimal delapan pesan per pengguna, tersimpan di memori, dan dapat direset menggunakan /start atau /reset. Restart menghapus history. Pengguna di luar allowlist diabaikan. Seluruh akun dalam satu instance berbagi scope cabang/pelanggan; belum ada RBAC individual.
+
+Mock dasar telah didemonstrasikan; kandidat/history terbaru dan backend live masih memerlukan pengujian. Untuk reviewer gunakan data mock kecuali akses aktual telah disetujui. Lihat [panduan Telegram](api_services/sumber-urip-ai-service/experiments/README.md).
+
+## 15. Deployment
+
+Staging VPS Debian Instabox menggunakan Docker Compose (2 vCPU, limit RAM 2 GiB, healthcheck, restart unless-stopped, rotasi log 10 MB × 3). Port host terikat loopback; gunakan HTTPS reverse proxy atau publish port yang sesuai. URL dan key staging dibagikan privat. Tidak ada klaim SLA produksi.
+
+Sebelum redeploy, tarik branch konsolidasi, jalankan compileall dan unittest, lalu rebuild hanya service yang dituju. Jangan menimpa instance aktif tanpa pemeriksaan. Lihat [DEPLOY_VPS.md](api_services/sumber-urip-ai-service/DEPLOY_VPS.md) dan [service README](api_services/sumber-urip-ai-service/README.md). Jalankan `python verify_fs.py` dengan kredensial staging yang disetujui untuk membandingkan fakta backend dan AE; simpan output redacted, uji website aktual dan catat sign-off. /health bukan bukti koneksi FS atau Gemini.
+
+## 16. Optional Experiments
+
+| Eksperimen | Fungsi | Status |
+|---|---|---|
+| Dense RAG — MiniLM + FAISS | Pembanding retrieval kandidat | Benchmark historis tersedia; demo end-to-end terbaru belum diverifikasi |
+| Local LLM — Ollama | Alternatif pemilihan jawaban lokal | Adapter eksperimental; belum diuji inference/deployment |
+
+Keduanya opsional dan tidak menggantikan runtime lexical/Gemini. Local LLM tidak otomatis menjadi fallback Gemini dan bukan training model tambahan. Lihat [experiments README](api_services/sumber-urip-ai-service/experiments/README.md).
+
+## 17. Reviewer Quest Mapping
+
+Pemetaan kerja berdasarkan daftar kriteria yang digunakan tim; bukan keputusan penilaian reviewer. Status "tersedia" berarti ada artefak/kode, bukan klaim seluruh pengujian telah lulus.
+
+| Quest | Kriteria | Bukti / status |
+|---|---|---|
+| Main 1 | Project overview | Bagian 1–4, tersedia |
+| Main 2 | Model sesuai handoff DS | Notebook 01–02, tersedia |
+| Main 3 | Preprocessing | Notebook 01, audit dan grouped split |
+| Main 4 | Referensi | Bagian 20; reviewer perlu menilai kelengkapan |
+| Main 5 | Proprietary GenAI | Notebook 05, Gemini dan validasi |
+| Main 6 | Model comparison | Notebook 02, LR vs SVM |
+| Main 7 | REST API online dan FS | FastAPI/VPS dilaporkan; acceptance konsolidasi pending |
+| Side 8 | Class balance | Bagian 5, distribusi kelas dan alasan tanpa resampling |
+| Side 9 | Hyperparameter tuning | Bagian 6, baseline vs tuned |
+| Side 10 | Held-out test | Notebook 02/07, hasil historis |
+| Side 11 | Training model tambahan | Belum dipenuhi sebagai fitur tambahan |
+| Side 12 | Dense RAG | Notebook 04 dan dense_rag.py; demo terbaru pending |
+| Side 13 | Empat intent | Bagian 2 dan runtime |
+| Side 14 | Structured prompt | Notebook 05 dan chat_service.py |
+| Side 15 | Guardrails | Notebook 05/07 dan tests; regresi terbaru pending |
+| Side 16 | Kontrak FS | API_CONTRACT.md; sign-off pending |
+| Side 17 | Error handling/fallback | chat_service.py dan provider.py |
+| Side 18 | Telegram/WhatsApp | Telegram mock dasar didemonstrasikan; konsolidasi pending |
+| Side 19 | Swagger/OpenAPI | /docs dan openapi.json |
+| Bonus | Local LLM | Adapter Ollama; inference belum diverifikasi |
+
+## 18. Repository Structure
 
 ```text
 sumber_urip_classification_model/
@@ -384,6 +516,14 @@ sumber_urip_classification_model/
 │   └── sumber-urip-ai-service/
 │       ├── app/                   # FastAPI dan data provider
 │       ├── runtime/               # Model, resolver, retrieval, chatbot
+│       │   ├── chat_service.py
+│       │   ├── conversation_context.py
+│       │   ├── model/
+│       │   └── retriever/
+│       │       ├── retrieval_service.py
+│       │       └── resolver/
+│       │           ├── entity_resolver.py
+│       │           └── product_matching.py
 │       ├── tests/                 # Integration tests
 │       ├── Dockerfile
 │       ├── docker-compose.yml
@@ -401,6 +541,7 @@ sumber_urip_classification_model/
 │       │   ├── telegram_demo.py
 │       │   └── local_llm.py
 │       └── README.md              # Dokumentasi internal service
+├── docs/                          # Catatan integrasi dan product resolution 01–11
 ├── data/                          # Data pengembangan
 ├── notebook/                      # Notebook 01–07
 ├── notebook02_outputs.zip
@@ -412,18 +553,16 @@ sumber_urip_classification_model/
 └── README.md                      # Panduan utama repository
 ```
 
-## 10. Limitations & Future Improvements
+## 19. Limitations & Future Improvements
 
-- Dataset dan knowledge base masih sintetis; stok mock menggunakan snapshot 31 Oktober 2026.
-- Variasi bahasa informal, typo, intent diskon, serta beberapa kode cabang masih perlu perbaikan.
-- Guardrails berbasis aturan belum mendeteksi seluruh pertanyaan sensitif dan out-of-scope. Pengujian saat ini bukan audit keamanan lengkap.
-- Challenge set disusun manual dan bukan blind test dari kasir nyata.
-- Latency jaringan publik, concurrent load, dan reliability jangka panjang belum dievaluasi secara menyeluruh.
-- Kontrak API backend FS, sinkronisasi product ID, dan end-to-end testing dengan website belum selesai.
+- Dataset training dan katalog mock sintetis; snapshot stok mock 31 Oktober 2026. Tidak mewakili seluruh bahasa kasir nyata.
+- Improved matching belum memiliki benchmark independen terbaru; typo dan spesifikasi kompleks masih dapat memerlukan klarifikasi.
+- Guardrails bukan audit keamanan lengkap. Telegram memakai shared scope, history volatil, dan belum memiliki RBAC individual.
+- Metrik latency historis tidak mencakup jaringan publik atau concurrent load aktual.
+- Konfirmasi semantik aturan diskon, pemetaan produk/cabang FS, regression suite konsolidasi, acceptance live dan sign-off masih diperlukan.
+- Dense RAG dan Local LLM tetap eksperimen; jangan klaim deployment production.
 
-Prioritas selanjutnya adalah runtime refinement, penambahan fresh challenge set, integrasi sumber data aktual, pengujian otorisasi dan end-to-end, serta dokumentasi final. Release ini ditujukan untuk **staging, bukan production**.
-
-## 11. Data and technology references
+## 20. References & Contributors
 
 - Dataset: handoff sintetis internal tim DS A26-CS188; bukan data pelanggan aktual. Nama file, checksum dan audit tersedia di [Notebook 01 audit](data/processed/notebook01/audit_report.json). Mock catalog, inventory dan diskon berasal dari handoff tersebut.
 - [Python](https://docs.python.org/3/), [Pandas](https://pandas.pydata.org/docs/), [NumPy](https://numpy.org/doc/), [scikit-learn](https://scikit-learn.org/stable/), [Joblib](https://joblib.readthedocs.io/).
@@ -431,15 +570,11 @@ Prioritas selanjutnya adalah runtime refinement, penambahan fresh challenge set,
 - [Gemini API](https://ai.google.dev/gemini-api/docs) — model generation eksternal.
 - [FastAPI](https://fastapi.tiangolo.com/), [Pydantic](https://docs.pydantic.dev/), [Uvicorn](https://www.uvicorn.org/), [HTTPX](https://www.python-httpx.org/).
 - [Docker Compose](https://docs.docker.com/compose/), [Debian](https://www.debian.org/), [Google Colab](https://colab.research.google.com/), [Postman](https://learning.postman.com/), [unittest](https://docs.python.org/3/library/unittest.html).
-- Dependency runtime: [requirements.txt](api_services/sumber-urip-ai-service/requirements.txt). Sumber data live yang direncanakan: internal API FS; belum diverifikasi.
+- Dependency runtime: [requirements.txt](api_services/sumber-urip-ai-service/requirements.txt). Sumber fakta operasional: internal API FS pada mode backend; acceptance runtime konsolidasi masih diperlukan.
 
-## Reviewer checklist follow-up (development branch)
+- [Telegram Bot API](https://core.telegram.org/bots/api), [Ollama](https://docs.ollama.com/).
 
-- [FS acceptance procedure](api_services/sumber-urip-ai-service/FS_ACCEPTANCE.md) and [live verification script](api_services/sumber-urip-ai-service/verify_fs.py): pending approved staging credentials, actual run, and team sign-off.
-- [Optional experiments](api_services/sumber-urip-ai-service/experiments/README.md): dense MiniLM/FAISS demo, restricted Telegram mock adapter, and local Ollama generation prototype.
-- Dense RAG demo, live FS verification, Telegram delivery dan local LLM deployment masih membutuhkan verifikasi. Existing lexical runtime is unchanged.
-
-## 12. Contributors
+### Contributors
 
 Divisi AI Engineering — Capstone A26-CS188:
 
@@ -452,12 +587,3 @@ Repository ini merupakan dokumentasi bersama pengembangan AI Engineering. Kontri
 
 **Sumber Urip AI Microservice** | Asah 2026 Capstone Project
 
-### Discount policy queries (development)
-
-Chatbot mendukung pertanyaan aturan diskon tanpa product ID, batas kategori (mis. "Berapa batas maksimal diskon kategori oli?"), dan perbandingan tipe pelanggan. Mode backend mengambil data read-only dari `/api/v1/internal/ai/discount-rules`; diskon efektif produk tetap dari `/discount`. Kebijakan dirender deterministik tanpa mengarang nilai, dan kegagalan backend tidak menggunakan CSV mock.
-
-FS dapat mengirim `allowed_customer_types` pada request /chat dan /retrieve berdasarkan otorisasi admin di server. Tanpa field tersebut, hanya tipe pelanggan aktif yang diizinkan untuk pertanyaan diskon pelanggan; jika field disediakan, kategori eksplisit di message dapat dipakai selama termasuk scope. Tidak mengubah transaksi POS. Lihat [API contract](api_services/sumber-urip-ai-service/API_CONTRACT.md). Integrasi kode dan test cases tersedia; pengujian runtime dan live endpoint perlu dikonfirmasi sebelum deployment.
-
-### Consolidated runtime
-
-The improved-product-resolution runtime is integrated into capstone/reviewer-checklist, preserving discount policy queries, server-provided customer scope, Dense RAG and local LLM experiments. Both mock and backend catalogs support improved matching; ambiguous candidates require clarification. Telegram adapter defaults to mock, supports numbered candidate confirmation and bounded per-user history, and supports explicit operator-approved backend staging with a shared allowlisted branch/customer scope. See service README and experiments/README.md. Regression and live deployment tests remain pending.
