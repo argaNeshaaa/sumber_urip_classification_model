@@ -425,6 +425,12 @@ Prioritas selanjutnya adalah runtime refinement, penambahan fresh challenge set,
 - [Docker Compose](https://docs.docker.com/compose/), [Debian](https://www.debian.org/), [Google Colab](https://colab.research.google.com/), [Postman](https://learning.postman.com/), [unittest](https://docs.python.org/3/library/unittest.html).
 - Dependency runtime: [requirements.txt](api_services/sumber-urip-ai-service/requirements.txt). Sumber data live yang direncanakan: internal API FS; belum diverifikasi.
 
+## Reviewer checklist follow-up (development branch)
+
+- [FS acceptance procedure](api_services/sumber-urip-ai-service/FS_ACCEPTANCE.md) and [live verification script](api_services/sumber-urip-ai-service/verify_fs.py): pending approved staging credentials, actual run, and team sign-off.
+- [Optional experiments](api_services/sumber-urip-ai-service/experiments/README.md): dense MiniLM/FAISS demo, restricted Telegram mock adapter, supervised sentiment training pipeline, and local Ollama generation prototype.
+- These additions are unexecuted development candidates. They do not establish completed live integration, Telegram delivery, sentiment metrics, or local LLM deployment. Existing lexical runtime is unchanged.
+
 ## 12. Contributors
 
 Divisi AI Engineering — Capstone A26-CS188:
