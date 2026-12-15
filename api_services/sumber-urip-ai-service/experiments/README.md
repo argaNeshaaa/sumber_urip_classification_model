@@ -1,18 +1,68 @@
-# Optional experiments (not production)
+# Telegram adapter & optional experiments
 
-Run from AI service directory with its dependencies installed. For dense demo install sentence-transformers and faiss-cpu in a separate compatible Python environment; the encoder requires a model download or cached weights. Set GEMINI_API_KEY and GEMINI_MODEL to enable Gemini; otherwise responses are deterministic. Use synthetic data only.
+Jalankan dari direktori AI service dengan dependencies runtime terinstal. Fitur di sini tidak menggantikan runtime utama dan belum dinyatakan siap production.
 
-    python experiments/dense_rag.py "harga oli matic"
-    python experiments/dense_rag.py "harga oli matic" --confirm OLI-0001
+## Telegram adapter
 
-The confirmation must come from the user's explicit choice. Dense ranking is used for unresolved product suggestions; exact alias resolution and existing guardrails still apply. This is an alternate demo, not a replacement for TF-IDF and not a new benchmark. Record actual run output before marking the dense end-to-end quest complete.
+Integrasi mock dasar telah didemonstrasikan pada versi sebelumnya. Versi konsolidasi menambahkan pilihan kandidat dan history; hasil pengujian terbaru belum dicatat.
 
-## Telegram adapter (mock default; live opt-in)
+1. Buat bot melalui [BotFather](https://t.me/BotFather) dengan /newbot. Simpan token secara privat.
+2. Identifikasi User ID numerik dari update Telegram setelah pengguna mengirim /start (gunakan getUpdates sebelum polling adapter dimulai; jangan tampilkan token).
+3. Jalankan AI service mock terpisah bila website menggunakan backend. Pastikan /health menunjukkan data_mode yang diinginkan.
+4. Konfigurasikan environment variable pada shell terpercaya:
 
-Create a bot using BotFather and configure TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USER_IDS (comma-separated numeric IDs), TELEGRAM_BRANCH_ID, AI_BASE_URL and AI_SERVICE_KEY privately. Start the intended AI service and run `python -u experiments/telegram_demo.py`. Default TELEGRAM_DATA_MODE=mock. Only allowlisted private users are accepted. Candidate lists show up to five products; reply with a number within five minutes to confirm the original query. History is isolated by user, bounded to eight messages, and cleared by /start or /reset or process restart.
+```bash
+read -rsp "Telegram Bot Token: " TELEGRAM_BOT_TOKEN; echo
+export TELEGRAM_BOT_TOKEN
+read -rsp "AI Service Key: " AI_SERVICE_KEY; echo
+export AI_SERVICE_KEY
+export TELEGRAM_ALLOWED_USER_IDS="123456789"
+export TELEGRAM_BRANCH_ID="BR03"
+export AI_BASE_URL="http://127.0.0.1:8003"
+export TELEGRAM_DATA_MODE="mock"
+python -u experiments/telegram_demo.py
+```
 
-For approved backend staging only, set TELEGRAM_DATA_MODE=backend, TELEGRAM_LIVE_APPROVED=true, AI_BASE_URL=http://127.0.0.1:8001 (verify actual port), TELEGRAM_BRANCH_ID to the approved branch and TELEGRAM_ALLOWED_CUSTOMER_TYPES to the approved comma-separated categories. TELEGRAM_CUSTOMER_TYPE defaults to umum and must be in that scope. Every allowlisted account must be authorized for the same configured branch and customer scope; use separate instances with different bots for different scopes or implement server-side identity mapping. Do not expose credentials or grant arbitrary users access. Adapter checks /health and response mode, no mock fallback. Test /start, prices, ambiguous variants, numeric selection, stock, discount rules, forbidden branches, unauthorized users and /reset. Live backend adapter has not been tested.
+Ganti ID dengan akun yang diizinkan dan port dengan instance mock yang benar. Key harus sama dengan instance tersebut. Jangan commit credential, membuka secret di browser, atau menggunakan token yang sama pada beberapa polling process. Long polling tidak memerlukan webhook; hentikan webhook lama jika ada dan memang tidak lagi digunakan.
 
-## Local generation
+Private chat di luar allowlist dan pesan grup diabaikan. Untuk menambah pengguna, hentikan adapter, ubah daftar ID dipisah koma, lalu jalankan ulang. Tidak perlu restart AI service.
 
-Install Ollama separately and download a suitably licensed small instruction model (for example Qwen2.5 0.5B); set OLLAMA_MODEL to its installed tag. Run python experiments/local_llm.py with Ollama listening on loopback. The chatbot validates the answer against allowed_answers and falls back on failure. This is a local experiment, not an FS-accessible deployment. Benchmark actual latency and memory before integrating into FastAPI. Do not expose Ollama directly to the internet.
+Kandidat maksimal 5 produk ditampilkan bernomor; balas nomor dalam 5 menit untuk mengonfirmasi pertanyaan asli. History terisolasi per User ID, maksimal 8 pesan, tersimpan di memori; /start, /reset dan restart menghapusnya. 
+
+### Backend staging (opt-in)
+
+Hanya setelah operator menyetujui semua akun, cabang dan kategori pelanggan:
+
+- TELEGRAM_DATA_MODE=backend
+- TELEGRAM_LIVE_APPROVED=true
+- AI_BASE_URL mengarah ke AI service backend yang telah diverifikasi (misalnya loopback port 8001).
+- TELEGRAM_BRANCH_ID menentukan cabang yang boleh diakses.
+- TELEGRAM_ALLOWED_CUSTOMER_TYPES berisi kategori yang diizinkan, dipisah koma.
+- TELEGRAM_CUSTOMER_TYPE menentukan konteks default (umum) dan harus termasuk scope.
+
+Seluruh akun satu instance berbagi scope; belum ada RBAC individual. Gunakan instance/bot terpisah untuk scope berbeda atau implementasikan pemetaan identitas server. Adapter memeriksa mode health dan response; tidak fallback ke mock. Backend live belum diuji. Jangan buka bot publik dengan data operasional.
+
+### Acceptance
+
+Uji /start, harga produk, nama parsial, pilihan nomor, follow-up volume, stok, aturan diskon, diskon spesifik, input sensitif, akses cabang terlarang, akun tidak terdaftar dan /reset. Catat hasil serta screenshot tanpa secret/data sensitif. Jalankan secara persisten hanya setelah pengujian berhasil.
+
+## Dense RAG (MiniLM + FAISS)
+
+Install sentence-transformers dan faiss-cpu dalam environment terpisah yang kompatibel. Encoder membutuhkan model download atau cache. Gunakan data mock.
+
+```bash
+python experiments/dense_rag.py "harga oli matic"
+python experiments/dense_rag.py "harga oli matic" --confirm OLI-0001
+```
+
+Konfirmasi harus berasal dari pilihan pengguna. Dense ranking hanya alternatif retrieval kandidat, bukan otomatis memilih produk atau benchmark baru. Hasil Recall@5 historis terdapat pada Notebook 04 dan README utama. Demo end-to-end terbaru belum diverifikasi.
+
+## Local generation (Ollama)
+
+Install Ollama terpisah dan unduh model instruksi kecil dengan lisensi yang sesuai (contoh Qwen2.5 0.5B). Set OLLAMA_MODEL ke tag yang terinstal. Jalankan:
+
+```bash
+python experiments/local_llm.py
+```
+
+Ollama harus listening pada loopback. Adapter memakai allowed_answers dan fallback jika respons tidak valid. Ini eksperimen lokal; bukan fallback otomatis Gemini atau model yang dilatih tim. Inference dan deployment belum diverifikasi. Ukur latency, kualitas jawaban dan resource sebelum integrasi runtime; jangan expose Ollama ke internet.
