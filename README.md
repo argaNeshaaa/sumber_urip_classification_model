@@ -117,6 +117,19 @@ Dataset berasal dari handoff sintetis tim Data Science. Audit Notebook 01 menemu
 
 Tidak ditemukan overlap template dan teks antarsplit pada grouped split. Hasil ini tidak berarti seluruh kemungkinan data leakage telah dieliminasi. Grouped split merupakan pendekatan evaluasi eksperimental; data sintetis belum mewakili seluruh percakapan kasir nyata.
 
+### Class balance assessment
+
+Berdasarkan [audit_report.json](data/processed/notebook01/audit_report.json), distribusi kelas grouped train:
+
+| Intent | Jumlah |
+|---|---:|
+| tanya_harga | 549 |
+| tanya_diskon | 534 |
+| cek_stok | 469 |
+| lainnya | 407 |
+
+Rasio terbesar/terkecil 1,35:1 menunjukkan ketimpangan relatif ringan pada train. Konfigurasi LR terpilih menggunakan weight=none; resampling tidak diterapkan. Evaluasi menggunakan Macro F1 agar setiap kelas berbobot sama. Grouped test memiliki distribusi berbeda (150, 67, 134, 99); hasil per kelas tetap perlu diperhatikan.
+
 ## 5. Evaluation Results
 
 ### 5.1 Intent classification
@@ -127,6 +140,17 @@ Tidak ditemukan overlap template dan teks antarsplit pada grouped split. Hasil i
 | Linear SVM | 75,33% | 71,24% |
 
 Logistic Regression dengan Word + Character TF-IDF dan C=4 dipilih berdasarkan grouped validation Macro F1 (96,51%), bukan berdasarkan nilai test tertinggi. Pada challenge set Notebook 02, model terpilih memperoleh Macro F1 60,81%. Perbedaan ini menunjukkan bahwa generalisasi pada variasi pertanyaan baru masih perlu ditingkatkan.
+
+#### Pengaruh hyperparameter tuning
+
+| Model / split | Baseline Macro F1 | Tuned Macro F1 | Selisih (pp) |
+|---|---:|---:|---:|
+| LR / grouped | 71,60% | 71,01% | -0,59 |
+| SVM / grouped | 68,86% | 71,24% | +2,38 |
+| LR / official | 95,04% | 97,27% | +2,23 |
+| SVM / official | 97,69% | 98,66% | +0,98 |
+
+Sumber: [metadata model](data/processed/notebook02/model/metadata.json) dan [tuning results](data/processed/notebook02/tuning_results.csv). Tuning membantu SVM pada grouped test, tetapi tidak menjamin peningkatan LR pada unseen data. Pemilihan LR dilakukan berdasarkan validation, bukan test. Official split mengandung overlap sehingga bukan estimasi generalisasi utama.
 
 ### 5.2 Entity resolution
 
@@ -391,7 +415,17 @@ sumber_urip_classification_model/
 
 Prioritas selanjutnya adalah runtime refinement, penambahan fresh challenge set, integrasi sumber data aktual, pengujian otorisasi dan end-to-end, serta dokumentasi final. Release ini ditujukan untuk **staging, bukan production**.
 
-## 11. Contributors
+## 11. Data and technology references
+
+- Dataset: handoff sintetis internal tim DS A26-CS188; bukan data pelanggan aktual. Nama file, checksum dan audit tersedia di [Notebook 01 audit](data/processed/notebook01/audit_report.json). Mock catalog, inventory dan diskon berasal dari handoff tersebut.
+- [Python](https://docs.python.org/3/), [Pandas](https://pandas.pydata.org/docs/), [NumPy](https://numpy.org/doc/), [scikit-learn](https://scikit-learn.org/stable/), [Joblib](https://joblib.readthedocs.io/).
+- [Sentence Transformers](https://www.sbert.net/), [multilingual MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2), [FAISS](https://github.com/facebookresearch/faiss) — eksperimen dense retrieval.
+- [Gemini API](https://ai.google.dev/gemini-api/docs) — model generation eksternal.
+- [FastAPI](https://fastapi.tiangolo.com/), [Pydantic](https://docs.pydantic.dev/), [Uvicorn](https://www.uvicorn.org/), [HTTPX](https://www.python-httpx.org/).
+- [Docker Compose](https://docs.docker.com/compose/), [Debian](https://www.debian.org/), [Google Colab](https://colab.research.google.com/), [Postman](https://learning.postman.com/), [unittest](https://docs.python.org/3/library/unittest.html).
+- Dependency runtime: [requirements.txt](api_services/sumber-urip-ai-service/requirements.txt). Sumber data live yang direncanakan: internal API FS; belum diverifikasi.
+
+## 12. Contributors
 
 Divisi AI Engineering — Capstone A26-CS188:
 
