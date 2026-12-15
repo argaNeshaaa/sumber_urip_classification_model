@@ -32,6 +32,15 @@ class MockTests(unittest.TestCase):
     def test_active_branch_deny(self): self.assertEqual(self.post('/chat',body('stok OLI-0001',branch_id='BR01')).status_code,403)
     def test_ambiguous_branches_deny(self): self.assertEqual(self.post('/chat',body('stok OLI-0001 di paye dan padang kerta')).status_code,403)
     def test_discount(self): self.assertEqual(self.post('/chat',body('diskon OLI-0001 untuk rekanan')).json()['status'],'ready')
+    def test_mock_partial_federal(self):
+        result=self.post('/chat',body('harga Federal Oil Matic')).json()
+        self.assertEqual(result['reason'],'product_ambiguous',result)
+        self.assertEqual({d['product_id'] for d in result['candidates']},{'OLI-0005','OLI-0006'})
+        self.assertIn('Federal Oil',result['answer'])
+    def test_mock_variant_history(self):
+        result=self.post('/chat',body('yang 1 liter',history=[{'role':'user','content':'harga Federal Oil Matic'}])).json()
+        self.assertEqual(result['status'],'ready',result)
+        self.assertEqual(result['facts']['product_id'],'OLI-0006')
     def test_mock_discount_rules(self):
         result=self.post('/chat',body('Apa saja aturan diskon di Sumber Urip?')).json()
         self.assertEqual(result['status'],'ready',result)
@@ -210,6 +219,9 @@ class BackendTests(unittest.TestCase):
         result=self.call('yang 1 liter',self.price_variant,history=[{'role':'user','content':'Berapa harga Federal Oil Matic?'},{'role':'assistant','content':'Pilih ukuran.'}])
         self.assertEqual(result['status'],'ready',result)
         self.assertEqual(result['facts']['product_id'],'OLI-0001')
+    def test_variant_history_customer_scope(self):
+        result=self.call('yang 1 liter',lambda r:self.fail('unexpected request'),customer_type='umum',allowed_customer_types=['umum'],history=[{'role':'user','content':'diskon Federal Oil Matic untuk keluarga'}])
+        self.assertEqual(result['reason'],'customer_scope_conflict',result)
     def test_variant_history_wrong_size(self):
         result=self.call('yang 2 liter',lambda r:self.fail('unexpected facts request'),history=[{'role':'user','content':'Berapa harga Federal Oil Matic?'}])
         self.assertNotEqual(result['status'],'ready',result)
