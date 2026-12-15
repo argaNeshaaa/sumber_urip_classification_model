@@ -97,7 +97,7 @@ def main():
                                 # Preserve explicit chosen product for later references.
                                 history_text=original
                                 if confirmed and result.get('status')=='ready':
-                                    history_text=original+' '+confirmed
+                                    history_text=confirmed
                                 histories[uid].append({'role':'user','content':history_text})
                                 histories[uid].append({'role':'assistant','content':answer})
                         except Exception:
