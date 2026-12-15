@@ -1,6 +1,6 @@
 # API contract v0.7 — FS integration candidate
 
-Basis: ENDPOINT_INTERNAL_AI_UNTUK_AE.md dari tim FS. Live integration belum diverifikasi.
+Basis: ENDPOINT_INTERNAL_AI_UNTUK_AE.md dari tim FS. Respons diskon website pada runtime sebelumnya telah didemonstrasikan oleh tim; acceptance live untuk versi konsolidasi belum dicatat.
 
 ## FS → AE
 POST /chat dengan X-API-Key (AI_SERVICE_KEY di AE = AI_SERVICE_API_KEY di FS).
@@ -31,4 +31,4 @@ Contoh request /chat dari server FS untuk admin yang berwenang melihat semua kat
 
 Pertanyaan kebijakan menghasilkan facts.query_type=discount_rules, facts.by_customer_type dan facts.limit_by_category (difilter sesuai pertanyaan dan scope), tanpa product_id. Jawaban kebijakan dirender deterministik. Pertanyaan kategori produk harus menyebut kategori/batas/aturan secara eksplisit; produk tidak dikenal tetap meminta klarifikasi. Tanpa allowed_customer_types, pertanyaan aturan pelanggan hanya dapat melihat customer_type aktif; batas kategori dapat ditanyakan tanpa tipe pelanggan. Backend error menghasilkan unavailable tanpa fallback CSV. Mode mock tetap simulasi. FS tidak boleh mengambil allowed_customer_types dari input browser; perubahan ini tidak memberi otorisasi diskon transaksi.
 
-Product matching supports normalized volume, partial and reordered tokens, and fuzzy suggestions requiring confirmation. For ambiguous variants, send original message + validated confirmed_product_id, or explicit volume-only follow-up with the preceding user question in history. Current branch and customer scopes are reapplied when replaying a prior question. Mock and backend catalogs are distinct; never assume their IDs map to the same product.
+Product matching mendukung normalisasi volume, partial/reordered tokens, dan fuzzy suggestions yang memerlukan konfirmasi. Untuk varian ambigu, kirim pesan asli + confirmed_product_id tervalidasi, atau follow-up volume eksplisit dengan pertanyaan pengguna sebelumnya dalam history. Scope cabang dan pelanggan saat ini diterapkan kembali ketika pertanyaan sebelumnya diproses. Katalog mock dan backend berbeda; jangan mengasumsikan ID identik. Semantik field of_limit perlu dikonfirmasi bersama FS; diskon efektif produk tetap berasal dari /discount.
