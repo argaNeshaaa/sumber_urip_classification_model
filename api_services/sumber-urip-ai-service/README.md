@@ -27,4 +27,6 @@ Klarifikasi stateless; kirim ulang pesan asli + confirmed_product_id yang divali
 Live Gemini melalui TestClient berhasil pada Notebook 6 (satu skenario). Deployment VPS dan FS aktual belum diverifikasi. Lihat DEPLOY_VPS.md untuk staging.
 
 ## Product resolution — feature candidate
-Backend mode now supports normalized volume (liter/ml), partial and reordered token matching, and conservative fuzzy suggestions. Multiple variants require confirmation; use original message + confirmed_product_id or an explicit volume-only reply with history. No changes to API schema or source of facts. See root docs/07–10. Run full regression suite before deployment.
+Mock and backend modes now support normalized volume (liter/ml), partial and reordered token matching, and conservative fuzzy suggestions. Multiple variants require confirmation; use original message + confirmed_product_id or an explicit volume-only reply with history. Product matching itself does not change the API schema or source of facts. See root docs/07–11. Mock preserves existing aliases and uses its own catalog IDs; IDs can differ from FS. Discount policy routing and optional server customer scope are retained. Run full regression suite before deployment.
+
+Telegram adapter: see experiments/README.md for candidate confirmation, bounded history and explicitly approved backend mode. Run the full tests before deployment.
