@@ -1,0 +1,3 @@
+# Tahap 09 — follow-up varian
+
+Untuk pesan khusus ukuran volume seperti "yang 1 liter", gunakan pertanyaan user terakhir dari history jika hasil resolusinya ambiguous dan tepat satu kandidat cocok ukuran. Jalankan ulang pipeline pesan asli dengan confirmed ID dan scope cabang/customer terkini. Guardrail pesan asli tetap diperiksa, ContextBuilder memeriksa cabang akhir sebelum stock API. Tidak mengambil angka historis dari assistant. Jika ukuran tidak unik atau history tidak cukup, tidak menebak; frontend tetap dapat mengirim ulang pesan asli dengan confirmed_product_id. Dukungan terbatas pada liter/ml, bukan semua tipe/ukuran. History harus dari sesi yang sama dan dikontrol FS. Belum diuji runtime.

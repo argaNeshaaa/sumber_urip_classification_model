@@ -67,14 +67,27 @@ class EntityResolver:
         branches=read_csv(path/'branch_aliases.csv')
         customers=read_csv(path/'customer_type_aliases.csv')
         self.catalog={r['product_id']:{'product_id':r['product_id'],'canonical_name':r['canonical_name'],'category':r['category'],'brand':r['brand']} for r in products}
+        from product_matching import ProductMatcher
+        self.matcher=ProductMatcher(catalog if catalog is not None else list(self.catalog.values()),normalize)
         self.product=AliasIndex((r[key],r['product_id']) for r in products for key in ('alias','canonical_name','product_id'))
         self.branch=AliasIndex((r[key],r['branch_id']) for r in branches for key in ('alias','branch_id'))
         self.customer=AliasIndex((r['alias'],r['customer_type']) for r in customers)
 
     def extract(self, text):
         p=self.product.exact(text)
+        entities={'branch':self.branch.exact(text),'customer_type':self.customer.exact(text)}
+        if self.matcher is not None:
+            # Explicit IDs remain authoritative. For names, check full normalized
+            # query so a shorter exact name cannot hide a conflicting size.
+            id_match=any(m['alias']==normalize(pid) for m in p['matches'] for pid in m['candidate_ids'])
+            if not id_match and p['status']!='ambiguous':
+                improved=self.matcher.match(text,entities)
+                if improved['candidate_ids'] or p['status']=='not_found':
+                    p=improved
+                elif any(c.isdigit() for c in self.matcher.query(text,entities)):
+                    p=improved
         p['candidates']=[self.catalog[i] for i in p['candidate_ids']]
-        return {'product':p,'branch':self.branch.exact(text),'customer_type':self.customer.exact(text)}
+        return {'product':p,**entities}
 
     def suggest_products(self, phrase, min_score=0.80, limit=5):
         return [{**r, **self.catalog[r['id']]} for r in self.product.suggest(phrase,min_score,limit)]

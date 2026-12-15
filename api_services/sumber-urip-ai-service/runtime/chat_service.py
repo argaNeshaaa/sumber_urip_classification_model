@@ -51,6 +51,18 @@ class ChatService:
         q=r.normalize(message)
         if DENY.search(q): return out('rejected','Maaf, saya hanya membantu informasi operasional yang diizinkan.')
         if re.fullmatch(r'(?:hai|halo|hello|selamat pagi|selamat siang|selamat sore|selamat malam)[!. ]*',q): return out('ready','Halo! Saya dapat membantu mencari harga, stok, dan diskon produk.',intent='lainnya')
+        from conversation_context import resolve_variant_followup
+        variant=resolve_variant_followup(message,history,r.resolver) if confirmed_product_id is None else None
+        if variant:
+            original,pid=variant
+            # Re-run guards, intent and retrieval on original question, with current
+            # authorized branch/customer scope, never old numeric facts.
+            if DENY.search(r.normalize(original)):
+                return out('rejected','Maaf, saya hanya membantu informasi operasional yang diizinkan.')
+            explicit=set(r.resolver.extract(original)['branch']['candidate_ids'])
+            if allowed_branch_ids is not None and not explicit<=set(allowed_branch_ids):
+                return out('rejected','Akses cabang tidak diizinkan.',success=False,reason='branch_scope_conflict')
+            return self.chat(original,branch_id,customer_type,confirmed_product_id=pid,use_llm=use_llm,allowed_branch_ids=allowed_branch_ids,history=None,allowed_customer_types=allowed_customer_types)
         pred=self.predict(message); base.update(intent=pred['intent'],confidence=pred['confidence'])
         hits=[i for i,p in SIGNALS.items() if re.search(p,q)]
         if 'tanya_diskon' in hits and 'tanya_harga' in hits: hits.remove('tanya_harga')
@@ -73,7 +85,18 @@ class ChatService:
         status=ctx['status']; base.update(sources=ctx.get('sources',[]),candidates=ctx.get('candidates',[]),facts=ctx.get('facts',{}))
         if status=='needs_clarification':
             reasons={'branch_required':'Cabang mana yang ingin diperiksa?','branch_ambiguous':'Pilih satu cabang terlebih dahulu.','customer_required':'Kategori pelanggan apa yang dimaksud?','customer_ambiguous':'Pilih satu kategori pelanggan.','customer_scope_conflict':'Kategori pelanggan tidak sesuai konteks yang diotorisasi backend.'}
-            return out(status,reasons.get(ctx.get('reason'),'Mohon sebutkan nama lengkap atau kode produk. Kandidat berikut hanya saran.'),reason=ctx.get('reason'))
+            reason=ctx.get('reason')
+            candidates=base['candidates']
+            if reason in ('product_ambiguous','product_not_found'):
+                names=[d['canonical_name'] for d in candidates[:5]]
+                if names:
+                    prefix='Ada beberapa produk yang cocok.' if reason=='product_ambiguous' else 'Apakah produk yang dimaksud salah satu berikut?'
+                    answer=prefix+' Pilih produk: '+'; '.join(names)+'.'
+                    if len(candidates)>5: answer+=' Masih ada varian lain; sebutkan ukuran atau tipe.'
+                else:
+                    answer='Produk belum ditemukan. Mohon periksa nama, merek atau ukuran produk.'
+                return out(status,answer,reason=reason)
+            return out(status,reasons.get(reason,'Mohon sebutkan nama lengkap atau kode produk. Kandidat berikut hanya saran.'),reason=reason)
         if status=='not_applicable': return out(status,'Stok fisik tidak berlaku untuk jasa servis.')
         if status!='ready': return out(status,'Informasi tidak tersedia atau aturan belum dapat dipastikan. Jangan gunakan sebagai dasar transaksi.',success=False,reason=ctx.get('reason'))
         f=ctx['facts']

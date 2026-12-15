@@ -54,12 +54,17 @@ class BackendTests(unittest.TestCase):
             if r.url.path.endswith('/catalog'):
                 return httpx.Response(200,json={'products':[
                     {'product_id':'OLI-0001','product_name':'Federal Oil Matic 1 L','category_name':'Oli','is_active':True},
+                    {'product_id':'OLI-0005','product_name':'Federal Oil Matic 0.8 L','category_name':'Oli','brand':'Federal Oil','size_spec':'0.8 L','is_active':True},
+                    {'product_id':'OLI-0052','product_name':'Federal Ultratec Matic 0.8 L','category_name':'Oli','brand':'Federal Oil','is_active':True},
+                    {'product_id':'OLI-0008','product_name':'Federal Oil Gardan 120 ml','category_name':'Oli','brand':'Federal Oil','is_active':True},
                     {'product_id':'SRV-0001','product_name':'Jasa Ganti Oli','category_name':'Jasa servis','is_active':True},
                     {'product_id':'OLD-0001','product_name':'Produk Lama','category_name':'Oli','is_active':False}
-                ],'total':3,'last_updated':'2026-12-11T08:00:00Z'})
+                ],'total':6,'last_updated':'2026-12-11T08:00:00Z'})
             return handler(r)
         with TestClient(create_app(cfg,httpx.MockTransport(dispatch))) as c:
-            return c.post('/chat',json=body(message,**kw),headers=AUTH).json()
+            response=c.post('/chat',json=body(message,**kw),headers=AUTH)
+            self.assertEqual(response.status_code,200,response.text)
+            return response.json()
     def test_live_price(self):
         def handler(r):
             self.assertEqual(r.url.path,'/api/v1/internal/ai/price')
@@ -161,6 +166,56 @@ class BackendTests(unittest.TestCase):
         result=self.call('Kalau di cabang BR02 stoknya berapa?',handler,branch_id='BR01',allowed_branch_ids=['BR01','BR02'],history=[{'role':'user','content':'Berapa harga Federal Oil Matic 1 L?'}])
         self.assertEqual(result['status'],'ready',result)
         self.assertEqual(result['facts']['branch_id'],'BR02')
+    def price_variant(self,r):
+        pid=r.url.params['product_id']
+        names={'OLI-0001':'Federal Oil Matic 1 L','OLI-0005':'Federal Oil Matic 0.8 L','OLI-0008':'Federal Oil Gardan 120 ml'}
+        self.assertIn(pid,names)
+        return httpx.Response(200,json={'product_id':pid,'product_name':names[pid],'category_name':'Oli','selling_price':52500,'currency':'IDR','is_active':True})
+    def test_partial_ambiguous(self):
+        result=self.call('Berapa harga Federal Oil Matic?',lambda r:self.fail('unexpected facts request'))
+        self.assertEqual(result['reason'],'product_ambiguous',result)
+        self.assertEqual({d['product_id'] for d in result['candidates']},{'OLI-0001','OLI-0005'})
+        self.assertEqual(result['facts'],{})
+    def test_normalized_volume(self):
+        for phrase,pid in [('Federal Oil Matic 1L','OLI-0001'),('Federal Oil Matic 1000 ml','OLI-0001'),('Federal Oil Matic 0,8 L','OLI-0005'),('Federal Oil Matic 800ml','OLI-0005')]:
+            with self.subTest(phrase=phrase):
+                result=self.call('harga '+phrase,self.price_variant)
+                self.assertEqual(result['status'],'ready',result)
+                self.assertEqual(result['facts']['product_id'],pid)
+    def test_unique_partial(self):
+        result=self.call('harga Federal Oil Gardan',self.price_variant)
+        self.assertEqual(result['status'],'ready',result)
+        self.assertEqual(result['facts']['product_id'],'OLI-0008')
+    def test_token_order(self):
+        result=self.call('harga Matic Federal Oil 1 L',self.price_variant)
+        self.assertEqual(result['status'],'ready',result)
+        self.assertEqual(result['facts']['product_id'],'OLI-0001')
+    def test_typo_never_auto_selects(self):
+        result=self.call('harga Fedral Oil Matic',lambda r:self.fail('unexpected facts request'))
+        self.assertEqual(result['status'],'needs_clarification',result)
+        self.assertEqual({d['product_id'] for d in result['candidates']},{'OLI-0001','OLI-0005'})
+    def test_wrong_size_not_resolved(self):
+        result=self.call('harga Federal Oil Matic 2 L',lambda r:self.fail('unexpected facts request'))
+        self.assertEqual(result['status'],'needs_clarification',result)
+    def test_unknown_product_no_candidates(self):
+        result=self.call('harga xyzxyz',lambda r:self.fail('unexpected facts request'))
+        self.assertEqual(result['candidates'],[],result)
+    def test_variant_confirmation(self):
+        result=self.call('harga Federal Oil Matic',self.price_variant,confirmed_product_id='OLI-0005')
+        self.assertEqual(result['facts']['product_id'],'OLI-0005',result)
+    def test_variant_conflict(self):
+        result=self.call('harga Federal Oil Matic',lambda r:self.fail('unexpected facts request'),confirmed_product_id='OLI-0008')
+        self.assertEqual(result['reason'],'product_conflict',result)
+    def test_variant_history(self):
+        result=self.call('yang 1 liter',self.price_variant,history=[{'role':'user','content':'Berapa harga Federal Oil Matic?'},{'role':'assistant','content':'Pilih ukuran.'}])
+        self.assertEqual(result['status'],'ready',result)
+        self.assertEqual(result['facts']['product_id'],'OLI-0001')
+    def test_variant_history_wrong_size(self):
+        result=self.call('yang 2 liter',lambda r:self.fail('unexpected facts request'),history=[{'role':'user','content':'Berapa harga Federal Oil Matic?'}])
+        self.assertNotEqual(result['status'],'ready',result)
+    def test_variant_history_branch_denied(self):
+        result=self.call('yang 1 liter',lambda r:self.fail('unexpected facts request'),history=[{'role':'user','content':'stok Federal Oil Matic di BR01'}])
+        self.assertEqual(result['status'],'rejected',result)
     def test_inactive_not_resolved(self):
         result=self.call('harga OLD-0001',lambda r:self.fail('unexpected request'))
         self.assertEqual(result['status'],'needs_clarification')

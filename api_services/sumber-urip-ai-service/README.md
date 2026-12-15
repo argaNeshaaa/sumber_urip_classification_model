@@ -25,3 +25,6 @@ Klarifikasi stateless; kirim ulang pesan asli + confirmed_product_id yang divali
 
 ## Notebook 7 release candidate
 Live Gemini melalui TestClient berhasil pada Notebook 6 (satu skenario). Deployment VPS dan FS aktual belum diverifikasi. Lihat DEPLOY_VPS.md untuk staging.
+
+## Product resolution — feature candidate
+Backend mode now supports normalized volume (liter/ml), partial and reordered token matching, and conservative fuzzy suggestions. Multiple variants require confirmation; use original message + confirmed_product_id or an explicit volume-only reply with history. No changes to API schema or source of facts. See root docs/07–10. Run full regression suite before deployment.

@@ -40,12 +40,13 @@ class Retriever:
         result=np.empty_like(scores)
         np.put_along_axis(result,ids,scores,axis=1)
         return result
-    def search(self, query, k=5, method=None, category=None, brand=None, candidate_ids=None):
+    def search(self, query, k=5, method=None, category=None, brand=None, candidate_ids=None,min_score=None):
         if not self.docs: return []
         method=method or 'lexical'
         scores=self.scores([query],method)[0]
         allowed=set(candidate_ids) if candidate_ids is not None else None
         ids=[i for i,d in enumerate(self.docs) if (allowed is None or d['product_id'] in allowed) and (category is None or d['category']==category) and (brand is None or d['brand']==brand)]
+        if min_score is not None: ids=[i for i in ids if float(scores[i])>=min_score]
         ids=sorted(ids,key=lambda i:(-float(scores[i]),self.docs[i]['product_id']))[:max(0,k)]
         return [{**self.docs[i],'score':float(scores[i]),'method':method} for i in ids]
 
@@ -149,7 +150,20 @@ class ContextBuilder:
             pid=confirmed_product_id
         elif p['status']=='resolved': pid=p['id']
         else:
-            candidates=[self.r.by_id[i] for i in p['candidate_ids']] if p['candidate_ids'] else self.r.search(message,k=5)
+            if p['candidate_ids']:
+                candidates=[self.r.by_id[i] for i in p['candidate_ids']]
+            elif self.r.resolver.matcher is not None:
+                # No arbitrary top-5 for unknown text. Low-confidence lexical matches
+                # remain suggestions and cannot authorize a fact lookup.
+                query=self.r.resolver.matcher.query(message,e)
+                from product_matching import tokens, STOP, GENERIC
+                terms=set(tokens(query))-STOP-GENERIC
+                candidates=self.r.search(' '.join(sorted(terms)),k=5,min_score=.25) if terms else []
+                if candidates:
+                    top=candidates[0]['score']
+                    candidates=[d for d in candidates if d['score']>=max(.25,top*.75)]
+            else:
+                candidates=self.r.search(message,k=5)
             return {**result,'reason':'product_'+p['status'],'candidates':[{k:d[k] for k in ('product_id','canonical_name','category','brand')} for d in candidates]}
         if b['status']=='ambiguous' and intent=='cek_stok': return {**result,'reason':'branch_ambiguous'}
         if c['status']=='ambiguous' and intent=='tanya_diskon': return {**result,'reason':'customer_ambiguous'}
