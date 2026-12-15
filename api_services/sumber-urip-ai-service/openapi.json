@@ -266,6 +266,27 @@
             },
             "maxItems": 8,
             "title": "History"
+          },
+          "allowed_customer_types": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "umum",
+                    "rekanan",
+                    "keluarga",
+                    "pemerintah"
+                  ]
+                },
+                "maxItems": 4
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allowed Customer Types"
           }
         },
         "additionalProperties": false,
@@ -504,6 +525,27 @@
             },
             "maxItems": 8,
             "title": "History"
+          },
+          "allowed_customer_types": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "umum",
+                    "rekanan",
+                    "keluarga",
+                    "pemerintah"
+                  ]
+                },
+                "maxItems": 4
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allowed Customer Types"
           }
         },
         "additionalProperties": false,
