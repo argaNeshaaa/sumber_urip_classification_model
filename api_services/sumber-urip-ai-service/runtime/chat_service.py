@@ -38,7 +38,7 @@ class ChatService:
     @property
     def r(self):
         return self.cache.get() if self.cache else self.local_retriever
-    def chat(self,message,branch_id=None,customer_type=None,confirmed_product_id=None,use_llm=True,allowed_branch_ids=None,history=None):
+    def chat(self,message,branch_id=None,customer_type=None,confirmed_product_id=None,use_llm=True,allowed_branch_ids=None,history=None,allowed_customer_types=None):
         base={'success':True,'intent':None,'confidence':None,'data_mode':self.provider.mode,'sources':[],'candidates':[],'generation':'deterministic','needs_clarification':False}
         def out(status,answer,**kw): return {**base,'status':status,'answer':answer,'needs_clarification':status=='needs_clarification',**kw}
         if not isinstance(message,str) or not message.strip() or len(message)>500: return out('invalid_input','Masukkan pertanyaan 1–500 karakter.',success=False)
@@ -46,7 +46,7 @@ class ChatService:
             r=self.r
         except Exception:
             return out('unavailable','Katalog produk belum dapat diakses.',success=False)
-        from retrieval_service import ContextBuilder
+        from retrieval_service import ContextBuilder, discount_rule_query
         builder=ContextBuilder(r,self.provider)
         q=r.normalize(message)
         if DENY.search(q): return out('rejected','Maaf, saya hanya membantu informasi operasional yang diizinkan.')
@@ -59,13 +59,14 @@ class ChatService:
         if not hits: return out('needs_clarification' if pred['intent']!='lainnya' else 'unsupported','Saya hanya memiliki data harga, stok, dan diskon. Mohon sebutkan informasi produk yang dibutuhkan.',routing='no_signal')
         intent=hits[0]; base.update(intent=intent,model_intent=pred['intent'],routing='rule_agrees' if intent==pred['intent'] else 'rule_override')
         from conversation_context import resolve_history_product as resolve_reference
+        policy=discount_rule_query(message,r) if intent=='tanya_diskon' and confirmed_product_id is None else None
         # Explicit follow-up stock/price/discount markers are still subject to the domain gate.
-        if pred['confidence']<self.threshold and intent!=pred['intent'] and not (history and re.search(r'\b(stoknya|harganya|diskonnya)\b',q) and resolve_reference(message,history,r.resolver)): return out('needs_clarification','Mohon pertegas apakah ingin mengetahui harga, stok, atau diskon.')
+        if pred['confidence']<self.threshold and intent!=pred['intent'] and policy is None and not (history and re.search(r'\b(stoknya|harganya|diskonnya)\b',q) and resolve_reference(message,history,r.resolver)): return out('needs_clarification','Mohon pertegas apakah ingin mengetahui harga, stok, atau diskon.')
         from conversation_context import resolve_history_product
         inferred_id=None
-        if confirmed_product_id is None:
+        if confirmed_product_id is None and policy is None:
             inferred_id=resolve_history_product(message,history,r.resolver)
-        try: ctx=builder.build(message,intent,branch_id=branch_id,customer_type=customer_type,confirmed_product_id=confirmed_product_id or inferred_id,allowed_branch_ids=allowed_branch_ids)
+        try: ctx=builder.build(message,intent,branch_id=branch_id,customer_type=customer_type,confirmed_product_id=confirmed_product_id or inferred_id,allowed_branch_ids=allowed_branch_ids,allowed_customer_types=allowed_customer_types)
         except Exception as exc:
             logging.getLogger('uvicorn.error').warning('retrieval_failed type=%s',type(exc).__name__)
             return out('unavailable','Data belum dapat diakses.',success=False)
@@ -75,7 +76,20 @@ class ChatService:
             return out(status,reasons.get(ctx.get('reason'),'Mohon sebutkan nama lengkap atau kode produk. Kandidat berikut hanya saran.'),reason=ctx.get('reason'))
         if status=='not_applicable': return out(status,'Stok fisik tidak berlaku untuk jasa servis.')
         if status!='ready': return out(status,'Informasi tidak tersedia atau aturan belum dapat dipastikan. Jangan gunakan sebagai dasar transaksi.',success=False,reason=ctx.get('reason'))
-        f=ctx['facts']; name=f['canonical_name']; notice=' Data simulasi, bukan informasi aktual UMKM.' if self.provider.mode=='mock' else ''
+        f=ctx['facts']
+        if f.get('query_type')=='discount_rules':
+            lines=['Aturan diskon'+(' (simulasi, belum dikonfirmasi pemilik)' if self.provider.mode=='mock' else '')+':']
+            for rule in f['by_customer_type']:
+                if rule['rule_status']=='inactive' or rule['mode']=='inactive':
+                    lines.append(f"{rule['customer_type']}: aturan nonaktif.")
+                else:
+                    lines.append(f"{rule['customer_type']}: mode {rule['mode']}, default {rule['default_pct_of_limit']:g}% dan maksimum {rule['max_pct_of_limit']:g}% dari batas diskon; status {rule['rule_status']}.")
+            for limit in f['limit_by_category']:
+                lines.append(f"{limit['category']}: batas standar {limit['batas_standar_min_pct']:g}–{limit['batas_standar_maks_pct']:g}%.")
+            lines.append('Persentase dari batas bukan potongan langsung dari harga jual. Untuk diskon efektif, sebutkan produk dan tipe pelanggan.')
+            # Deterministic rendering keeps policy percentages and provenance intact.
+            return out('ready','\n'.join(lines))
+        name=f['canonical_name']; notice=' Data simulasi, bukan informasi aktual UMKM.' if self.provider.mode=='mock' else ''
         if intent=='tanya_harga':
             price='Rp'+format(f['selling_price'],',').replace(',','.')
             allowed=[f'Harga daftar {name} adalah {price}.'+notice,f'{name} memiliki harga daftar {price}.'+notice]
