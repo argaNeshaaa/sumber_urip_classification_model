@@ -54,6 +54,40 @@ class Discount(Facts):
             raise ValueError('invalid discount estimates')
         return self
 
+class CustomerDiscountRule(Strict):
+    customer_type: Literal['umum','rekanan','keluarga','pemerintah']
+    mode: str = Field(min_length=1,max_length=40)
+    default_pct_of_limit: float = Field(ge=0,le=100)
+    max_pct_of_limit: float = Field(ge=0,le=100)
+    rule_status: str = Field(min_length=1,max_length=40)
+    # Free-text note is intentionally not exposed to the chatbot.
+    @model_validator(mode='after')
+    def ordered(self):
+        if self.default_pct_of_limit>self.max_pct_of_limit:
+            raise ValueError('invalid rule range')
+        return self
+
+class CategoryDiscountLimit(Strict):
+    category: str = Field(min_length=1,max_length=120)
+    batas_standar_min_pct: float = Field(ge=0,le=100)
+    batas_standar_maks_pct: float = Field(ge=0,le=100)
+    @model_validator(mode='after')
+    def ordered(self):
+        if self.batas_standar_min_pct>self.batas_standar_maks_pct:
+            raise ValueError('invalid category limit')
+        return self
+
+class DiscountRules(Strict):
+    by_customer_type: list[CustomerDiscountRule] = Field(max_length=4)
+    limit_by_category: list[CategoryDiscountLimit] = Field(max_length=100)
+    @model_validator(mode='after')
+    def unique_keys(self):
+        if len({r.customer_type for r in self.by_customer_type})!=len(self.by_customer_type):
+            raise ValueError('duplicate customer rules')
+        if len({r.category.strip().casefold() for r in self.limit_by_category})!=len(self.limit_by_category):
+            raise ValueError('duplicate category limits')
+        return self
+
 class CatalogProduct(Facts):
     category_name: str
     subcategory: str | None = None
@@ -98,6 +132,9 @@ class BackendAPIProvider:
         f=self._get('discount',Discount,product_id=pid,customer_type=customer)
         f.pop('product_id'); f.pop('customer_type')
         return {**f,'source':'backend_discount_api'}
+    def discount_rules(self):
+        f=self._get('discount-rules',DiscountRules)
+        return {**f,'source':'backend_discount_rules_api'}
     def catalog(self,updated_since=None):
         params={'updated_since':updated_since} if updated_since is not None else {}
         r=self.client.get('catalog',params=params)
