@@ -49,6 +49,37 @@ class Retriever:
         ids=sorted(ids,key=lambda i:(-float(scores[i]),self.docs[i]['product_id']))[:max(0,k)]
         return [{**self.docs[i],'score':float(scores[i]),'method':method} for i in ids]
 
+CUSTOMER_TYPES={'umum','rekanan','keluarga','pemerintah'}
+
+def discount_rule_query(message,retriever):
+    """Conservative, explicit policy routing; unknown product text is not a policy query."""
+    q=retriever.normalize(message)
+    entities=retriever.resolver.extract(message)
+    customer=entities['customer_type']
+    categories=[]
+    remaining=q
+    for category in sorted({d['category'] for d in retriever.docs},key=lambda s:(-len(s),s)):
+        pattern=r'(?<!\w)'+re.escape(retriever.normalize(category))+r'(?!\w)'
+        if re.search(pattern,remaining):
+            categories.append(category)
+            remaining=re.sub(pattern,' ',remaining)
+    for match in customer['matches']:
+        remaining=re.sub(r'(?<!\w)'+re.escape(match['alias'])+r'(?!\w)',' ',remaining)
+    policy=bool(re.search(r'\b(?:aturan|kebijakan|sistem|ketentuan|kategori|batas|standar|perbedaan|bandingkan|perbandingan)\b',q))
+    if categories and not policy:
+        return None
+    if entities['product']['status']=='resolved' and not categories:
+        return None
+    # Only policy vocabulary can remain after recognized categories and customer aliases.
+    remaining=re.sub(r'[?!.,:;()]',' ',remaining)
+    remaining=re.sub(r'\b(?:diskon|diskonnya|potongan|potongannya|promo|nego|negosiasi|harga|khusus|spesial|mitra|aturan|kebijakan|sistem|ketentuan|kategori|batas|standar|perbedaan|bandingkan|perbandingan|maksimal|maksimum|minimal|minimum|default|otomatis|aktif|nonaktif|berapa|bagaimana|gimana|apa|apakah|saja|semua|seluruh|jelaskan|sebutkan|tampilkan|lihat|cek|ada|yang|untuk|bagi|pelanggan|tipe|jenis|dan|atau|dengan|antara|dari|di|pada|sumber|urip|kios|mendapatkan|dapat|mendapat|berlaku|besar|persen|persentase|per|produk)\b',' ',remaining)
+    if remaining.strip() or not (policy or customer['candidate_ids'] or q in ('diskon','promo','potongan')):
+        return None
+    # Avoid turning a product follow-up into a general policy request.
+    if not policy and re.search(r'\b(?:diskonnya|harganya|produknya|tersebut|tadi|kalau|kalo)\b',q):
+        return None
+    return {'categories':categories,'customers':customer['candidate_ids']}
+
 class MockProvider:
     # Demo only. Ganti dengan provider API FS yang berotorisasi, tanpa fallback CSV.
     mode='mock'
@@ -66,6 +97,15 @@ class MockProvider:
         if (pid,bid) not in self.inventory.index: return {'status':'unavailable','source':'mock_inventory.csv'}
         r=self.inventory.loc[(pid,bid)]
         return {'status':'available_data','stock_qty':int(r.stock_qty),'as_of_date':str(r.as_of_date),'source':'mock_inventory.csv'}
+    def discount_rules(self):
+        rules=[{'customer_type':str(k),'mode':str(r.mode_diskon),
+                'default_pct_of_limit':float(r.default_pct_dari_batas),
+                'max_pct_of_limit':float(r.maks_pct_dari_batas),
+                'rule_status':str(r.status_aturan)} for k,r in self.rules.iterrows()]
+        limits=[{'category':str(k),'batas_standar_min_pct':float(r.batas_standar_min_pct),
+                 'batas_standar_maks_pct':float(r.batas_standar_maks_pct)} for k,r in self.limits.iterrows()]
+        return {'by_customer_type':rules,'limit_by_category':limits,
+                'source':'mock_discount_rules.csv + mock_discount_limits.csv'}
     def discount(self,pid,customer):
         p=self.products.loc[pid]; r=self.rules.loc[customer]; lim=self.limits.loc[p.category]
         cap=float(p.discount_percentage)
@@ -75,12 +115,33 @@ class MockProvider:
 
 class ContextBuilder:
     def __init__(self,retriever,provider): self.r=retriever; self.p=provider
-    def build(self, message, intent, branch_id=None, customer_type=None, confirmed_product_id=None,allowed_branch_ids=None):
+    def build(self, message, intent, branch_id=None, customer_type=None, confirmed_product_id=None,allowed_branch_ids=None,allowed_customer_types=None):
         # Intent dan domain gate disediakan Notebook 5; lainnya tidak diteruskan otomatis.
         result={'intent':intent,'data_mode':self.p.mode,'status':'needs_clarification','facts':{},'sources':[]}
         if intent not in {'tanya_harga','tanya_diskon','cek_stok'}:
             return {**result,'status':'requires_domain_check'}
         e=self.r.resolver.extract(message); p=e['product']; b=e['branch']; c=e['customer_type']
+        scope=set(allowed_customer_types if allowed_customer_types is not None else ([customer_type] if customer_type else []))
+        if not scope<=CUSTOMER_TYPES:
+            return {**result,'reason':'customer_scope_conflict'}
+        if self.p.mode=='mock':
+            scope=CUSTOMER_TYPES
+        policy=discount_rule_query(message,self.r) if intent=='tanya_diskon' and confirmed_product_id is None else None
+        if policy is not None:
+            requested=set(policy['customers'])
+            if requested and not requested<=scope:
+                return {**result,'reason':'customer_scope_conflict'}
+            if not requested and not policy['categories'] and not scope:
+                return {**result,'reason':'customer_required'}
+            payload=self.p.discount_rules()
+            selected=requested or (scope if not policy['categories'] else set())
+            rules=[r for r in payload['by_customer_type'] if r['customer_type'] in selected]
+            categories={self.r.normalize(x) for x in policy['categories']}
+            limits=[r for r in payload['limit_by_category'] if self.r.normalize(r['category']) in categories or (not categories and not requested)]
+            if (selected and {r['customer_type'] for r in rules}!=selected) or (categories and {self.r.normalize(r['category']) for r in limits}!=categories) or not (rules or limits):
+                return {**result,'status':'unavailable','reason':'discount_rules_missing'}
+            facts={'query_type':'discount_rules','by_customer_type':rules,'limit_by_category':limits}
+            return {**result,'status':'ready','facts':facts,'sources':[payload['source']]}
         if confirmed_product_id is not None:
             if confirmed_product_id not in self.r.by_id: return {**result,'reason':'invalid_product_id'}
             # Nilai ini harus berasal dari pilihan pengguna tervalidasi, bukan ranking LLM.
@@ -94,9 +155,9 @@ class ContextBuilder:
         if c['status']=='ambiguous' and intent=='tanya_diskon': return {**result,'reason':'customer_ambiguous'}
         bid=b['id'] or branch_id; ct=c['id'] or customer_type
         if self.p.mode=='backend' and intent=='tanya_diskon':
-            if customer_type is None or (c['id'] and c['id']!=customer_type):
+            if ct is None or ct not in scope:
                 return {**result,'reason':'customer_scope_conflict'}
-            ct=customer_type
+            # Explicit message category may override transaction context only with server scope.
         if intent=='cek_stok' and bid not in {'BR01','BR02','BR03'}: return {**result,'reason':'branch_required'}
         if intent=='tanya_diskon' and ct not in {'umum','rekanan','keluarga','pemerintah'}: return {**result,'reason':'customer_required'}
         d=self.r.by_id[pid]
