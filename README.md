@@ -12,8 +12,6 @@ Repository ini mendokumentasikan pengembangan AI chatbot berbahasa Indonesia unt
 
 Pengguna dapat menanyakan harga jual produk, ketersediaan stok per cabang, dan diskon berdasarkan kategori pelanggan menggunakan bahasa natural. Sistem menggabungkan Machine Learning, entity resolution, information retrieval, rule-based guardrails, dan Generative AI untuk memberikan jawaban berbasis fakta yang tersedia.
 
-Selain chatbot, proyek ini mengembangkan **Customer Service Sentiment Classifier** untuk mengklasifikasikan ulasan berbahasa Indonesia menjadi sentimen positif atau negatif. Model tambahan ini mendukung rencana analisis kepuasan pelanggan dan evaluasi kualitas pelayanan, terpisah dari intent routing chatbot. Baseline telah dilatih dan dievaluasi pada dataset sintetis; belum disajikan melalui FastAPI atau dashboard FS.
-
 **Status:** pipeline AI dan tujuh notebook telah dikembangkan dan dievaluasi. AI service v0.7.0 telah dilaporkan berjalan pada VPS Instabox untuk staging. Data yang digunakan masih berupa **data simulasi (mock)**, bukan data operasional aktual. Integrasi backend Full-Stack (FS) masih dalam tahap persiapan.
 
 ### Panduan reviewer
@@ -26,7 +24,6 @@ Selain chatbot, proyek ini mengembangkan **Customer Service Sentiment Classifier
 | Meninjau source code aplikasi | [AI service](api_services/sumber-urip-ai-service/) |
 | Memahami kontrak integrasi API | [API_CONTRACT.md](api_services/sumber-urip-ai-service/API_CONTRACT.md) |
 | Menjalankan aplikasi | Bagian 6 README ini |
-| Memeriksa model sentimen tambahan | [Dataset](api_services/sumber-urip-ai-service/feedback.csv), [training script](api_services/sumber-urip-ai-service/experiments/train_sentiment.py), [model](api_services/sumber-urip-ai-service/sentiment_artifacts/sentiment.joblib), [metrics](api_services/sumber-urip-ai-service/sentiment_artifacts/metrics.json) |
 
 ## 2. Scope & Features
 
@@ -46,15 +43,6 @@ Label `lainnya` bukan satu-satunya mekanisme keamanan; pemeriksaan domain dan in
 | BR03 | Paye |
 
 Fitur tambahan: klarifikasi produk ambigu, ekstraksi entitas produk/cabang/tipe pelanggan, pemeriksaan scope cabang, validasi respons LLM, serta deterministic fallback ketika LLM tidak tersedia atau responsnya tidak valid. Chatbot bersifat read-only dan tidak menjalankan transaksi atau mengubah stok.
-
-### Model tambahan: Customer Service Sentiment Classification
-
-| Label | Fungsi | Contoh ilustratif |
-|---|---|---|
-| `positive` | Mengidentifikasi kepuasan terhadap pelayanan | Petugasnya ramah dan membantu. |
-| `negative` | Mengidentifikasi ketidakpuasan terhadap pelayanan | Keluhan saya tidak ditanggapi. |
-
-Model ini merupakan classifier biner independen, bukan tambahan label intent chatbot. Status: trained & evaluated (baseline offline); endpoint dan dashboard masih direncanakan.
 
 ## 3. System Architecture
 
@@ -94,7 +82,6 @@ LLM tidak menjadi sumber kebenaran harga, stok, maupun diskon. Informasi numerik
 |---|---|
 | Data & ML | Python, Pandas, NumPy, scikit-learn, Joblib |
 | Intent classification | Word + Character TF-IDF, Logistic Regression, Linear SVM (pembanding) |
-| Customer service sentiment | Word TF-IDF (unigram + bigram), Logistic Regression, balanced class weighting |
 | Entity extraction | Dictionary-based matching, alias mapping, fuzzy suggestions |
 | Information retrieval | TF-IDF lexical retrieval; multilingual MiniLM + FAISS sebagai eksperimen dense retrieval |
 | Generative AI | Google Gemini API, structured facts, response validation, deterministic fallback |
@@ -216,48 +203,6 @@ Latency offline diukur menggunakan FastAPI TestClient, tanpa jaringan publik, ba
 
 Hasil lengkap tersedia dalam [notebook07_outputs.zip](notebook07_outputs.zip), termasuk `challenge_results.csv`, `challenge_errors.csv`, `intent_comparison.csv`, `regression_tests.txt`, `latency.json`, `live_reliability.json`, dan `metadata.json`.
 
-### 5.6 Customer Service Sentiment Classification — baseline v1
-
-Dataset [feedback.csv](api_services/sumber-urip-ai-service/feedback.csv) berisi ulasan berbahasa Indonesia yang dihasilkan secara sintetis oleh LLM, bukan ulasan pelanggan aktual. Audit struktur dataset:
-
-| Parameter | Hasil |
-|---|---:|
-| Total ulasan | 2.000 |
-| Positive | 975 (48,75%) |
-| Negative | 1.025 (51,25%) |
-| Group ID unik | 245 |
-| Duplikasi teks setelah normalisasi | 0 |
-| Baris dengan struktur CSV tidak valid | 0 |
-| Training | 1.500 |
-| Testing | 500 |
-
-Seluruh baris memiliki source `synthetic_llm`. Kolom aspect menggunakan dua penamaan untuk domain yang sama: `pelayanan` (100) dan `pelayanan pelanggan` (1.900). Dataset mencakup satu aspek bisnis saja. Distribusi label relatif seimbang (rasio 1,05:1); tidak digunakan resampling.
-
-**Metode:** normalisasi lowercase dan whitespace, pemeriksaan konflik label serta deduplikasi, stratified random split 75:25 (seed 42), Word TF-IDF n-gram (1,2) dengan sublinear TF, Logistic Regression dengan class_weight=balanced dan max_iter=1000. Group ID belum dipakai dalam splitting. Training dilakukan melalui [train_sentiment.py](api_services/sumber-urip-ai-service/experiments/train_sentiment.py).
-
-| Metrik | Hasil test |
-|---|---:|
-| Accuracy | 81,80% |
-| Macro Precision | 81,81% |
-| Macro Recall | 81,82% |
-| Macro F1 | 81,80% |
-
-| Label | Precision | Recall | F1 | Support |
-|---|---:|---:|---:|---:|
-| Negative | 83,13% | 80,86% | 81,98% | 256 |
-| Positive | 80,48% | 82,79% | 81,62% | 244 |
-
-Confusion matrix (baris = aktual, kolom = prediksi):
-
-| Aktual / Prediksi | Negative | Positive |
-|---|---:|---:|
-| Negative | 207 | 49 |
-| Positive | 42 | 202 |
-
-Sebanyak 409 dari 500 prediksi benar. Sebanyak 49 ulasan negatif diprediksi positif; kesalahan ini penting karena keluhan dapat terlewat. Seluruh angka berasal dari [metrics.json](api_services/sumber-urip-ai-service/sentiment_artifacts/metrics.json). Artefak [sentiment.joblib](api_services/sumber-urip-ai-service/sentiment_artifacts/sentiment.joblib) tersedia.
-
-Hasil ini adalah baseline pada data sintetis dengan random holdout, bukan bukti generalisasi terhadap pelanggan nyata. Risiko overlap skenario/near-duplicate antarsplit belum dieliminasi. Validasi semantik group_id, grouped evaluation, independent challenge set dan model comparison masih diperlukan. Model belum terintegrasi dengan chatbot, API atau dashboard.
-
 ## 6. Getting Started — Standalone AI Service
 
 ### Prerequisites
@@ -347,31 +292,6 @@ python -m unittest discover -s tests -v
 ```
 
 Pada Windows, gunakan `python -m venv .venv` dan `.venv\Scripts\Activate.ps1`. Pengujian menggunakan mock dan backend simulasi, tanpa kebutuhan Gemini API key. Gunakan artefak model terpercaya saja; Joblib tidak aman untuk memuat file dari sumber tak dikenal.
-
-### 6.5 Sentiment model training & inference (offline)
-
-Jalankan dari folder `api_services/sumber-urip-ai-service` pada branch yang memuat artefak sentiment, dengan virtual environment dan requirements dari bagian 6.4. Tidak memerlukan Gemini API key. Untuk mereproduksi training tanpa menimpa baseline yang sudah tersimpan:
-
-```bash
-python experiments/train_sentiment.py feedback.csv --output sentiment_reproduction
-```
-
-Skrip menghasilkan sentiment.joblib dan metrics.json di folder output tersebut. Untuk mencoba baseline yang sudah ada, gunakan hanya artefak Joblib tepercaya:
-
-```python
-import joblib
-
-model = joblib.load("sentiment_artifacts/sentiment.joblib")
-reviews = [
-    "Pelayanannya ramah dan sangat membantu.",
-    "Pegawainya tidak mau mendengarkan keluhan saya."
-]
-reviews = [" ".join(review.lower().split()) for review in reviews]
-for review, prediction in zip(reviews, model.predict(reviews)):
-    print(f"{review} -> {prediction}")
-```
-
-Prediksi dihasilkan saat kode dijalankan; contoh ini bukan hasil pengujian tambahan. Model biner tidak memiliki kelas neutral. Endpoint /predict-sentiment belum tersedia.
 
 ## 7. API Documentation
 
@@ -474,13 +394,8 @@ sumber_urip_classification_model/
 │       ├── smoke_test.py
 │       ├── verify_fs.py
 │       ├── FS_ACCEPTANCE.md
-│       ├── feedback.csv          # Dataset sentimen sintetis
-│       ├── sentiment_artifacts/
-│       │   ├── sentiment.joblib
-│       │   └── metrics.json
 │       ├── experiments/
 │       │   ├── README.md
-│       │   ├── train_sentiment.py
 │       │   ├── dense_rag.py
 │       │   ├── telegram_demo.py
 │       │   └── local_llm.py
@@ -504,14 +419,11 @@ sumber_urip_classification_model/
 - Challenge set disusun manual dan bukan blind test dari kasir nyata.
 - Latency jaringan publik, concurrent load, dan reliability jangka panjang belum dievaluasi secara menyeluruh.
 - Kontrak API backend FS, sinkronisasi product ID, dan end-to-end testing dengan website belum selesai.
-- Dataset sentimen hanya mencakup pelayanan pelanggan dan seluruhnya sintetis; validasi label independen, standardisasi aspect, audit kemiripan semantik, grouped split, model comparison, hyperparameter tuning dan challenge test masih diperlukan.
-- Model sentimen belum disajikan melalui FastAPI atau dashboard FS; skor baseline tidak membuktikan performa terhadap ulasan pelanggan nyata.
 
 Prioritas selanjutnya adalah runtime refinement, penambahan fresh challenge set, integrasi sumber data aktual, pengujian otorisasi dan end-to-end, serta dokumentasi final. Release ini ditujukan untuk **staging, bukan production**.
 
 ## 11. Data and technology references
 
-- Dataset sentimen: [feedback.csv](api_services/sumber-urip-ai-service/feedback.csv), 2.000 ulasan sintetis yang dihasilkan LLM; terpisah dari handoff DS untuk intent dan knowledge base.
 - Dataset: handoff sintetis internal tim DS A26-CS188; bukan data pelanggan aktual. Nama file, checksum dan audit tersedia di [Notebook 01 audit](data/processed/notebook01/audit_report.json). Mock catalog, inventory dan diskon berasal dari handoff tersebut.
 - [Python](https://docs.python.org/3/), [Pandas](https://pandas.pydata.org/docs/), [NumPy](https://numpy.org/doc/), [scikit-learn](https://scikit-learn.org/stable/), [Joblib](https://joblib.readthedocs.io/).
 - [Sentence Transformers](https://www.sbert.net/), [multilingual MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2), [FAISS](https://github.com/facebookresearch/faiss) — eksperimen dense retrieval.
@@ -523,9 +435,8 @@ Prioritas selanjutnya adalah runtime refinement, penambahan fresh challenge set,
 ## Reviewer checklist follow-up (development branch)
 
 - [FS acceptance procedure](api_services/sumber-urip-ai-service/FS_ACCEPTANCE.md) and [live verification script](api_services/sumber-urip-ai-service/verify_fs.py): pending approved staging credentials, actual run, and team sign-off.
-- [Optional experiments](api_services/sumber-urip-ai-service/experiments/README.md): dense MiniLM/FAISS demo, restricted Telegram mock adapter, supervised sentiment training pipeline, and local Ollama generation prototype.
-- Side Quest model tambahan: [dataset](api_services/sumber-urip-ai-service/feedback.csv), [training code](api_services/sumber-urip-ai-service/experiments/train_sentiment.py), [model artifact](api_services/sumber-urip-ai-service/sentiment_artifacts/sentiment.joblib) dan [evaluation metrics](api_services/sumber-urip-ai-service/sentiment_artifacts/metrics.json). Baseline training selesai; lihat bagian 5.6 dan 6.5 untuk bukti dan reproduksi.
-- Dense RAG demo, live FS verification, Telegram delivery dan local LLM deployment masih membutuhkan verifikasi. Sentiment serving dan grouped evaluation belum dilakukan. Existing lexical runtime is unchanged.
+- [Optional experiments](api_services/sumber-urip-ai-service/experiments/README.md): dense MiniLM/FAISS demo, restricted Telegram mock adapter, and local Ollama generation prototype.
+- Dense RAG demo, live FS verification, Telegram delivery dan local LLM deployment masih membutuhkan verifikasi. Existing lexical runtime is unchanged.
 
 ## 12. Contributors
 
