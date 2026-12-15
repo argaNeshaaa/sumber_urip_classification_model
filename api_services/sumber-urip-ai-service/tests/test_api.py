@@ -32,6 +32,12 @@ class MockTests(unittest.TestCase):
     def test_active_branch_deny(self): self.assertEqual(self.post('/chat',body('stok OLI-0001',branch_id='BR01')).status_code,403)
     def test_ambiguous_branches_deny(self): self.assertEqual(self.post('/chat',body('stok OLI-0001 di paye dan padang kerta')).status_code,403)
     def test_discount(self): self.assertEqual(self.post('/chat',body('diskon OLI-0001 untuk rekanan')).json()['status'],'ready')
+    def test_mock_discount_rules(self):
+        result=self.post('/chat',body('Apa saja aturan diskon di Sumber Urip?')).json()
+        self.assertEqual(result['status'],'ready',result)
+        self.assertEqual(result['facts']['query_type'],'discount_rules')
+        self.assertEqual(len(result['facts']['by_customer_type']),4)
+        self.assertIn('simulasi',result['answer'])
     def test_ambiguity(self): self.assertEqual(self.post('/chat',body('harga oli matic 0.8 l')).json()['status'],'needs_clarification')
     def test_confirm(self): self.assertEqual(self.post('/chat',body('harga oli matic 0.8 l',confirmed_product_id='OLI-0001')).json()['facts']['product_id'],'OLI-0001')
     def test_conflict(self): self.assertEqual(self.post('/chat',body('harga OLI-0001',confirmed_product_id='OLI-0005')).json()['status'],'needs_clarification')
@@ -78,6 +84,60 @@ class BackendTests(unittest.TestCase):
     def test_customer_scope(self):
         result=self.call('diskon OLI-0001 untuk rekanan',lambda r:self.fail('unexpected request'),customer_type='umum')
         self.assertEqual(result['reason'],'customer_scope_conflict')
+    def rule_response(self,r):
+        self.assertEqual(r.url.path,'/api/v1/internal/ai/discount-rules')
+        self.assertEqual(r.headers['X-API-Key'],'test-fs-key')
+        self.assertFalse(r.url.query)
+        return httpx.Response(200,json={
+            'by_customer_type':[
+                {'customer_type':'umum','mode':'negosiasi','default_pct_of_limit':0,'max_pct_of_limit':100,'rule_status':'active'},
+                {'customer_type':'rekanan','mode':'otomatis','default_pct_of_limit':10,'max_pct_of_limit':15,'rule_status':'active','note':'private note'},
+                {'customer_type':'keluarga','mode':'inactive','default_pct_of_limit':0,'max_pct_of_limit':0,'rule_status':'inactive'},
+                {'customer_type':'pemerintah','mode':'negosiasi','default_pct_of_limit':75,'max_pct_of_limit':100,'rule_status':'active'}],
+            'limit_by_category':[{'category':'Oli','batas_standar_min_pct':0,'batas_standar_maks_pct':15,'sumber_aturan':'admin_panel'}]})
+    def test_general_discount_rules(self):
+        result=self.call('Apa saja aturan diskon di Sumber Urip?',self.rule_response,customer_type='umum',allowed_customer_types=['umum','rekanan','keluarga','pemerintah'])
+        self.assertEqual(result['status'],'ready',result)
+        self.assertEqual(result['facts']['query_type'],'discount_rules')
+        self.assertEqual(result['sources'],['backend_discount_rules_api'])
+        self.assertEqual(len(result['facts']['by_customer_type']),4)
+        self.assertNotIn('private note',str(result))
+        self.assertIn('dari batas diskon',result['answer'])
+        self.assertIn('keluarga: aturan nonaktif',result['answer'])
+    def test_general_rules_default_scope(self):
+        result=self.call('Apa saja aturan diskon?',self.rule_response,customer_type='umum')
+        self.assertEqual(result['status'],'ready',result)
+        self.assertEqual([x['customer_type'] for x in result['facts']['by_customer_type']],['umum'])
+    def test_category_rules(self):
+        result=self.call('Berapa batas maksimal diskon kategori oli?',self.rule_response)
+        self.assertEqual(result['status'],'ready',result)
+        self.assertEqual(result['facts']['limit_by_category'][0]['batas_standar_maks_pct'],15)
+        self.assertEqual(result['facts']['by_customer_type'],[])
+    def test_compare_authorized_customer_rules(self):
+        result=self.call('Apa perbedaan diskon keluarga dan pemerintah?',self.rule_response,customer_type='pemerintah',allowed_customer_types=['keluarga','pemerintah'])
+        self.assertEqual(result['status'],'ready',result)
+        self.assertEqual({x['customer_type'] for x in result['facts']['by_customer_type']},{'keluarga','pemerintah'})
+    def test_rules_scope_denied(self):
+        result=self.call('Bagaimana aturan diskon keluarga?',lambda r:self.fail('unexpected request'),customer_type='umum')
+        self.assertEqual(result['reason'],'customer_scope_conflict')
+    def test_cross_customer_product_authorized(self):
+        def handler(r):
+            self.assertEqual(r.url.path,'/api/v1/internal/ai/discount')
+            self.assertEqual(r.url.params['customer_type'],'keluarga')
+            return httpx.Response(200,json={'product_id':'OLI-0001','product_name':'Federal Oil Matic 1 L','customer_type':'keluarga','mode':'otomatis','default_discount_pct':10,'maximum_discount_pct':15,'selling_price':52500,'estimated_price_after_default_discount':47250,'estimated_price_after_max_discount':44625,'currency':'IDR'})
+        result=self.call('diskon OLI-0001 untuk keluarga',handler,customer_type='pemerintah',allowed_customer_types=['keluarga','pemerintah'])
+        self.assertEqual(result['status'],'ready',result)
+        self.assertEqual(result['facts']['customer_type'],'keluarga')
+    def test_rules_unavailable_no_mock_fallback(self):
+        result=self.call('Apa saja aturan diskon?',lambda r:httpx.Response(503),customer_type='umum')
+        self.assertEqual(result['status'],'unavailable')
+        self.assertEqual(result['facts'],{})
+    def test_rules_invalid_range(self):
+        result=self.call('Apa saja aturan diskon?',lambda r:httpx.Response(200,json={'by_customer_type':[{'customer_type':'umum','mode':'negosiasi','default_pct_of_limit':80,'max_pct_of_limit':20,'rule_status':'active'}],'limit_by_category':[]}),customer_type='umum')
+        self.assertEqual(result['status'],'unavailable')
+    def test_policy_unknown_product_not_general(self):
+        result=self.call('aturan diskon produk ABC-9999',lambda r:self.fail('unexpected request'),customer_type='umum')
+        self.assertEqual(result['status'],'needs_clarification')
     def test_no_csv_fallback(self):
         result=self.call('harga OLI-0001',lambda r:httpx.Response(503))
         self.assertEqual(result['status'],'unavailable')
