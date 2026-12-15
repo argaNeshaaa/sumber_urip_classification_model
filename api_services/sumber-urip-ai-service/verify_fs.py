@@ -37,6 +37,17 @@ def main():
                 for field in fields:
                     assert result["facts"][field]==expected[field],f"{intent}: {field} mismatch"
                 print(f"PASS {intent}")
+            rules=provider.discount_rules()
+            expected=[r for r in rules["by_customer_type"] if r["customer_type"]==customer]
+            assert len(expected)==1,"Missing customer rule"
+            response=client.post("chat",headers=headers,json={"message":f"aturan diskon {customer}","branch_id":bid,"allowed_branch_ids":[bid],"customer_type":customer})
+            response.raise_for_status()
+            result=response.json()
+            assert result["status"]=="ready" and result["intent"]=="tanya_diskon" and result["data_mode"]=="backend"
+            assert result["facts"]["query_type"]=="discount_rules"
+            assert result["facts"]["by_customer_type"]==expected
+            assert result["sources"]==["backend_discount_rules_api"]
+            print("PASS discount rules")
             body={"message":f"stok {pid}","branch_id":bid,"allowed_branch_ids":[bid]}
             assert client.post("chat",json=body).status_code==401
             other=next(b for b in ("BR01","BR02","BR03") if b!=bid)
