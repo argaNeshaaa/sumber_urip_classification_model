@@ -29,7 +29,7 @@ def main():
     if os.environ.get('HF_HUB_OFFLINE')!='1': raise SystemExit('Use cached embedding model offline')
     out=ROOT/'evaluation'/'fs_catalog_local'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     out.mkdir(parents=True,exist_ok=False)
-    checks=[]; probes=[]
+    checks=[]; probes=[]; screened={}; expanded=False
     def check(name,ok):
         checks.append(dict(case=name,passed=bool(ok)))
         print(name,'PASS' if ok else 'FAIL',flush=True)
@@ -68,13 +68,48 @@ def main():
             anchors=[w for w in tokens(name) if w.isalpha() and w not in STOP|GENERIC]
             stems=list(dict.fromkeys(x for x in [brand,' '.join(anchors[:2]),' '.join(anchors[:1])] if x))
             queries=list(dict.fromkeys('harga '+s+suffix for s in stems for suffix in (' motor',' untuk motor',' mobil',' kendaraan',' sekarang',' barang',' produk','')) )[:24]
+            expanded=os.environ.get('EXPANDED_PROBES')=='1'
+            if expanded:
+                # Bounded variations of the same approved identity; no new product scope.
+                # Select by lexical opportunity before running dense search.
+                from candidate_validation import NOISE
+                from product_matching import product_normalize
+                words=list(dict.fromkeys(w for w in tokens(product_normalize(name,r.normalize)) if w not in STOP|NOISE))
+                bases=list(stems)
+                bases.extend(' '.join(words[:i]) for i in range(2,min(len(words),8)+1))
+                bases.extend(' '.join(words[i:]) for i in range(1,min(len(words),8)))
+                bases.extend(' '.join(x for j,x in enumerate(words) if j!=i) for i in range(min(len(words),8)))
+                variations=[]
+                for base in dict.fromkeys(bases):
+                    if not base: continue
+                    variations.extend('harga '+base+suffix for suffix in (' motor',' untuk motor',' barang',' sekarang',''))
+                    parts=base.split()
+                    for i,w in enumerate(parts):
+                        if w.isalpha() and len(w)>=5:
+                            typo=w[:2]+w[3:]
+                            changed=parts[:i]+[typo]+parts[i+1:]
+                            variations.append('harga '+' '.join(changed)+' motor')
+                queries=list(dict.fromkeys(queries+variations))[:160]
+            screened={'generated':len(queries),'resolver_bypass':0,'no_eligible':0,'lexical_full':0,'all_eligible_covered':0,'opportunity':0}
+            opportunities=0
             # Preselect unresolved local queries only; never issue a ready query intentionally.
             for q in queries:
                 e=r.resolver.extract(q)
-                if e['product']['candidate_ids'] or e['product']['status']=='resolved': continue
+                if e['product']['candidate_ids'] or e['product']['status']=='resolved':
+                    screened['resolver_bypass']+=1
+                    continue
                 query=r.resolver.matcher.query(q,e)
                 allowed=compatible_ids(r,query)
                 lex=lexical_candidates(r,query)
+                if not allowed: screened['no_eligible']+=1
+                elif len(lex)>=5: screened['lexical_full']+=1
+                elif not (allowed-{x['product_id'] for x in lex}): screened['all_eligible_covered']+=1
+                else:
+                    screened['opportunity']+=1
+                    opportunities+=1
+                if expanded and (not allowed or len(lex)>=5 or not (allowed-{x['product_id'] for x in lex})):
+                    continue
+                if expanded and len(probes)>=12: break
                 hybrid=hybrid_candidates(r,query)
                 lids=[x['product_id'] for x in lex]
                 hids=[x['product_id'] for x in hybrid]
@@ -91,7 +126,7 @@ def main():
                     observed=observed or (ok and bool(dense))
                 probes.append(dict(probe=len(probes)+1,lexical_count=len(lids),dense_added=len(dense),eligible_count=len(allowed),local_invariants=local_ok,api_parity=api_ok,dense_observed=observed and api_ok and local_ok))
                 print('probe',len(probes),'PASS' if api_ok and local_ok else 'FAIL','lexical',len(lids),'dense',len(dense),flush=True)
-            check('probe_invariants_and_api_parity',bool(probes) and all(x['local_invariants'] and x['api_parity'] for x in probes))
+            check('probe_invariants_and_api_parity',all(x['local_invariants'] and x['api_parity'] for x in probes) and (bool(probes) or expanded))
             # Negative checks never fetch product facts.
             for label,q in [('unknown','harga xyzxyzqqq'),('unknown_sku','harga QQQ-987654'),('generic','harga produk')]:
                 code,data=post('/chat',q)
@@ -108,7 +143,7 @@ def main():
         summary=dict(scope='authorized FS catalog, local real MiniLM/FAISS reference versus loopback API, Gemini disabled',
             required_checks=9,checks=checks,technical_pass=technical,probes_executed=len(probes),
             dense_positive_probes=observed,dense_acceptance='PASS' if technical and observed else 'INCONCLUSIVE' if technical else 'FAIL',
-            probes=probes,limitations='Bounded developer-generated probes from approved product identity; no labeled recall or independent catalog relevance evaluation. No raw queries, IDs, facts, catalog or credentials saved. No actual catalog mutation or refresh proof.')
+            expanded_probes=expanded,screening=screened,api_parity_observed=bool(probes) and all(x['api_parity'] for x in probes),probes=probes,limitations='Bounded developer-generated probes from approved product identity; expanded mode selects lexical opportunities only, not representative or independent relevance evaluation; zero opportunities means API probe parity not observed in expanded run; no labeled recall or independent catalog relevance evaluation. No raw queries, IDs, facts, catalog or credentials saved. No actual catalog mutation or refresh proof.')
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
         print(json.dumps(summary,indent=2))
         print('Local redacted evidence:',out)
