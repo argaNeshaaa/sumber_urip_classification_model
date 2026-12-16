@@ -6,7 +6,7 @@ import joblib
 from scipy.sparse import load_npz
 
 class Retriever:
-    def __init__(self, path, catalog=None, dense_encoder=None):
+    def __init__(self, path, catalog=None, dense_encoder=None, hybrid=False):
         self.path=Path(path)
         self.config=json.loads((self.path/'config.json').read_text())
         sys.path.insert(0,str(self.path/'resolver'))
@@ -29,6 +29,9 @@ class Retriever:
             encoder=dense_encoder if dense_encoder is not None else DenseEncoder(self.config['embedding_model'])
             self.dense_engine=DenseIndex(self.docs,self.normalize,encoder)
         self.dense=self.dense_engine is not None
+        self.hybrid=hybrid
+        if hybrid and not self.dense:
+            raise ValueError('Hybrid requires a dense index')
     def scores(self, queries, method):
         if method=='lexical':
             q=[self.normalize(t) for t in queries]
@@ -111,7 +114,7 @@ class MockProvider:
 
 class ContextBuilder:
     def __init__(self,retriever,provider): self.r=retriever; self.p=provider
-    def build(self, message, intent, branch_id=None, customer_type=None, confirmed_product_id=None,allowed_branch_ids=None,allowed_customer_types=None):
+    def build(self, message, intent, branch_id=None, customer_type=None, confirmed_product_id=None,allowed_branch_ids=None,allowed_customer_types=None,history_reference=False):
         # Intent dan domain gate disediakan Notebook 5; lainnya tidak diteruskan otomatis.
         result={'intent':intent,'data_mode':self.p.mode,'status':'needs_clarification','facts':{},'sources':[]}
         if intent not in {'tanya_harga','tanya_diskon','cek_stok'}:
@@ -142,11 +145,22 @@ class ContextBuilder:
             if confirmed_product_id not in self.r.by_id: return {**result,'reason':'invalid_product_id'}
             # Nilai ini harus berasal dari pilihan pengguna tervalidasi, bukan ranking LLM.
             if p['candidate_ids'] and confirmed_product_id not in p['candidate_ids']: return {**result,'reason':'product_conflict'}
+            if self.r.hybrid and not p['candidate_ids'] and not history_reference:
+                # Recompute suggestions from the current snapshot; never trust arbitrary
+                # IDs supplied with an unresolved query. History references are handled
+                # separately by the caller using its existing validated path.
+                from hybrid_retriever import hybrid_candidates
+                query=self.r.resolver.matcher.query(message,e)
+                if confirmed_product_id not in {d['product_id'] for d in hybrid_candidates(self.r,query)}:
+                    return {**result,'reason':'product_conflict'}
             pid=confirmed_product_id
         elif p['status']=='resolved': pid=p['id']
         else:
             if p['candidate_ids']:
                 candidates=[self.r.by_id[i] for i in p['candidate_ids']]
+            elif self.r.hybrid:
+                from hybrid_retriever import hybrid_candidates
+                candidates=hybrid_candidates(self.r,self.r.resolver.matcher.query(message,e))
             elif self.r.resolver.matcher is not None:
                 # No arbitrary top-5 for unknown text. Low-confidence lexical matches
                 # remain suggestions and cannot authorize a fact lookup.
