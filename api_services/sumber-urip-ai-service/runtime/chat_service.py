@@ -36,16 +36,36 @@ class ChatService:
         self.provider=provider if provider is not None else MockProvider(root/'retriever')
         self.llm=llm; self.threshold=threshold
         self.cache=None
-        if hybrid and dense_encoder is None:
-            from dense_retriever import DenseEncoder
-            config=json.loads((root/'retriever'/'config.json').read_text())
-            dense_encoder=DenseEncoder(config['embedding_model'])
+        self.requested_hybrid=hybrid
+        self.dense_encoder=dense_encoder
+        def make_retriever(docs=None):
+            if hybrid:
+                try:
+                    if self.dense_encoder is None:
+                        from dense_retriever import DenseEncoder
+                        config=json.loads((root/'retriever'/'config.json').read_text())
+                        self.dense_encoder=DenseEncoder(config['embedding_model'])
+                    return Retriever(root/'retriever',catalog=docs,dense_encoder=self.dense_encoder,hybrid=True)
+                except Exception as exc:
+                    logging.getLogger('uvicorn.error').warning('dense_snapshot_degraded type=%s',type(exc).__name__)
+                    r=Retriever(root/'retriever',catalog=docs,hybrid=True,allow_dense_unavailable=True)
+                    r.dense_degraded=True
+                    return r
+            return Retriever(root/'retriever',catalog=docs,dense_encoder=dense_encoder)
         if provider is not None:
             from catalog_service import CatalogCache
-            self.cache=CatalogCache(provider,lambda docs: Retriever(root/'retriever',catalog=docs,dense_encoder=dense_encoder,hybrid=hybrid),catalog_interval)
+            self.cache=CatalogCache(provider,make_retriever,catalog_interval)
             self.cache.get()
         else:
-            self.local_retriever=Retriever(root/'retriever',dense_encoder=dense_encoder,hybrid=hybrid)
+            self.local_retriever=make_retriever()
+    def retrieval_status(self):
+        r=self.cache.snapshot if self.cache else self.local_retriever
+        available=bool(r and r.dense)
+        return {'retrieval_mode':'hybrid' if self.requested_hybrid else 'lexical',
+                'effective_retrieval_mode':'hybrid' if self.requested_hybrid and available else 'lexical',
+                'dense_available':available,
+                'retrieval_degraded':bool(self.requested_hybrid and (not available or getattr(r,'dense_search_failed',False))),
+                'catalog_refresh_failed':bool(self.cache and self.cache.refresh_failed)}
     @property
     def r(self):
         return self.cache.get() if self.cache else self.local_retriever
