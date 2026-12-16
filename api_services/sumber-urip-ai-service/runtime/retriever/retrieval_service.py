@@ -6,7 +6,7 @@ import joblib
 from scipy.sparse import load_npz
 
 class Retriever:
-    def __init__(self, path, catalog=None, dense_encoder=None, hybrid=False):
+    def __init__(self, path, catalog=None, dense_encoder=None, hybrid=False, allow_dense_unavailable=False):
         self.path=Path(path)
         self.config=json.loads((self.path/'config.json').read_text())
         sys.path.insert(0,str(self.path/'resolver'))
@@ -24,13 +24,15 @@ class Retriever:
             self.vectorizer=joblib.load(self.path/'tfidf.joblib')
             self.lex=load_npz(self.path/'lexical.npz')
         self.dense_engine=None
-        if dense_encoder is not None or self.config['dense_enabled']:
+        if not allow_dense_unavailable and (dense_encoder is not None or self.config['dense_enabled']):
             from dense_retriever import DenseEncoder, DenseIndex
             encoder=dense_encoder if dense_encoder is not None else DenseEncoder(self.config['embedding_model'])
             self.dense_engine=DenseIndex(self.docs,self.normalize,encoder)
         self.dense=self.dense_engine is not None
+        self.dense_degraded=False
+        self.dense_search_failed=False
         self.hybrid=hybrid
-        if hybrid and not self.dense:
+        if hybrid and not self.dense and not allow_dense_unavailable:
             raise ValueError('Hybrid requires a dense index')
     def scores(self, queries, method):
         if method=='lexical':
