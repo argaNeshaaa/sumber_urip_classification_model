@@ -28,7 +28,7 @@ class GeminiClient:
         return json.loads(data['candidates'][0]['content']['parts'][0]['text'])['answer']
 
 class ChatService:
-    def __init__(self,root,llm=None,threshold=.70,provider=None,catalog_interval=300):
+    def __init__(self,root,llm=None,threshold=.70,provider=None,catalog_interval=300,dense_encoder=None,hybrid=False):
         root=Path(root); sys.path.insert(0,str(root/'model')); sys.path.insert(0,str(root/'retriever'))
         from inference import predict_intent
         from retrieval_service import Retriever,MockProvider,ContextBuilder
@@ -36,12 +36,16 @@ class ChatService:
         self.provider=provider if provider is not None else MockProvider(root/'retriever')
         self.llm=llm; self.threshold=threshold
         self.cache=None
+        if hybrid and dense_encoder is None:
+            from dense_retriever import DenseEncoder
+            config=json.loads((root/'retriever'/'config.json').read_text())
+            dense_encoder=DenseEncoder(config['embedding_model'])
         if provider is not None:
             from catalog_service import CatalogCache
-            self.cache=CatalogCache(provider,lambda docs: Retriever(root/'retriever',catalog=docs),catalog_interval)
+            self.cache=CatalogCache(provider,lambda docs: Retriever(root/'retriever',catalog=docs,dense_encoder=dense_encoder,hybrid=hybrid),catalog_interval)
             self.cache.get()
         else:
-            self.local_retriever=Retriever(root/'retriever')
+            self.local_retriever=Retriever(root/'retriever',dense_encoder=dense_encoder,hybrid=hybrid)
     @property
     def r(self):
         return self.cache.get() if self.cache else self.local_retriever
@@ -85,7 +89,7 @@ class ChatService:
         inferred_id=None
         if confirmed_product_id is None and policy is None:
             inferred_id=resolve_history_product(message,history,r.resolver)
-        try: ctx=builder.build(message,intent,branch_id=branch_id,customer_type=customer_type,confirmed_product_id=confirmed_product_id or inferred_id,allowed_branch_ids=allowed_branch_ids,allowed_customer_types=allowed_customer_types)
+        try: ctx=builder.build(message,intent,branch_id=branch_id,customer_type=customer_type,confirmed_product_id=confirmed_product_id or inferred_id,allowed_branch_ids=allowed_branch_ids,allowed_customer_types=allowed_customer_types,history_reference=confirmed_product_id is None and inferred_id is not None)
         except Exception as exc:
             logging.getLogger('uvicorn.error').warning('retrieval_failed type=%s',type(exc).__name__)
             return out('unavailable','Data belum dapat diakses.',success=False)
