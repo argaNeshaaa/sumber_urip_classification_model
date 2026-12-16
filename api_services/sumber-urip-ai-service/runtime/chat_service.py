@@ -46,7 +46,7 @@ class ChatService:
     def r(self):
         return self.cache.get() if self.cache else self.local_retriever
     def chat(self,message,branch_id=None,customer_type=None,confirmed_product_id=None,use_llm=True,allowed_branch_ids=None,history=None,allowed_customer_types=None):
-        base={'success':True,'intent':None,'confidence':None,'data_mode':self.provider.mode,'sources':[],'candidates':[],'generation':'deterministic','needs_clarification':False}
+        base={'success':True,'intent':None,'confidence':None,'data_mode':self.provider.mode,'sources':[],'candidates':[],'facts':{},'generation':'deterministic','needs_clarification':False}
         def out(status,answer,**kw): return {**base,'status':status,'answer':answer,'needs_clarification':status=='needs_clarification',**kw}
         if not isinstance(message,str) or not message.strip() or len(message)>500: return out('invalid_input','Masukkan pertanyaan 1–500 karakter.',success=False)
         try:
