@@ -1,0 +1,6 @@
+# Install CPU torch first from https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch==2.15.0+cpu
+sentence-transformers==5.7.0
+faiss-cpu==1.16.1
+transformers==5.27.1
