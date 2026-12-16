@@ -104,3 +104,21 @@ Subfase 3.1 staging smoke test (team-reported, 16 December 2026): Python 3.13.5,
 
 
 Subfase 3.2 acceptance (team-reported VPS terminal output at source commit `72aa1f2`): pip check and compileall completed successfully; real MiniLM/FAISS standalone demo returned OLI-0008 (0.6669369), OLI-0005 (0.5747036), OLI-0006 (0.5715439), LNY-0002 (0.4983501), and OLI-0009 (0.4943398) for "harga Federal Oil Matic 1 liter". Target OLI-0006 ranked third. Independent lexical chatbot correctly resolved OLI-0006, mock selling price IDR 52500, deterministic generation. The timed repeat completed in 14.16 s wall time, 158% CPU, peak RSS 1032008 KiB (about 0.984 GiB), exit 0. These are standalone process measurements including model load/index build, not per-request API latency or concurrent container memory tests. Subfase 3.2 verified; hybrid fusion and API/catalog lifecycle integration remain pending.
+
+
+### Hybrid candidate strategy — audit subfase 3.3
+
+Opt-in via `ChatService(runtime_root, hybrid=True)` or `Retriever(..., dense_encoder=encoder, hybrid=True)`. FastAPI remains lexical by default; environment/API lifecycle wiring is deferred to 3.4. Existing resolved SKU/alias, resolver candidates and policy routes take priority. Only unresolved queries without resolver candidates use `hybrid_candidates`.
+
+Candidate filtering requires explicit numeric specifications, recognized category/type tokens, and catalog identity anchors (at most one minor typo with another exact anchor). Queries without identity anchors or with conflicting specifications yield no hybrid candidates. This is conservative lexical-anchored semantic ranking, not general synonym understanding. Lexical candidates retain their order (min .25, relative .75); dense candidates can fill remaining slots (min .50, max total 5), deduplicated by product ID. Thresholds are provisional, not probabilities or benchmark-selected. Dense search exceptions log degradation and retain compatible lexical candidates; index startup/refresh failures are not yet handled by a hybrid fallback lifecycle. No dense result automatically authorizes facts. Explicit confirmation for unresolved queries is checked against recomputed current suggestions; existing history resolution remains separate.
+
+Staging verification (no FS live or Gemini calls):
+
+```bash
+python -m compileall -q app runtime tests evaluation experiments
+python -m unittest discover -s tests -p "test_hybrid_retrieval.py" -v
+python -m unittest discover -s tests -v
+python experiments/hybrid_rag.py
+```
+
+Expected 10 new tests (5 deterministic candidate-fusion tests, 5 mock-chat tests with real FAISS/fake encoder); 82 total methods with optional FAISS installed. Execution pending. The real MiniLM demonstration runs opt-in mock chat and a separately labeled diagnostic candidate probe; inspect INFO hybrid_candidates counts and returned statuses, not just the existence of the probe. A nonzero dense_added count is evidence of candidate contribution, not proof of better recall. Full retrieval benchmark, concurrent resource tests, API activation, and Gemini end-to-end acceptance remain pending.
