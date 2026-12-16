@@ -1,0 +1,32 @@
+{
+  "request": {
+    "branch_id": "BR03",
+    "allowed_branch_ids": [
+      "BR03"
+    ],
+    "customer_type": "umum",
+    "allowed_customer_types": [
+      "umum"
+    ],
+    "message": "harga produk xyzxyz",
+    "confirmed_product_id": "OLI-0006"
+  },
+  "http_status": 200,
+  "response": {
+    "success": true,
+    "intent": "tanya_harga",
+    "confidence": 0.9988001491604673,
+    "data_mode": "mock",
+    "status": "needs_clarification",
+    "answer": "Mohon sebutkan nama lengkap atau kode produk. Kandidat berikut hanya saran.",
+    "generation": "deterministic",
+    "needs_clarification": true,
+    "sources": [],
+    "candidates": [],
+    "facts": {},
+    "reason": "product_conflict",
+    "routing": "rule_agrees",
+    "model_intent": "tanya_harga",
+    "retrieval_trace": null
+  }
+}

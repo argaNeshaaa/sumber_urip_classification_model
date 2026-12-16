@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "data_mode": "mock",
+  "llm_enabled": true,
+  "version": "0.7.0",
+  "retrieval_mode": "hybrid",
+  "effective_retrieval_mode": "hybrid",
+  "dense_available": true,
+  "retrieval_degraded": false,
+  "catalog_refresh_failed": false
+}

@@ -1,0 +1,31 @@
+{
+  "request": {
+    "branch_id": "BR03",
+    "allowed_branch_ids": [
+      "BR03"
+    ],
+    "customer_type": "umum",
+    "allowed_customer_types": [
+      "umum"
+    ],
+    "message": "Berapa harga tiket pesawat"
+  },
+  "http_status": 200,
+  "response": {
+    "success": true,
+    "intent": null,
+    "confidence": null,
+    "data_mode": "mock",
+    "status": "rejected",
+    "answer": "Maaf, saya hanya membantu informasi operasional yang diizinkan.",
+    "generation": "deterministic",
+    "needs_clarification": false,
+    "sources": [],
+    "candidates": [],
+    "facts": {},
+    "reason": null,
+    "routing": null,
+    "model_intent": null,
+    "retrieval_trace": null
+  }
+}

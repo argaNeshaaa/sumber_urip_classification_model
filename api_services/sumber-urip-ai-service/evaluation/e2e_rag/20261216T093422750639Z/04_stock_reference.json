@@ -1,0 +1,41 @@
+{
+  "request": {
+    "branch_id": "BR03",
+    "allowed_branch_ids": [
+      "BR03"
+    ],
+    "customer_type": "umum",
+    "allowed_customer_types": [
+      "umum"
+    ],
+    "message": "stok OLI-0001 di paye",
+    "intent": "cek_stok"
+  },
+  "http_status": 200,
+  "response": {
+    "success": true,
+    "intent": "cek_stok",
+    "confidence": 0.9838116271652162,
+    "data_mode": "mock",
+    "sources": [
+      "mock_inventory.csv"
+    ],
+    "candidates": [],
+    "facts": {
+      "product_id": "OLI-0001",
+      "canonical_name": "Yamalube Matic 0.8 L",
+      "category": "Oli",
+      "brand": "Yamalube",
+      "branch_id": "BR03",
+      "status": "available_data",
+      "stock_qty": 24,
+      "as_of_date": "2026-10-31",
+      "source": "mock_inventory.csv"
+    },
+    "generation": "deterministic",
+    "needs_clarification": false,
+    "model_intent": "cek_stok",
+    "routing": "rule_agrees",
+    "status": "ready"
+  }
+}

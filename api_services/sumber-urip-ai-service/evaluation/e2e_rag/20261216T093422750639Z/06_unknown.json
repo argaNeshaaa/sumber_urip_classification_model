@@ -1,0 +1,37 @@
+{
+  "request": {
+    "branch_id": "BR03",
+    "allowed_branch_ids": [
+      "BR03"
+    ],
+    "customer_type": "umum",
+    "allowed_customer_types": [
+      "umum"
+    ],
+    "message": "harga produk xyzxyz"
+  },
+  "http_status": 200,
+  "response": {
+    "success": true,
+    "intent": "tanya_harga",
+    "confidence": 0.9988001491604673,
+    "data_mode": "mock",
+    "status": "needs_clarification",
+    "answer": "Produk belum ditemukan. Mohon periksa nama, merek atau ukuran produk.",
+    "generation": "deterministic",
+    "needs_clarification": true,
+    "sources": [],
+    "candidates": [],
+    "facts": {},
+    "reason": "product_not_found",
+    "routing": "rule_agrees",
+    "model_intent": "tanya_harga",
+    "retrieval_trace": {
+      "strategy": "lexical_first",
+      "lexical_count": 0,
+      "dense_added": 0,
+      "dense_available": true,
+      "dense_search_failed": false
+    }
+  }
+}

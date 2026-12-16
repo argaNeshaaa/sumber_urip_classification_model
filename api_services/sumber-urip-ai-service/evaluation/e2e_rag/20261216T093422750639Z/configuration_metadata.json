@@ -1,0 +1,7 @@
+{
+  "configured_gemini_model": "gemini-3.5-flash-lite",
+  "data_mode": "mock",
+  "retrieval_mode": "hybrid",
+  "workers": 1,
+  "model_source": "local .env configuration"
+}

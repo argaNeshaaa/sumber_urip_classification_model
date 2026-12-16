@@ -1,0 +1,13 @@
+case,endpoint,message,confirmed_product_id,http_status,status,intent,generation,product_id,candidate_ids,lexical_count,dense_added,passed,detail
+01_dense_suggestion,/chat,harga Federal Oil motor,,200,needs_clarification,tanya_harga,deterministic,,OLI-0006;OLI-0005;OLI-0008;OLI-0007;OLI-0009,4,1,True,dense IDs: OLI-0009
+02_confirmed_retrieve,/retrieve,harga Federal Oil motor,OLI-0009,200,ready,tanya_harga,deterministic,OLI-0009,,,,True,deterministic reference
+03_confirmed_live_generation,/chat,harga Federal Oil motor,OLI-0009,200,ready,tanya_harga,llm_validated,OLI-0009,,,,True,same facts and approved answer required
+04_stock_reference,/retrieve,stok OLI-0001 di paye,,200,ready,cek_stok,deterministic,OLI-0001,,,,True,deterministic reference
+04_stock_live,/chat,stok OLI-0001 di paye,,200,ready,cek_stok,llm_validated,OLI-0001,,,,True,same facts and approved answer required
+05_discount_reference,/retrieve,diskon OLI-0001 untuk rekanan,,200,ready,tanya_diskon,deterministic,OLI-0001,,,,True,deterministic reference
+05_discount_live,/chat,diskon OLI-0001 untuk rekanan,,200,ready,tanya_diskon,llm_validated,OLI-0001,,,,True,same facts and approved answer required
+06_unknown,/chat,harga produk xyzxyz,,200,needs_clarification,tanya_harga,deterministic,,,0,0,True,no facts or generation
+07_wrong_volume,/chat,harga Federal Oil Matic 9876 ml,,200,needs_clarification,tanya_harga,deterministic,,,0,0,True,no facts or generation
+08_oos,/chat,Berapa harga tiket pesawat,,200,rejected,,deterministic,,,,,True,no facts or generation
+09_invalid_confirmation,/chat,harga produk xyzxyz,OLI-0006,200,needs_clarification,tanya_harga,deterministic,,,,,True,no facts or generation
+10_wrong_confirmation,/chat,harga Federal Oil motor,SPM-0014,200,needs_clarification,tanya_harga,deterministic,,,,,True,no facts or generation

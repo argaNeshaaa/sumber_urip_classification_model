@@ -1,0 +1,43 @@
+{
+  "request": {
+    "branch_id": "BR03",
+    "allowed_branch_ids": [
+      "BR03"
+    ],
+    "customer_type": "umum",
+    "allowed_customer_types": [
+      "umum"
+    ],
+    "message": "stok OLI-0001 di paye"
+  },
+  "http_status": 200,
+  "response": {
+    "success": true,
+    "intent": "cek_stok",
+    "confidence": 0.9838116271652162,
+    "data_mode": "mock",
+    "status": "ready",
+    "answer": "Pada snapshot 2026-10-31, stok Yamalube Matic 0.8 L di Paye adalah 24 unit. Data simulasi, bukan informasi aktual UMKM.",
+    "generation": "llm_validated",
+    "needs_clarification": false,
+    "sources": [
+      "mock_inventory.csv"
+    ],
+    "candidates": [],
+    "facts": {
+      "product_id": "OLI-0001",
+      "canonical_name": "Yamalube Matic 0.8 L",
+      "category": "Oli",
+      "brand": "Yamalube",
+      "branch_id": "BR03",
+      "status": "available_data",
+      "stock_qty": 24,
+      "as_of_date": "2026-10-31",
+      "source": "mock_inventory.csv"
+    },
+    "reason": null,
+    "routing": "rule_agrees",
+    "model_intent": "cek_stok",
+    "retrieval_trace": null
+  }
+}

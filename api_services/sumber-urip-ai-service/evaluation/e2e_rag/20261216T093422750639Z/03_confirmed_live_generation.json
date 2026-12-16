@@ -1,0 +1,43 @@
+{
+  "request": {
+    "branch_id": "BR03",
+    "allowed_branch_ids": [
+      "BR03"
+    ],
+    "customer_type": "umum",
+    "allowed_customer_types": [
+      "umum"
+    ],
+    "message": "harga Federal Oil motor",
+    "confirmed_product_id": "OLI-0009"
+  },
+  "http_status": 200,
+  "response": {
+    "success": true,
+    "intent": "tanya_harga",
+    "confidence": 0.7282955568755862,
+    "data_mode": "mock",
+    "status": "ready",
+    "answer": "Harga daftar Federal Oil Full Synthetic 0.8 L adalah Rp76.500. Data simulasi, bukan informasi aktual UMKM.",
+    "generation": "llm_validated",
+    "needs_clarification": false,
+    "sources": [
+      "mock_products.csv"
+    ],
+    "candidates": [],
+    "facts": {
+      "product_id": "OLI-0009",
+      "canonical_name": "Federal Oil Full Synthetic 0.8 L",
+      "category": "Oli",
+      "brand": "Federal Oil",
+      "selling_price": 76500,
+      "currency": "IDR",
+      "source": "mock_products.csv",
+      "data_source": "synthetic"
+    },
+    "reason": null,
+    "routing": "rule_agrees",
+    "model_intent": "tanya_harga",
+    "retrieval_trace": null
+  }
+}

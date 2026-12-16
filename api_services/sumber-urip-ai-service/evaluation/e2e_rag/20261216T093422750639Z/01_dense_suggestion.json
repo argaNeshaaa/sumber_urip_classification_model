@@ -1,0 +1,68 @@
+{
+  "request": {
+    "branch_id": "BR03",
+    "allowed_branch_ids": [
+      "BR03"
+    ],
+    "customer_type": "umum",
+    "allowed_customer_types": [
+      "umum"
+    ],
+    "message": "harga Federal Oil motor"
+  },
+  "http_status": 200,
+  "response": {
+    "success": true,
+    "intent": "tanya_harga",
+    "confidence": 0.7282955568755862,
+    "data_mode": "mock",
+    "status": "needs_clarification",
+    "answer": "Apakah produk yang dimaksud salah satu berikut? Pilih produk: Federal Oil Matic 1 L; Federal Oil Matic 0.8 L; Federal Oil Gardan 120 ml; Federal Oil Bebek/Sport 1 L; Federal Oil Full Synthetic 0.8 L.",
+    "generation": "deterministic",
+    "needs_clarification": true,
+    "sources": [],
+    "candidates": [
+      {
+        "product_id": "OLI-0006",
+        "canonical_name": "Federal Oil Matic 1 L",
+        "category": "Oli",
+        "brand": "Federal Oil"
+      },
+      {
+        "product_id": "OLI-0005",
+        "canonical_name": "Federal Oil Matic 0.8 L",
+        "category": "Oli",
+        "brand": "Federal Oil"
+      },
+      {
+        "product_id": "OLI-0008",
+        "canonical_name": "Federal Oil Gardan 120 ml",
+        "category": "Oli",
+        "brand": "Federal Oil"
+      },
+      {
+        "product_id": "OLI-0007",
+        "canonical_name": "Federal Oil Bebek/Sport 1 L",
+        "category": "Oli",
+        "brand": "Federal Oil"
+      },
+      {
+        "product_id": "OLI-0009",
+        "canonical_name": "Federal Oil Full Synthetic 0.8 L",
+        "category": "Oli",
+        "brand": "Federal Oil"
+      }
+    ],
+    "facts": {},
+    "reason": "product_not_found",
+    "routing": "rule_agrees",
+    "model_intent": "tanya_harga",
+    "retrieval_trace": {
+      "strategy": "lexical_first",
+      "lexical_count": 4,
+      "dense_added": 1,
+      "dense_available": true,
+      "dense_search_failed": false
+    }
+  }
+}

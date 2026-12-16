@@ -1,0 +1,9 @@
+{
+  "required": 12,
+  "executed": 12,
+  "passed": 12,
+  "healthy_after": true,
+  "accepted": true,
+  "scope": "mock hybrid runtime, actual configured Gemini; no FS or Docker acceptance",
+  "note": "dense origin inferred from lexical-prefix invariant and retrieval trace; confirmation is simulated user action"
+}

@@ -1,0 +1,46 @@
+{
+  "request": {
+    "branch_id": "BR03",
+    "allowed_branch_ids": [
+      "BR03"
+    ],
+    "customer_type": "rekanan",
+    "allowed_customer_types": [
+      "rekanan"
+    ],
+    "message": "diskon OLI-0001 untuk rekanan",
+    "intent": "tanya_diskon"
+  },
+  "http_status": 200,
+  "response": {
+    "success": true,
+    "intent": "tanya_diskon",
+    "confidence": 0.927809471228577,
+    "data_mode": "mock",
+    "sources": [
+      "mock_discount_rules.csv + mock_discount_limits.csv"
+    ],
+    "candidates": [],
+    "facts": {
+      "product_id": "OLI-0001",
+      "canonical_name": "Yamalube Matic 0.8 L",
+      "category": "Oli",
+      "brand": "Yamalube",
+      "customer_type": "rekanan",
+      "status": "simulation_only",
+      "mode": "otomatis",
+      "product_cap_pct": 12.0,
+      "default_pct_of_cap": 100.0,
+      "maximum_pct_of_cap": 100.0,
+      "default_discount_pct": 12.0,
+      "maximum_discount_pct": 12.0,
+      "rule_status": "ASUMSI SIMULASI - perlu konfirmasi pemilik",
+      "source": "mock_discount_rules.csv + mock_discount_limits.csv"
+    },
+    "generation": "deterministic",
+    "needs_clarification": false,
+    "model_intent": "tanya_diskon",
+    "routing": "rule_agrees",
+    "status": "ready"
+  }
+}

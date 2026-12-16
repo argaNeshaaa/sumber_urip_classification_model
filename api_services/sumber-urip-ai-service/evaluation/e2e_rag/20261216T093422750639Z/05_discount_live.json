@@ -1,0 +1,48 @@
+{
+  "request": {
+    "branch_id": "BR03",
+    "allowed_branch_ids": [
+      "BR03"
+    ],
+    "customer_type": "rekanan",
+    "allowed_customer_types": [
+      "rekanan"
+    ],
+    "message": "diskon OLI-0001 untuk rekanan"
+  },
+  "http_status": 200,
+  "response": {
+    "success": true,
+    "intent": "tanya_diskon",
+    "confidence": 0.927809471228577,
+    "data_mode": "mock",
+    "status": "ready",
+    "answer": "Simulasi diskon Yamalube Matic 0.8 L untuk rekanan: default 12%, maksimum 12%. Aturan belum dikonfirmasi pemilik.",
+    "generation": "llm_validated",
+    "needs_clarification": false,
+    "sources": [
+      "mock_discount_rules.csv + mock_discount_limits.csv"
+    ],
+    "candidates": [],
+    "facts": {
+      "product_id": "OLI-0001",
+      "canonical_name": "Yamalube Matic 0.8 L",
+      "category": "Oli",
+      "brand": "Yamalube",
+      "customer_type": "rekanan",
+      "status": "simulation_only",
+      "mode": "otomatis",
+      "product_cap_pct": 12.0,
+      "default_pct_of_cap": 100.0,
+      "maximum_pct_of_cap": 100.0,
+      "default_discount_pct": 12.0,
+      "maximum_discount_pct": 12.0,
+      "rule_status": "ASUMSI SIMULASI - perlu konfirmasi pemilik",
+      "source": "mock_discount_rules.csv + mock_discount_limits.csv"
+    },
+    "reason": null,
+    "routing": "rule_agrees",
+    "model_intent": "tanya_diskon",
+    "retrieval_trace": null
+  }
+}
