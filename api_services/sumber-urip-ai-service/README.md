@@ -181,3 +181,22 @@ Seven new regression methods in tests/test_safe_alias_resolution.py cover four h
 
 
 Subfase 3.5.6A targeted acceptance: all four historical wrong resolutions became not_found with no resolved ID or facts, and lexical ContextBuilder recovered the expected target at rank 1 in every case. Returned candidate IDs: SPC-0007, SPC-0006, SPM-0012 for filter udaram obil; SPM-0037 for karet fotostep; SPM-0014 for roller set federa lparts; SPM-0016 for roller set aftermarekt. Safety diagnostic passed 4/4 using forced price intent and mock provider. This verifies the known alias failures and lexical candidate recovery, not full-dataset zero wrong resolutions or hybrid candidate recovery. Complete paired rebenchmark remains scheduled for 3.5.7. No production activation.
+
+
+### Candidate validation revision — audit subfase 3.5.6B
+
+Candidate eligibility is now separated into runtime/retriever/candidate_validation.py. The hybrid retriever imports compatible_ids from this module; fusion order, top-5, lexical minimum .25/relative .75, dense minimum .50, and dense query preprocessing remain unchanged. The revision recognizes a bounded conversational-noise vocabulary, exact alphabetic word-boundary repairs against adjacent canonical-name/brand tokens, explicit V/Ah/W spacing normalization, one alphabetic typo supported by another exact identity anchor, synthetic/sintetik equivalence, pelumas as an oil-category synonym, and exact model-code plus another numeric specification as positive evidence. Unknown residual identity terms remain conservative; no numeric fuzzy matching. This is candidate eligibility only, not automatic product resolution or vehicle-fitment verification. Some aliases, numeric spelling variants and conversational forms may remain unsupported. Per-candidate parsing currently scans the catalog and may increase latency; measure at post-revision benchmark.
+
+Eight new test methods in tests/test_candidate_validation.py cover historical noisy tire cases, battery units, word-boundary/typo examples, volume/type conflicts, tire/battery conflicts, unknown and generic queries, pelumas identity evidence, and no automatic fact retrieval. Expected total 109 test methods; VPS execution pending.
+
+evaluation/run_candidate_validation.py compares the frozen pre-revision eligibility rule from 4163a6e with the current validator using the same current resolver query preprocessing and 949 historical Notebook 04 evaluation rows. Report official/grouped separately, both all rows and rows with no resolver candidates; count target eligibility gained/lost and empty candidate sets. This is eligibility coverage before ranking, not Recall@5 or chatbot accuracy. No embedding model required. Run:
+
+```bash
+python -m compileall -q app runtime tests evaluation experiments
+python -m unittest discover -s tests -p "test_candidate_validation.py" -v
+python -m unittest discover -s tests -v
+python evaluation/run_candidate_validation.py
+HF_HUB_OFFLINE=1 python evaluation/run_retrieval_negatives.py
+```
+
+Preserve baseline negative results before rerunning. Output candidate_validation_predictions.csv and candidate_validation_metrics.csv. Inspect gains and losses before changing fusion. Historical labels are synthetic and not independent held-out validation; rules are provisional. No production activation.
