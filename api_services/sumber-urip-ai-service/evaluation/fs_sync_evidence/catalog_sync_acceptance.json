@@ -1,0 +1,70 @@
+{
+  "scope": "read-only actual FS catalog refresh and isolated in-process ASGI fault injection; real MiniLM/FAISS; Gemini disabled",
+  "required": 14,
+  "executed": 14,
+  "passed": 14,
+  "accepted": true,
+  "checks": [
+    {
+      "case": "live_startup_mapping",
+      "passed": true
+    },
+    {
+      "case": "before_expiry_no_fetch",
+      "passed": true
+    },
+    {
+      "case": "expiry_triggers_live_fetch",
+      "passed": true
+    },
+    {
+      "case": "live_refresh_mapping",
+      "passed": true
+    },
+    {
+      "case": "captured_live_catalog_mapping",
+      "passed": true
+    },
+    {
+      "case": "unchanged_reordered_snapshot_reused",
+      "passed": true
+    },
+    {
+      "case": "metadata_change_rebuild",
+      "passed": true
+    },
+    {
+      "case": "inactive_product_removed",
+      "passed": true
+    },
+    {
+      "case": "removed_product_confirmation_denied",
+      "passed": true
+    },
+    {
+      "case": "refresh_failure_chat",
+      "passed": true
+    },
+    {
+      "case": "refresh_failure_retrieve",
+      "passed": true
+    },
+    {
+      "case": "refresh_failure_health_flag",
+      "passed": true
+    },
+    {
+      "case": "recovery_live_mapping",
+      "passed": true
+    },
+    {
+      "case": "no_operational_fact_requests",
+      "passed": true
+    }
+  ],
+  "observations": {
+    "live_refresh_snapshot_reused": true,
+    "catalog_transport_calls": 9
+  },
+  "limitations": "Expiry boundary controlled locally, not a wall-clock timing benchmark. Metadata mutation, inactive product and HTTP 503 injected only in local transport; no real FS writes or outage. No actual fact requests. Separate ASGI process, not production or existing staging server. No raw catalog, product identifiers, URLs, facts or credentials saved."
+}
