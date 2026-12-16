@@ -43,7 +43,7 @@ Label `lainnya` bukan satu-satunya mekanisme keamanan; pemeriksaan domain dan in
 | BR02 | Jalan Nenas |
 | BR03 | Paye |
 
-Fitur runtime: improved product matching, klarifikasi varian, konteks percakapan, ekstraksi produk/cabang/tipe pelanggan, pertanyaan kebijakan diskon tanpa produk, otorisasi cabang dan kategori pelanggan, validasi respons LLM, serta deterministic fallback. Antarmuka tambahan Telegram mendukung pengguna allowlisted, pilihan kandidat bernomor dan history sementara. Chatbot bersifat read-only dan tidak menjalankan transaksi atau mengubah stok.
+Fitur runtime: improved product matching, klarifikasi varian, konteks percakapan, ekstraksi produk/cabang/tipe pelanggan, pertanyaan kebijakan diskon tanpa produk, otorisasi cabang dan kategori pelanggan, validasi respons LLM, serta deterministic fallback. Antarmuka tambahan Telegram mendukung allowlist, lima pesan trial mock per User ID, pilihan kandidat bernomor dan history sementara. Chatbot bersifat read-only dan tidak menjalankan transaksi atau mengubah stok.
 
 ## 3. System Architecture
 
@@ -54,7 +54,7 @@ flowchart TD
     U[Admin / Kasir] --> R[React Frontend]
     R --> E[Express.js Backend]
     E -->|HTTPS, API key, server scope| A[FastAPI AI Service]
-    TG[Telegram Bot API] --> TA[Telegram Adapter - allowlist]
+    TG[Telegram Bot API] --> TA[Telegram Adapter - allowlist and mock trial]
     TA --> A
     A --> G[Input Validation and Guardrails]
     G -->|Ditolak| O[Respons penolakan]
@@ -500,7 +500,11 @@ Tanpa allowed_customer_types, scope pelanggan backend terbatas pada customer_typ
 
 ## 14. Telegram Integration
 
-Bot dibuat melalui [BotFather](https://t.me/BotFather) dan menggunakan Telegram Bot API long polling; tidak membutuhkan webhook atau port inbound tambahan. Hanya private chat dengan User ID terdaftar yang diproses. Adapter memanggil FastAPI /chat, bukan model atau database secara langsung.
+**Link bot reviewer:** belum dicantumkan sampai username bot aktual diverifikasi melalui Telegram getMe dan deployment trial diuji. Jangan gunakan link placeholder sebagai evidence live.
+
+Kuota trial disimpan di SQLite di luar repository (default `~/.local/state/sumber-urip/telegram-quota.sqlite3`, override `TELEGRAM_QUOTA_DB`). Lima pesan per User ID total, maksimal 100 pesan trial global per hari UTC. /start, /help, /reset dan input invalid tidak mengurangi kuota; /reset tidak mereset kuota. Pesan valid termasuk konfirmasi dan OOS dihitung sebelum dispatch; kegagalan preflight tidak mengurangi kuota, kegagalan setelah reservasi tetap dihitung untuk membatasi abuse. User allowlisted tidak dibatasi kuota trial. Trial hanya mock; jangan membuka data backend aktual. Pengujian dan deployment versi trial masih pending.
+
+Bot dibuat melalui [BotFather](https://t.me/BotFather) dan menggunakan Telegram Bot API long polling; tidak membutuhkan webhook atau port inbound tambahan. Hanya private chat diproses. Mode mock memberi pengguna di luar allowlist maksimal lima pesan trial total; mode backend tetap allowlist-only. Adapter memanggil FastAPI /chat, bukan model atau database secara langsung.
 
 | Konfigurasi | Fungsi |
 |---|---|
