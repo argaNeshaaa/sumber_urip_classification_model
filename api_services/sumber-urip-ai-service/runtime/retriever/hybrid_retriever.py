@@ -63,7 +63,9 @@ def hybrid_candidates(retriever, query, k=5, dense_min_score=.50):
     try:
         dense = retriever.search(query, k=k, method='dense', candidate_ids=allowed,
                                  min_score=dense_min_score)
+        retriever.dense_search_failed=False
     except Exception as exc:
+        retriever.dense_search_failed=True
         LOG.warning('dense_search_degraded type=%s', type(exc).__name__)
         return lexical
     seen = {d['product_id'] for d in lexical}
