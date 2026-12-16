@@ -57,7 +57,7 @@ python -m compileall -q app runtime tests experiments verify_fs.py
 python -m unittest discover -s tests -v
 ```
 
-Test suite berisi 60 test methods pada tests/test_api.py, menggunakan mock dan backend simulasi tanpa key Gemini. Hasil konsolidasi belum dicatat; 29/29 adalah hasil historis Notebook 07. Jangan redeploy sebelum regresi lulus.
+Test suite berisi 64 test methods pada tests/test_api.py setelah penambahan regresi guardrails, menggunakan mock dan backend simulasi tanpa key Gemini. Runner evaluation/run_guardrails.py mencatat hasil aktual 22 kasus OOS dan satu kasus security pada instance staging. Pada 16 Desember 2026, tim melaporkan 64/64 test methods lulus dalam 1,104 detik pada VPS (mock dan backend simulasi, bukan FS live). Evaluasi staging mock menghasilkan 22/22 OOS dan 1/1 security terpilih; bukti [CSV aktual](evaluation/guardrails_oos_results.csv). Angka 29/29 adalah hasil historis Notebook 07. Jangan redeploy sebelum regresi lulus.
 
 ## Product resolution dan konteks
 
