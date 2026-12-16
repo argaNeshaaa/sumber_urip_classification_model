@@ -500,7 +500,9 @@ Tanpa allowed_customer_types, scope pelanggan backend terbatas pada customer_typ
 
 ## 14. Telegram Integration
 
-**Link bot reviewer:** belum dicantumkan sampai username bot aktual diverifikasi melalui Telegram getMe dan deployment trial diuji. Jangan gunakan link placeholder sebagai evidence live.
+**Link bot reviewer:** [@kiosSumberUrip_bot — Buka Telegram Bot](https://t.me/kiosSumberUrip_bot).
+
+Username diberikan oleh operator. Deployment dan acceptance fitur lima pesan trial masih pending; link ini bukan bukti bahwa versi trial sudah aktif.
 
 Kuota trial disimpan di SQLite di luar repository (default `~/.local/state/sumber-urip/telegram-quota.sqlite3`, override `TELEGRAM_QUOTA_DB`). Lima pesan per User ID total, maksimal 100 pesan trial global per hari UTC. /start, /help, /reset dan input invalid tidak mengurangi kuota; /reset tidak mereset kuota. Pesan valid termasuk konfirmasi dan OOS dihitung sebelum dispatch; kegagalan preflight tidak mengurangi kuota, kegagalan setelah reservasi tetap dihitung untuk membatasi abuse. User allowlisted tidak dibatasi kuota trial. Trial hanya mock; jangan membuka data backend aktual. Pengujian dan deployment versi trial masih pending.
 
