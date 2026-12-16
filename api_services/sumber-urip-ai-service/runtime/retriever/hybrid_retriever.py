@@ -42,6 +42,17 @@ def compatible_ids(retriever, query):
                 valid.add(d['product_id'])
     return valid
 
+def dense_product_query(query, normalize):
+    """Remove conversational noise, preserving order and explicit specifications.
+
+    'motor' is treated as a generic context word only when 'mobil' is absent.
+    This affects ranking alone, not eligibility or vehicle-fitment claims.
+    """
+    words = [t for t in tokens(product_normalize(query, normalize)) if t not in STOP]
+    if 'mobil' not in words:
+        words = [t for t in words if t != 'motor']
+    return ' '.join(words)
+
 def hybrid_candidates(retriever, query, k=5, dense_min_score=.50):
     """Preserve lexical order; append validated dense-only candidates up to k.
 
@@ -61,7 +72,7 @@ def hybrid_candidates(retriever, query, k=5, dense_min_score=.50):
     if not retriever.dense or len(lexical) >= k:
         return lexical
     try:
-        dense = retriever.search(query, k=k, method='dense', candidate_ids=allowed,
+        dense = retriever.search(dense_product_query(query,retriever.normalize), k=k, method='dense', candidate_ids=allowed,
                                  min_score=dense_min_score)
         retriever.dense_search_failed=False
     except Exception as exc:
