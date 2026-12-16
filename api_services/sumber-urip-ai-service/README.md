@@ -75,10 +75,12 @@ Otorisasi cabang dan pelanggan berasal dari Express server, bukan browser. custo
 
 ## Telegram dan eksperimen
 
-[Telegram adapter](experiments/README.md#telegram-adapter) berjalan terpisah melalui long polling dan memanggil /chat. Default mock; backend membutuhkan persetujuan eksplisit dan scope admin yang sah. Pilihan kandidat bernomor dan history per pengguna tersedia. Mode mock menyediakan lima pesan trial persisten per non-allowlisted User ID, dengan cap global 100 per hari UTC; backend tetap allowlist-only. Deployment versi trial belum diverifikasi. Dense RAG dan Ollama adalah eksperimen opsional, bukan runtime utama.
+[Telegram adapter](experiments/README.md#telegram-adapter) berjalan terpisah melalui long polling dan memanggil /chat. Default mock; backend membutuhkan persetujuan eksplisit dan scope admin yang sah. Pilihan kandidat bernomor dan history per pengguna tersedia. Mode mock menyediakan lima pesan trial persisten per non-allowlisted User ID, dengan cap global 100 per hari UTC; backend tetap allowlist-only. Demo reviewer: [@kiosSumberUrip_bot](https://t.me/kiosSumberUrip_bot). Operator mengonfirmasi bot berfungsi setelah update VPS 16 Desember 2026; hasil suite 70 tests dan detail acceptance kuota per kasus belum disampaikan. Dense RAG dan Ollama adalah eksperimen opsional, bukan runtime utama.
 
 ## Deployment dan acceptance
 
-Lihat [DEPLOY_VPS.md](DEPLOY_VPS.md) untuk staging dan [FS_ACCEPTANCE.md](FS_ACCEPTANCE.md) untuk prosedur verifikasi live. Deployment VPS, respons diskon website, dan Telegram mock dasar telah dilaporkan/didemonstrasikan pada versi sebelumnya; hasil acceptance runtime konsolidasi belum dicatat. Jalankan verify_fs.py dengan kredensial staging yang disetujui, uji melalui website, dan catat hasil redacted serta sign-off.
+Lihat [DEPLOY_VPS.md](DEPLOY_VPS.md) untuk staging dan [FS_ACCEPTANCE.md](FS_ACCEPTANCE.md) untuk prosedur verifikasi live. Pada 16 Desember 2026 operator melaporkan Docker port 8001 berhasil direcreate, healthy, backend dengan Gemini aktif; bot mock terpisah port 8003 dilaporkan berfungsi. Regression Point 1–2 lulus 64/64 pada selective release. Hybrid RAG tetap pada branch eksperimen, tidak masuk main. Health tidak membuktikan full website acceptance atau formal FS sign-off. Jalankan verify_fs.py dengan kredensial staging yang disetujui, uji melalui website, dan catat hasil redacted serta sign-off.
 
 Guardrails bukan audit keamanan lengkap. Terapkan rate limiting pada proxy/Express; jangan membuka API diagnostik kepada publik. Tidak ada transaksi write, klaim SLA, atau klaim release production. Rangkuman evaluasi dan reviewer quest terdapat pada [README utama](../../README.md).
+
+Untuk Uvicorn native dengan `--env-file .env`, instal `python-dotenv` pada virtual environment (`python -m pip install python-dotenv`). Docker Compose memasok environment melalui env_file dan tidak memerlukan opsi Uvicorn tersebut.
