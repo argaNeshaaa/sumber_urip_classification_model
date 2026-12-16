@@ -58,6 +58,8 @@ def create_app(settings=None, transport=None):
         if len(key)<32: raise RuntimeError('AI_SERVICE_KEY minimal 32 karakter')
         mode=cfg.get('DATA_MODE','mock')
         if mode not in ('mock','backend'): raise RuntimeError('DATA_MODE invalid')
+        retrieval_mode=cfg.get('RETRIEVAL_MODE','lexical')
+        if retrieval_mode not in ('lexical','hybrid'): raise RuntimeError('RETRIEVAL_MODE invalid')
         sys.path.insert(0,str(ROOT/'runtime'))
         from chat_service import ChatService, GeminiClient
         llm=None
@@ -70,7 +72,7 @@ def create_app(settings=None, transport=None):
             if u.scheme!='https' or not u.hostname or u.username or u.password or u.query or u.fragment or not fskey: raise RuntimeError('Backend requires HTTPS FS_API_BASE_URL and FS_API_KEY')
             provider=BackendAPIProvider(url,fskey,transport)
         try:
-            app.state.bot=ChatService(ROOT/'runtime',llm=llm,provider=provider,catalog_interval=int(cfg.get('CATALOG_REFRESH_INTERVAL_SECONDS','300')))
+            app.state.bot=ChatService(ROOT/'runtime',llm=llm,provider=provider,catalog_interval=int(cfg.get('CATALOG_REFRESH_INTERVAL_SECONDS','300')),hybrid=retrieval_mode=='hybrid')
             app.state.mode=mode; app.state.llm_enabled=bool(llm)
             yield
         finally:
@@ -101,7 +103,7 @@ def create_app(settings=None, transport=None):
         if (req.branch_id and req.branch_id not in allowed) or not set(explicit)<=allowed: raise HTTPException(403,'Branch access denied')
     @app.get('/health')
     def health():
-        return {'status':'ok','data_mode':app.state.mode,'llm_enabled':app.state.llm_enabled,'version':'0.7.0'}
+        return {'status':'ok','data_mode':app.state.mode,'llm_enabled':app.state.llm_enabled,'version':'0.7.0',**app.state.bot.retrieval_status()}
     @app.post('/predict-intent',dependencies=[Depends(auth)])
     def predict(req: TextRequest): return app.state.bot.predict(req.message)
     @app.post('/extract-entities',dependencies=[Depends(auth)])
