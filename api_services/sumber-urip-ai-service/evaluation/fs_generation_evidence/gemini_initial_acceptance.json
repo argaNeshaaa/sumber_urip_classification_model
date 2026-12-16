@@ -1,0 +1,30 @@
+{
+  "mode": "gemini",
+  "required": 13,
+  "executed": 5,
+  "passed": 4,
+  "accepted": false,
+  "checks": [
+    {
+      "case": "initial_health",
+      "passed": true
+    },
+    {
+      "case": "approved_dense_product_active",
+      "passed": true
+    },
+    {
+      "case": "dense_suggestion_no_facts",
+      "passed": true
+    },
+    {
+      "case": "confirmed_dense_reference",
+      "passed": true
+    },
+    {
+      "case": "confirmed_dense_chat",
+      "passed": false
+    }
+  ],
+  "limitations": "Explicit operator confirmation; opportunity-selected probe, no independent relevance labels. Gemini mode uses separate in-process ASGI, not website or production. No raw queries, IDs, facts, answers, URLs or credentials saved. No formal sign-off implied."
+}
