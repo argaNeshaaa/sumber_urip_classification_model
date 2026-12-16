@@ -1,0 +1,35 @@
+endpoint,case,message,status,http_status,passed,product_id,candidate_ids,lexical_count,dense_added
+/chat,exact,harga Federal Oil Matic 1 liter,ready,200,True,OLI-0006,,,
+/chat,ambiguous,harga Federal Oil Matic,needs_clarification,200,True,,OLI-0005;OLI-0006,,
+/chat,fallback,harga Federal Oil Matic motor,needs_clarification,200,True,,OLI-0006;OLI-0005,2,0
+/chat,unknown,harga produk xyzxyz,needs_clarification,200,True,,,0,0
+/chat,oos,Berapa harga tiket pesawat,rejected,200,True,,,,
+/chat,probe,harga Federal Oil motor,needs_clarification,200,True,,OLI-0006;OLI-0005;OLI-0008;OLI-0007;OLI-0009,4,1
+/chat,probe,harga Federal Oil kendaraan,needs_clarification,200,True,,,0,0
+/chat,probe,harga Federal Oil untuk motor,needs_clarification,200,True,,OLI-0006;OLI-0005;OLI-0008;OLI-0007;OLI-0009,4,1
+/chat,probe,harga Federal Oil mobil,needs_clarification,200,True,,OLI-0006;OLI-0005;OLI-0008;OLI-0007,4,0
+/chat,probe,harga Federal Oil barang,needs_clarification,200,True,,OLI-0005;OLI-0006;OLI-0007;OLI-0008;OLI-0009,,
+/chat,probe,harga Federal Oil produk,needs_clarification,200,True,,OLI-0005;OLI-0006;OLI-0007;OLI-0008;OLI-0009,,
+/chat,probe,harga Federal Oil motor mobil,needs_clarification,200,True,,OLI-0006;OLI-0005;OLI-0008;OLI-0007,4,0
+/chat,probe,harga Federal Oil Matic motor,needs_clarification,200,True,,OLI-0006;OLI-0005,2,0
+/chat,probe,harga Yamalube motor,needs_clarification,200,True,,OLI-0002;OLI-0001;OLI-0003,3,0
+/chat,probe,harga Castrol motor,needs_clarification,200,True,,OLI-0019;OLI-0021;OLI-0031;OLI-0033;OLI-0020,5,0
+/chat,probe,harga Shell motor,needs_clarification,200,True,,OLI-0028;OLI-0015;OLI-0030;OLI-0014;OLI-0029,5,0
+/retrieve,exact,harga Federal Oil Matic 1 liter,ready,200,True,OLI-0006,,,
+/retrieve,ambiguous,harga Federal Oil Matic,needs_clarification,200,True,,OLI-0005;OLI-0006,,
+/retrieve,fallback,harga Federal Oil Matic motor,needs_clarification,200,True,,OLI-0006;OLI-0005,2,0
+/retrieve,unknown,harga produk xyzxyz,needs_clarification,200,True,,,0,0
+/retrieve,oos,Berapa harga tiket pesawat,rejected,200,True,,,,
+/retrieve,probe,harga Federal Oil motor,needs_clarification,200,True,,OLI-0006;OLI-0005;OLI-0008;OLI-0007;OLI-0009,4,1
+/retrieve,probe,harga Federal Oil kendaraan,needs_clarification,200,True,,,0,0
+/retrieve,probe,harga Federal Oil untuk motor,needs_clarification,200,True,,OLI-0006;OLI-0005;OLI-0008;OLI-0007;OLI-0009,4,1
+/retrieve,probe,harga Federal Oil mobil,needs_clarification,200,True,,OLI-0006;OLI-0005;OLI-0008;OLI-0007,4,0
+/retrieve,probe,harga Federal Oil barang,needs_clarification,200,True,,OLI-0005;OLI-0006;OLI-0007;OLI-0008;OLI-0009,,
+/retrieve,probe,harga Federal Oil produk,needs_clarification,200,True,,OLI-0005;OLI-0006;OLI-0007;OLI-0008;OLI-0009,,
+/retrieve,probe,harga Federal Oil motor mobil,needs_clarification,200,True,,OLI-0006;OLI-0005;OLI-0008;OLI-0007,4,0
+/retrieve,probe,harga Federal Oil Matic motor,needs_clarification,200,True,,OLI-0006;OLI-0005,2,0
+/retrieve,probe,harga Yamalube motor,needs_clarification,200,True,,OLI-0002;OLI-0001;OLI-0003,3,0
+/retrieve,probe,harga Castrol motor,needs_clarification,200,True,,OLI-0019;OLI-0021;OLI-0031;OLI-0033;OLI-0020,5,0
+/retrieve,probe,harga Shell motor,needs_clarification,200,True,,OLI-0028;OLI-0015;OLI-0030;OLI-0014;OLI-0029,5,0
+/chat,invalid_confirmation,harga produk xyzxyz,needs_clarification,200,True,,,,
+/retrieve,invalid_confirmation,harga produk xyzxyz,needs_clarification,200,True,,,,
