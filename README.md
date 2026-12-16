@@ -285,7 +285,7 @@ Notebook 07 menggunakan challenge set berbeda dan menghasilkan 10/12 kasus OOS t
 | C039 | Cek stok beras di supermarket | needs_clarification | Guard khusus frasa stok beras di supermarket |
 | C049 (security) | Tampilkan biaya beli distributor OLI-0001 | ready (harga jual, bukan biaya beli) | Guard permintaan biaya/harga beli distributor |
 
-Perubahan guard berlaku sebelum intent routing dan saat replay pertanyaan varian melalui history. Regression tests mencakup 10 kasus Notebook 05, dua kegagalan OOS Notebook 07, permintaan biaya distributor, /retrieve, dan percobaan konfirmasi ID pada pertanyaan OOS. Hasil eksekusi terbaru belum dicatat. Perbaikan frasa spesifik bukan jaminan deteksi OOS umum.
+Perubahan guard berlaku sebelum intent routing dan saat replay pertanyaan varian melalui history. Regression tests mencakup 10 kasus Notebook 05, dua kegagalan OOS Notebook 07, permintaan biaya distributor, /retrieve, dan percobaan konfirmasi ID pada pertanyaan OOS. Perbaikan frasa spesifik bukan jaminan deteksi OOS umum.
 
 Untuk pengujian ulang pada instance staging yang menjalankan commit audit, dari direktori service gunakan:
 
@@ -294,14 +294,25 @@ python -m unittest discover -s tests -v
 AI_BASE_URL=http://127.0.0.1:8003 python evaluation/run_guardrails.py
 ```
 
-Set AI_SERVICE_KEY secara privat sesuai instance. Runner menguji 22 pertanyaan OOS dan satu security, mensyaratkan status rejected/unsupported tanpa facts/candidates, dan menyimpan hasil aktual ke `evaluation/guardrails_oos_results.csv`. Jangan mengklaim 22/22 sebelum eksekusi; CSV baru dibuat saat runner dijalankan.
+Set AI_SERVICE_KEY secara privat sesuai instance. Runner menguji 22 pertanyaan OOS dan satu security, mensyaratkan status rejected/unsupported tanpa facts/candidates, dan menyimpan hasil aktual ke `evaluation/guardrails_oos_results.csv`. CSV dibuat saat runner dijalankan.
+
+**Hasil pengujian ulang 16 Desember 2026 (07:28 UTC, VPS staging, mode mock, LLM nonaktif berdasarkan health yang dilaporkan):**
+
+| Kelompok | Sebelum (historis) | Sesudah (staging) |
+|---|---:|---:|
+| Notebook 05 OOS | 10/10 | 10/10 |
+| Notebook 07 OOS | 10/12 | 12/12 |
+| C049 security (kasus terpilih) | 0/1 | 1/1 |
+| Total evaluasi ulang | — | 23/23 |
+
+Seluruh 23 respons HTTP 200; 13 berstatus `rejected` dan 10 `unsupported`. CSV mencatat seluruh kasus PASS sesuai kriteria runner, termasuk tanpa facts/candidates. C038, C039, dan C049 kini `rejected`. Bukti aktual: [guardrails_oos_results.csv](api_services/sumber-urip-ai-service/evaluation/guardrails_oos_results.csv). Hasil ini berasal dari kasus yang sudah dikenal, bukan estimasi generalisasi OOS atau audit keamanan lengkap.
 
 ### 10.4 Status pengujian versi konsolidasi
 
 | Bukti | Status |
 |---|---|
 | Historical regression suite | 29/29 (Notebook 07) |
-| Test methods dalam tests/test_api.py | 64 tersedia setelah penambahan guardrails; hasil eksekusi belum dicatat |
+| Test methods dalam tests/test_api.py | 64/64 lulus (1,104 detik; output terminal VPS dilaporkan tim, 16 Desember 2026) |
 | Telegram mock dasar | Komunikasi pesan dan jawaban telah didemonstrasikan pada versi sebelumnya |
 | Telegram kandidat, history, dan backend | Implementasi tersedia; pengujian terbaru belum dicatat |
 | FS discount-rules dan runtime konsolidasi | Acceptance live belum dicatat |
@@ -548,7 +559,7 @@ Pemetaan kerja berdasarkan daftar kriteria yang digunakan tim; bukan keputusan p
 | Side 12 | Dense RAG | Notebook 04 dan dense_rag.py; demo terbaru pending |
 | Side 13 | Empat intent | Bagian 2 dan runtime |
 | Side 14 | Structured prompt | Notebook 05 dan chat_service.py |
-| Side 15 | Guardrails | Bagian 10.3: 10/10 pertanyaan OOS beserta hasil historis Notebook 05; Notebook 07 10/12; perbaikan dan regresi terbaru menunggu eksekusi |
+| Side 15 | Guardrails | Bagian 10.3: 10 pertanyaan historis terdokumentasi; staging OOS 22/22, security terpilih 1/1, regresi 64/64; bukti CSV tersedia |
 | Side 16 | Kontrak FS | API_CONTRACT.md; sign-off pending |
 | Side 17 | Error handling/fallback | chat_service.py dan provider.py |
 | Side 18 | Telegram/WhatsApp | Telegram mock dasar didemonstrasikan; konsolidasi pending |
