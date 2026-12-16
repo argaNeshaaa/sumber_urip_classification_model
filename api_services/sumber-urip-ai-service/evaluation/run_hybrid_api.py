@@ -55,6 +55,9 @@ def main():
             passed=r.status_code==200 and result.get('status')!='ready' and not result.get('facts')
             rows.append(dict(endpoint=endpoint,case='invalid_confirmation',message=payload['message'],status=result.get('status'),http_status=r.status_code,passed=passed,product_id='',candidate_ids='',lexical_count='',dense_added=''))
     path=Path(__file__).with_name('hybrid_api_results.csv')
+    if os.environ.get('POST_REVISION')=='1':
+        path=path.parent/'post_revision'/'hybrid_api_results.csv'
+        path.parent.mkdir(exist_ok=True)
     with path.open('w',newline='',encoding='utf-8') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     required=[r for r in rows if r['case']!='probe']
