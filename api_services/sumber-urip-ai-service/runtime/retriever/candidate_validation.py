@@ -72,9 +72,11 @@ def candidate_compatible(doc, query_words, normalize):
     if not nums<=attrs or not (words&TYPES)<=attrs or not (words&CATEGORIES)<=attrs:
         return False
     anchors=words-GENERIC-TYPES-CATEGORIES
-    # Preserve the requirement for positive non-generic identity evidence.
+    # A matching explicit model code plus a second numeric specification
+    # is also positive evidence (e.g. SCT-007 + 120/70-14). A lone size,
+    # voltage, generic category, or unmatched SKU is not sufficient.
     if not anchors:
-        return False
+        return len(nums)>=2 and any(re.fullmatch(r'[a-z][a-z0-9-]*\d[a-z0-9-]*',t) for t in nums)
     identity=_type_tokens(identity)
     missing=anchors-identity
     if not missing:
