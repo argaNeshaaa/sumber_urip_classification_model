@@ -25,7 +25,7 @@ python -u experiments/telegram_demo.py
 
 Ganti ID dengan akun yang diizinkan dan port dengan instance mock yang benar. Key harus sama dengan instance tersebut. Jangan commit credential, membuka secret di browser, atau menggunakan token yang sama pada beberapa polling process. Long polling tidak memerlukan webhook; hentikan webhook lama jika ada dan memang tidak lagi digunakan.
 
-Private chat di luar allowlist dan pesan grup diabaikan. Untuk menambah pengguna, hentikan adapter, ubah daftar ID dipisah koma, lalu jalankan ulang. Tidak perlu restart AI service.
+Pesan grup diabaikan. Private chat di luar allowlist memperoleh lima pesan trial total hanya pada mode mock; mode backend tetap mengabaikan akun non-allowlist. Kuota persisten SQLite (`TELEGRAM_QUOTA_DB`, default `~/.local/state/sumber-urip/telegram-quota.sqlite3`); jangan hapus database atau commit file tersebut. Batas global 100 pesan trial per hari UTC. /start, /help, /reset, input invalid gratis; /reset tidak mengembalikan kuota. Pertanyaan valid (termasuk OOS dan konfirmasi kandidat) dihitung sebelum dispatch. Kegagalan health preflight tidak mengurangi kuota, kegagalan sesudah reservasi tetap dihitung. Untuk menambah pengguna, hentikan adapter, ubah daftar ID dipisah koma, lalu jalankan ulang. Tidak perlu restart AI service.
 
 Kandidat maksimal 5 produk ditampilkan bernomor; balas nomor dalam 5 menit untuk mengonfirmasi pertanyaan asli. History terisolasi per User ID, maksimal 8 pesan, tersimpan di memori; /start, /reset dan restart menghapusnya. 
 
@@ -43,6 +43,8 @@ Hanya setelah operator menyetujui semua akun, cabang dan kategori pelanggan:
 Seluruh akun satu instance berbagi scope; belum ada RBAC individual. Gunakan instance/bot terpisah untuk scope berbeda atau implementasikan pemetaan identitas server. Adapter memeriksa mode health dan response; tidak fallback ke mock. Backend live belum diuji. Jangan buka bot publik dengan data operasional.
 
 ### Acceptance
+
+Jalankan `python -m unittest discover -s tests -v`. Uji lima pesan dari akun baru di luar allowlist, pesan keenam ditolak, reset/restart tidak mengembalikan kuota, akun allowlisted tetap bisa mengirim lebih dari lima, dan non-allowlist tidak dapat mengakses backend. Jangan klaim live sebelum pengujian aktual. Username bot dan URL publik diverifikasi dengan getMe sebelum dipublikasikan.
 
 Uji /start, harga produk, nama parsial, pilihan nomor, follow-up volume, stok, aturan diskon, diskon spesifik, input sensitif, akses cabang terlarang, akun tidak terdaftar dan /reset. Catat hasil serta screenshot tanpa secret/data sensitif. Jalankan secara persisten hanya setelah pengujian berhasil.
 
