@@ -48,6 +48,7 @@ class ChatResponse(BaseModel):
     reason: str|None=None
     routing: str|None=None
     model_intent: Intent|None=None
+    retrieval_trace: dict|None=None
 
 key_header=APIKeyHeader(name='X-API-Key',auto_error=False)
 def create_app(settings=None, transport=None):
