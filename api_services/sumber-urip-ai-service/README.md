@@ -203,3 +203,23 @@ Preserve baseline negative results before rerunning. Output candidate_validation
 
 
 Subfase 3.5.6B paired eligibility results (team-reported VPS output): official all 76/598 -> 422/598 (+346), grouped all 82/351 -> 276/351 (+194), official no_resolver_candidates 8/303 -> 222/303 (+214), grouped no_resolver_candidates 19/183 -> 143/183 (+124). No target eligibility losses in either split. Empty candidate sets official all 520 -> 171 and grouped all 269 -> 71; fallback subset official 295 -> 81 and grouped 164 -> 40. Negative evaluation using real MiniLM/FAISS mock hybrid: 5/5 unknown, 4/4 wrong-volume and 3/3 generic queries returned no candidates and no facts in hybrid chat. Paired validator benchmark wall time 18.29 s, max RSS 156256 KiB, zero process swaps, exit 0. This is validator eligibility, not Recall@5, ranking quality or chatbot accuracy. 121/486 fallback rows still exclude the labeled target; subsequent fusion cannot recover an ineligible target without additional evidence-based validation changes. No independent held-out set, live FS, or production deployment tested. CSV output exists locally; upload/row-level verification pending.
+
+
+### Baseline-preserving hybrid fusion — audit subfase 3.5.6C
+
+The revised hybrid_retriever preserves the primary lexical ranking under the 3.5.6B validator. Generate a lexical top-20 pool with the existing query preprocessing, retain only eligible IDs, and backfill from eligible IDs if a truncated pool lacks enough eligible hits. The relative cutoff is calculated from the best eligible lexical score. A secondary lexical view uses the revised noise and unit normalization, and appends only distinct eligible IDs into remaining top-5 slots. Dense top-10 retrieval runs only if slots remain; append distinct eligible dense hits, never evict lexical results. Lexical min .25, relative .75, dense min .50 remain unchanged. Dense failure returns the identical revised lexical list. No automatic product selection from ranking, no bypass of candidate eligibility, and no production activation. The top-20/top-10 pool sizes are provisional engineering choices, not calibrated optima.
+
+Baseline preservation here means the validated primary lexical list under the same current validator; it does NOT guarantee preservation of every candidate from unrestricted lexical raw or the existing lexical service. The earlier eligibility audit still excludes the target in 121/486 fallback rows; fusion cannot repair that exclusion. The secondary view may consume slots previously available to dense, so dense augmentation must be measured rather than assumed. Candidate pool broadening alone is not necessarily a quality gain since the retriever scores the whole catalog.
+
+Eight new deterministic test methods in tests/test_baseline_preserving_fusion.py cover primary order, secondary recovery, dense append, full lexical bypass, incompatible score cutoff, pool backfill, identical degraded fallback, unknown/spec protection and zero K (eight methods total, some combine checks). Expected 117 total methods, execution pending.
+
+Run on reviewer VPS:
+
+```bash
+python -m compileall -q app runtime tests evaluation experiments
+python -m unittest discover -s tests -p "test_baseline_preserving_fusion.py" -v
+python -m unittest discover -s tests -v
+HF_HUB_OFFLINE=1 /usr/bin/time -v python evaluation/run_fusion_benchmark.py
+```
+
+The paired fusion runner evaluates 949 historical rows x three methods (primary lexical, revised lexical, revised hybrid), all using the revised validator. It verifies lexical prefix preservation, no duplicate or ineligible candidates and top-5 size, counts secondary and dense target recovery separately, and reports Recall@K/MRR@5 per split. Output fusion_benchmark_metrics.csv, fusion_benchmark_predictions.csv and fusion_benchmark_checks.csv. It does not overwrite earlier retrieval benchmark CSVs. Per-row timing excludes shared eligibility for lexical views but includes it in hybrid, so do not compare those timings as fair end-to-end latency. API latency and full product resolution rebenchmark belong to 3.5.7. Historical synthetic labels used during development are not independent held-out validation. Negative regression and actual API dense contribution must be rechecked; no results claimed before execution.
