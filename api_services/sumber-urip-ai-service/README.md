@@ -82,3 +82,22 @@ Otorisasi cabang dan pelanggan berasal dari Express server, bukan browser. custo
 Lihat [DEPLOY_VPS.md](DEPLOY_VPS.md) untuk staging dan [FS_ACCEPTANCE.md](FS_ACCEPTANCE.md) untuk prosedur verifikasi live. Deployment VPS, respons diskon website, dan Telegram mock dasar telah dilaporkan/didemonstrasikan pada versi sebelumnya; hasil acceptance runtime konsolidasi belum dicatat. Jalankan verify_fs.py dengan kredensial staging yang disetujui, uji melalui website, dan catat hasil redacted serta sign-off.
 
 Guardrails bukan audit keamanan lengkap. Terapkan rate limiting pada proxy/Express; jangan membuka API diagnostik kepada publik. Tidak ada transaksi write, klaim SLA, atau klaim release production. Rangkuman evaluasi dan reviewer quest terdapat pada [README utama](../../README.md).
+
+
+### Dense engine — audit subfase 3.2
+
+Lexical remains the default. The optional `runtime/retriever/dense_retriever.py` provides a CPU MiniLM encoder (2 threads, batch 16) and normalized FAISS IndexFlatIP snapshot, with duplicate ID, shape, finite values, norms and result mapping validation. `Retriever(..., dense_encoder=encoder)` accepts the same encoder for mock and backend catalog snapshots; `search(query, method="dense")` explicitly requests dense ranking. No hybrid fusion, API configuration, automatic refresh integration or production activation in this subphase. Errors propagate to callers; lexical fallback and health metadata will be addressed in subsequent integration. Dense scores are suggestions, not authorization to fetch facts.
+
+Install optional dependencies in a staging virtual environment only:
+
+```bash
+python -m pip install --no-cache-dir torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+python -m pip install --no-cache-dir -r requirements-dense.txt
+python -m pip check
+python -m unittest discover -s tests -v
+GEMINI_API_KEY='' python experiments/dense_rag.py "harga Federal Oil Matic 1 liter"
+```
+
+The standalone demo now uses the reusable engine without monkey patching. Its dense candidate list is independent of the lexical chatbot response; this is not yet end-to-end hybrid RAG. New tests exercise real FAISS with fake deterministic embeddings and skip when FAISS is absent. Actual MiniLM inference is checked separately through the demo. Existing 64 regression tests passed on staging after dependency installation (1.448 s, team-reported); the expanded suite is pending execution.
+
+Subfase 3.1 staging smoke test (team-reported, 16 December 2026): Python 3.13.5, torch 2.15.0+cpu, sentence-transformers 5.7.0, FAISS 1.16.1, 446 x 384 embeddings; model load 4.944 s, catalog encoding 8.396 s, single query encode/search 0.012 s. The correct SKU OLI-0006 ranked second behind OLI-0008 on "Federal Oil Matic 1 liter". This supports conservative candidate validation, not dense-only automatic selection. Peak memory and API latency have not been benchmarked.
