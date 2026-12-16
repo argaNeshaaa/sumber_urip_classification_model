@@ -259,3 +259,26 @@ Reviewer VPS team-reported resource evidence, 2026-12-16T09:22:27+00:00: staging
 Additional hybrid recheck P95 concurrency 1/2/4: 28.20/100.14/229.71 ms; P99 40.92/116.20/236.01 ms; 180/180 semantic checks. These timing results remain provisional due to previously documented VPS clock anomalies. The original hybrid baseline latency CSVs were overwritten by the recheck before backup; the subsequent resource_recheck copies contain recheck data, not original baseline. Original aggregate metrics survive in prior terminal evidence, original per-request samples are not verified recoverable. Do not label overwritten files as pre-revision baseline.
 
 Benchmark execution is complete with explicit limitations: historical resolution parity targets not achieved by hybrid; lexical negative diagnostics 1/6; reliable latency acceptance unresolved; both process memory targets met. No production readiness claim, no independent held-out generalization claim. Evidence remains team-reported and local CSV publication/verification pending for 3.5.8. No runtime or deployment changes.
+
+
+### End-to-end RAG acceptance — audit subfase 3.6 (mock + live Gemini)
+
+The evaluation runner `evaluation/run_e2e_rag.py` targets isolated HTTP loopback port 8004 only, requires healthy mock hybrid with LLM enabled, and never sends the AI service key to another host. It expects the known dense augmentation query "harga Federal Oil motor" to append OLI-0009, based on the published post-revision API evidence. Dense origin is inferred from the lexical-prefix ordering invariant and retrieval_trace counters. It first requires needs_clarification with no facts/sources and deterministic generation. Only if the observed dense candidate is present does the test client explicitly confirm it. It compares confirmed /retrieve (deterministic reference, LLM bypass) with confirmed /chat (live configured Gemini), requiring identical structured facts and sources and exact membership in approved answer templates, plus generation=llm_validated. Confirmation recomputes hybrid suggestions; this is a two-turn flow, not single-request automatic dense selection. Exact-SKU stock and discount controls exercise generation independently. Unknown, wrong volume, OOS and invalid confirmations must return no facts/candidates and deterministic generation.
+
+Expected 12 checks: 3 dense suggestion/confirmation/generation, 4 stock/discount reference/live, 5 negative cases. Up to 3 external Gemini calls on the normal passing path. A validated fallback is safe behavior but fails the live-generation acceptance criterion; no quota or model availability assumptions. All output is timestamped under evaluation/e2e_rag/ with mock request/response JSON, health, CSV and summary; no key or headers saved. Execution pending. Do not publish live FS responses or credentials.
+
+Run from the reviewer service directory using its existing CPU dense environment. Confirm GEMINI_API_KEY and GEMINI_MODEL in .env are configured privately for an available model; do not print values of keys. Clear inherited GEMINI_API_KEY/GEMINI_MODEL overrides so --env-file can load the intended settings. Start only the isolated staging process:
+
+```bash
+unset GEMINI_API_KEY GEMINI_MODEL
+DATA_MODE=mock RETRIEVAL_MODE=hybrid HF_HUB_OFFLINE=1 \
+python -m uvicorn app.main:app --env-file .env --host 127.0.0.1 --port 8004 --workers 1
+```
+
+In a second terminal with the same virtualenv and working directory, export AI_SERVICE_KEY privately from .env, inspect /health, then run:
+
+```bash
+AI_BASE_URL=http://127.0.0.1:8004 python evaluation/run_e2e_rag.py
+```
+
+Inspect results.csv and summary.json in the printed run directory. Record generation failures rather than treating deterministic fallback as proof of live Gemini. This is mock-data live generation acceptance only; no live FS, hybrid Docker deployment or reviewer sign-off. An authorized live FS acceptance must be scoped separately (including permission to send any relevant answer templates to Gemini). No production change.
