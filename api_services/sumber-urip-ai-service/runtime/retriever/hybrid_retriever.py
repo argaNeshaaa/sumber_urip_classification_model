@@ -1,46 +1,10 @@
 """Conservative lexical-first candidate fusion; no automatic product resolution."""
 import logging
-from difflib import SequenceMatcher
-from product_matching import tokens, product_normalize, STOP, GENERIC, CONJUNCTION
+from product_matching import tokens, product_normalize, STOP, GENERIC
 
 LOG = logging.getLogger('uvicorn.error')
-# Explicit type tokens must agree. Numeric specs are always checked separately.
-TYPES = {'matic','gardan','sport','bebek','diesel','synthetic','sintetik','tubeless','tube','dot'}
-
-def compatible_ids(retriever, query):
-    q = product_normalize(query, retriever.normalize)
-    ts = set(tokens(q)) - STOP
-    if not ts or CONJUNCTION.search(q):
-        return set()
-    nums = {t for t in ts if any(c.isdigit() for c in t)}
-    words = ts - nums
-    anchors = words - GENERIC - TYPES
-    if not anchors:
-        return set()
-    valid = set()
-    for d in retriever.docs:
-        attrs = set(tokens(product_normalize(' '.join(str(d.get(k) or '') for k in
-                    ('product_id','canonical_name','brand','category','subcategory','size_spec')), retriever.normalize)))
-        # Require explicit category words too (oli/oil are equivalent).
-        category_terms = words & {'oli','minyak','ban','aki','filter','busi','jasa','servis'}
-        if 'oil' in attrs:
-            attrs.add('oli')
-        # Require all explicit numeric, category and product-type constraints.
-        if not nums <= attrs or not (words & TYPES) <= attrs or not category_terms <= attrs:
-            continue
-        name = set(tokens(product_normalize(d['canonical_name'], retriever.normalize)))
-        brand = set(tokens(product_normalize(d.get('brand') or '', retriever.normalize)))
-        identity = name | brand
-        # At most one minor misspelling, backed by another exact identity token.
-        missing = anchors - identity
-        if not missing:
-            valid.add(d['product_id'])
-        elif len(missing) == 1 and anchors & identity:
-            word = next(iter(missing))
-            if len(word) >= 4 and any(len(t) >= 4 and not any(c.isdigit() for c in t)
-                   and SequenceMatcher(None,word,t,autojunk=False).ratio() >= .80 for t in identity):
-                valid.add(d['product_id'])
-    return valid
+# Compatibility validation is independent of the unchanged fusion policy.
+from candidate_validation import compatible_ids, TYPES
 
 def dense_product_query(query, normalize):
     """Remove conversational noise, preserving order and explicit specifications.
