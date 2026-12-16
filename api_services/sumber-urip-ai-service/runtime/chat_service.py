@@ -114,6 +114,8 @@ class ChatService:
             logging.getLogger('uvicorn.error').warning('retrieval_failed type=%s',type(exc).__name__)
             return out('unavailable','Data belum dapat diakses.',success=False)
         status=ctx['status']; base.update(sources=ctx.get('sources',[]),candidates=ctx.get('candidates',[]),facts=ctx.get('facts',{}))
+        if 'retrieval_trace' in ctx:
+            base['retrieval_trace']=ctx['retrieval_trace']
         if status=='needs_clarification':
             reasons={'branch_required':'Cabang mana yang ingin diperiksa?','branch_ambiguous':'Pilih satu cabang terlebih dahulu.','customer_required':'Kategori pelanggan apa yang dimaksud?','customer_ambiguous':'Pilih satu kategori pelanggan.','customer_scope_conflict':'Kategori pelanggan tidak sesuai konteks yang diotorisasi backend.'}
             reason=ctx.get('reason')
