@@ -132,7 +132,16 @@ Berdasarkan [audit_report.json](data/processed/notebook01/audit_report.json), di
 | cek_stok | 469 |
 | lainnya | 407 |
 
-Rasio terbesar/terkecil 1,35:1 menunjukkan ketimpangan relatif ringan pada train. Konfigurasi LR terpilih menggunakan weight=none; resampling tidak diterapkan. Evaluasi menggunakan Macro F1 agar setiap kelas berbobot sama. Grouped test memiliki distribusi berbeda (150, 67, 134, 99); hasil per kelas tetap perlu diperhatikan.
+Rasio terbesar/terkecil adalah 549/407 ≈ 1,35:1, menunjukkan ketimpangan relatif ringan pada grouped train. Untuk menilai penanganannya, Notebook 02 menguji Logistic Regression dengan `class_weight=None` (`weight=none` dalam artefak) dan `class_weight='balanced'` (pembobotan kelas berbanding terbalik dengan frekuensi kelas). Perbandingan berikut menggunakan split grouped, fitur Word + Character TF-IDF (`word_char`), C=4, dan validation set yang sama (439 data); hanya class weighting yang dibedakan.
+
+| Class weighting | Accuracy | Macro Precision | Macro Recall | Macro F1 (validation) |
+|---|---:|---:|---:|---:|
+| None (terpilih) | 97,04% | 96,86% | 96,21% | **96,51%** |
+| Balanced | 95,90% | 95,63% | 94,95% | 95,23% |
+
+Konfigurasi tanpa pembobotan kelas unggul 1,28 percentage points pada Macro F1 validation. Oleh karena itu, untuk konfigurasi LR terpilih, class weighting balanced tidak digunakan. Resampling tidak diterapkan karena ketimpangan train relatif ringan dan konfigurasi tanpa pembobotan memberikan hasil validation yang lebih baik dibandingkan balanced pada eksperimen tersebut. Resampling sendiri tidak diuji secara terpisah, sehingga tidak diklaim lebih buruk. Macro F1 digunakan agar setiap kelas berbobot sama dalam evaluasi. Grouped test memiliki distribusi berbeda (150, 67, 134, 99); hasil per kelas tetap perlu diperhatikan. Hasil ini merupakan evaluasi validation historis, bukan skor test atau bukti bahwa class weighting selalu merugikan.
+
+Bukti: [tuning_results.csv](data/processed/notebook02/tuning_results.csv) (filter `split=grouped`, `family=LR`, `feature=word_char`, `C=4`) dan [metadata model terpilih](data/processed/notebook02/model/metadata.json).
 
 ## 6. Intent Classification
 
@@ -494,7 +503,7 @@ Pemetaan kerja berdasarkan daftar kriteria yang digunakan tim; bukan keputusan p
 | Main 5 | Proprietary GenAI | Notebook 05, Gemini dan validasi |
 | Main 6 | Model comparison | Notebook 02, LR vs SVM |
 | Main 7 | REST API online dan FS | FastAPI/VPS dilaporkan; acceptance konsolidasi pending |
-| Side 8 | Class balance | Bagian 5, distribusi kelas dan alasan tanpa resampling |
+| Side 8 | Class balance | Bagian 5: distribusi kelas, eksperimen None vs Balanced (Macro F1 96,51% vs 95,23%), alasan pemilihan dan bukti tuning; dokumentasi lengkap |
 | Side 9 | Hyperparameter tuning | Bagian 6, baseline vs tuned |
 | Side 10 | Held-out test | Notebook 02/07, hasil historis |
 | Side 11 | Training model tambahan | Belum dipenuhi sebagai fitur tambahan |
