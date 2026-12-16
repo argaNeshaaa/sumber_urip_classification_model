@@ -125,3 +125,20 @@ Expected 10 new tests (5 deterministic candidate-fusion tests, 5 mock-chat tests
 
 
 Subfase 3.3 verification (team-reported VPS output, 16 December 2026): all six mock chat scenarios behaved as expected (exact volume resolves OLI-0006, ambiguous variants retained, extra word and typo require confirmation, unknown product has no candidates/facts, flight-ticket question rejected). Initial demo logged lexical=2 dense_added=0. A follow-up direct diagnostic of 15 queries yielded one query with dense augmentation, six with lexical-only candidates, and eight with no candidates. For "Federal Oil", six IDs passed compatibility; final ranking retained lexical OLI-0006 (0.7556), OLI-0005 (0.7102), OLI-0008 (0.6389), OLI-0007 (0.5813), then appended dense OLI-0009 (0.5236). This establishes real model candidate fusion at component level, not necessarily dense contribution in the normal chat route (resolver candidates may bypass fusion). Six brand-plus-descriptor queries containing pelumas/mesin returned no compatible IDs; unknown xyzxyz and incompatible 2 L also returned none. The former illustrate restricted semantic coverage, the latter desirable conservative rejection. No thresholds were changed. Component strategy verified; actual dense contribution through the chat/API path, generalization/recall, and Gemini end-to-end remain to be demonstrated. No production activation.
+
+
+### Hybrid API and catalog lifecycle — audit subfase 3.4
+
+Set RETRIEVAL_MODE=hybrid for a staging instance with optional CPU dependencies installed. Default lexical; invalid values fail startup. One encoder per service instance, reused across successful catalog refreshes. The active catalog is sorted and fingerprinted using SHA-256 over normalized JSON metadata (not prices or stock). Unchanged snapshots are reused; changed snapshots are rebuilt under the cache lock before publication. Failed FS refresh does not serve expired data or mock fallback. Dense initialization/index failures retain lexical retrieval with hybrid compatibility and confirmation rules; backend degraded snapshots retry at refresh, mock startup degradation requires restart. Dense query failures are logged and reflected in last-search degradation state. Health does not force a refresh or probe FS/Gemini.
+
+Staging only, with dependencies from subfase 3.1 and python-dotenv available:
+
+```bash
+python -m compileall -q app runtime tests evaluation experiments
+python -m unittest discover -s tests -v
+DATA_MODE=mock RETRIEVAL_MODE=hybrid GEMINI_API_KEY='' HF_HUB_OFFLINE=1 python -m uvicorn app.main:app --env-file .env --host 127.0.0.1 --port 8004 --workers 1
+```
+
+Second terminal: load AI_SERVICE_KEY privately from .env, set AI_BASE_URL=http://127.0.0.1:8004, then python evaluation/run_hybrid_api.py and python evaluation/run_guardrails.py. Runner saves hybrid_api_results.csv and reports real dense additions via retrieval_trace. Probe responses are exploratory, not labeled relevance benchmark. Required 12 cases must pass; dense contribution through the API must be inspected separately (not guaranteed by exit code). Expected 92 total test methods (10 added); execution pending. Backend tests use HTTPX MockTransport and fake encoder with real FAISS, not live FS. No Docker image modification or production activation; measure running API RSS and concurrent memory before production. Existing Dockerfile only installs lexical dependencies.
+
+Health fields: retrieval_mode (requested), effective_retrieval_mode (index availability), dense_available, retrieval_degraded (startup/index unavailable or most recent dense search failed), catalog_refresh_failed (last attempted refresh failed). Health status ok remains local liveness, not backend readiness. Optional retrieval_trace on authenticated chat/retrieve describes candidate fusion only, with lexical_count, dense_added, dense_available and dense_search_failed; null/absent means the fusion path was not invoked. No product selection from dense scores alone.
