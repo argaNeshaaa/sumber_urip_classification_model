@@ -82,6 +82,9 @@ def main():
                     else:
                         if trial:
                             try:
+                                # Do not consume quota when the pre-dispatch health check fails.
+                                if quota.remaining(uid)>0:
+                                    check_mode()
                                 permitted,remaining=quota.reserve(uid,update['update_id'])
                             except Exception:
                                 call('sendMessage',{'chat_id':chat['id'],'text':'Maaf, layanan AI sedang tidak tersedia.'}); continue
@@ -92,6 +95,11 @@ def main():
                                 elif remaining==-1:
                                     call('sendMessage',{'chat_id':chat['id'],'text':'Kuota demo harian sedang habis. Silakan coba besok.'})
                                 continue
+                        # Bound volatile trial histories independently of the persistent quota.
+                        if trial and uid not in histories and len(histories)>=len(users)+200:
+                            oldest=next((x for x in histories if x not in users),None)
+                            if oldest is not None:
+                                histories.pop(oldest,None); pending.pop(oldest,None)
                         histories.setdefault(uid,deque(maxlen=8))
                         original=message
                         confirmed=None
@@ -102,7 +110,7 @@ def main():
                                 original=selection[0]
                                 confirmed=selection[1][index]['product_id']
                         try:
-                            check_mode()
+                            if not trial: check_mode()
                             payload={'message':original,'branch_id':branch,'allowed_branch_ids':[branch],
                                      'customer_type':customer,'history':list(histories[uid]),
                                      'allowed_customer_types':sorted(customers)}
