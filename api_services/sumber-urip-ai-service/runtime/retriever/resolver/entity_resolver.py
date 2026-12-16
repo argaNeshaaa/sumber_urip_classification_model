@@ -73,6 +73,27 @@ class EntityResolver:
         self.branch=AliasIndex((r[key],r['branch_id']) for r in branches for key in ('alias','branch_id'))
         self.customer=AliasIndex((r['alias'],r['customer_type']) for r in customers)
 
+    def _weak_alias_conflict(self, text, entities, product):
+        """A short alias cannot establish identity amid unexplained product words.
+
+        Preserve specific canonical names, explicit IDs and standalone service
+        phrases. This check only removes authority; it never selects another ID.
+        """
+        from product_matching import tokens, STOP
+        noise = STOP | {'tanya','permisi','coba','info','sekarang','brp','ga','gak',
+                        'nggak','tidak','kah','berapa','satuan','satuannya','persen',
+                        'khusus','bisa','dikasih','mohon','available','nyetok',
+                        'kosong','ongkos','eceran'}
+        query = self.matcher.query(text, entities)
+        remaining = set(tokens(query)) - noise
+        for match in product['matches']:
+            alias_tokens = set(tokens(match['alias']))
+            # Single-word aliases (including generic service sub-items) may
+            # resolve only if no other product evidence remains unexplained.
+            if len(alias_tokens) == 1 and remaining - alias_tokens:
+                return True
+        return False
+
     def extract(self, text):
         p=self.product.exact(text)
         entities={'branch':self.branch.exact(text),'customer_type':self.customer.exact(text)}
@@ -85,6 +106,10 @@ class EntityResolver:
                 if improved['candidate_ids'] or p['status']=='not_found':
                     p=improved
                 elif any(c.isdigit() for c in self.matcher.query(text,entities)):
+                    p=improved
+                elif p['status']=='resolved' and self._weak_alias_conflict(text,entities,p):
+                    # Do not preserve a misleading partial alias as the only
+                    # confirmation choice; allow candidate retrieval instead.
                     p=improved
         p['candidates']=[self.catalog[i] for i in p['candidate_ids']]
         return {'product':p,**entities}
