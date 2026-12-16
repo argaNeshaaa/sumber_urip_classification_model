@@ -158,11 +158,13 @@ class ContextBuilder:
             pid=confirmed_product_id
         elif p['status']=='resolved': pid=p['id']
         else:
+            trace=None
             if p['candidate_ids']:
                 candidates=[self.r.by_id[i] for i in p['candidate_ids']]
             elif self.r.hybrid:
                 from hybrid_retriever import hybrid_candidates
                 candidates=hybrid_candidates(self.r,self.r.resolver.matcher.query(message,e))
+                trace={'strategy':'lexical_first','lexical_count':sum(d['method']=='lexical' for d in candidates),'dense_added':sum(d['method']=='dense' for d in candidates),'dense_available':self.r.dense,'dense_search_failed':self.r.dense_search_failed}
             elif self.r.resolver.matcher is not None:
                 # No arbitrary top-5 for unknown text. Low-confidence lexical matches
                 # remain suggestions and cannot authorize a fact lookup.
@@ -175,7 +177,7 @@ class ContextBuilder:
                     candidates=[d for d in candidates if d['score']>=max(.25,top*.75)]
             else:
                 candidates=self.r.search(message,k=5)
-            return {**result,'reason':'product_'+p['status'],'candidates':[{k:d[k] for k in ('product_id','canonical_name','category','brand')} for d in candidates]}
+            return {**result,**({'retrieval_trace':trace} if trace is not None else {}),'reason':'product_'+p['status'],'candidates':[{k:d[k] for k in ('product_id','canonical_name','category','brand')} for d in candidates]}
         if b['status']=='ambiguous' and intent=='cek_stok': return {**result,'reason':'branch_ambiguous'}
         if c['status']=='ambiguous' and intent=='tanya_diskon': return {**result,'reason':'customer_ambiguous'}
         bid=b['id'] or branch_id; ct=c['id'] or customer_type
