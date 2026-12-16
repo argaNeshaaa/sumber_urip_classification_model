@@ -21,8 +21,12 @@ def compatible_ids(retriever, query):
     for d in retriever.docs:
         attrs = set(tokens(product_normalize(' '.join(str(d.get(k) or '') for k in
                     ('product_id','canonical_name','brand','category','subcategory','size_spec')), retriever.normalize)))
-        # Require all explicit numeric and product-type constraints.
-        if not nums <= attrs or not (words & TYPES) <= attrs:
+        # Require explicit category words too (oli/oil are equivalent).
+        category_terms = words & {'oli','minyak','ban','aki','filter','busi','jasa','servis'}
+        if 'oil' in attrs:
+            attrs.add('oli')
+        # Require all explicit numeric, category and product-type constraints.
+        if not nums <= attrs or not (words & TYPES) <= attrs or not category_terms <= attrs:
             continue
         name = set(tokens(product_normalize(d['canonical_name'], retriever.normalize)))
         brand = set(tokens(product_normalize(d.get('brand') or '', retriever.normalize)))
@@ -63,4 +67,6 @@ def hybrid_candidates(retriever, query, k=5, dense_min_score=.50):
         LOG.warning('dense_search_degraded type=%s', type(exc).__name__)
         return lexical
     seen = {d['product_id'] for d in lexical}
-    return (lexical + [d for d in dense if d['product_id'] not in seen])[:k]
+    result = (lexical + [d for d in dense if d['product_id'] not in seen])[:k]
+    LOG.info('hybrid_candidates lexical=%d dense_added=%d', len(lexical), sum(d['method']=='dense' for d in result))
+    return result
