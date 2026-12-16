@@ -12,7 +12,7 @@ Sumber Urip AI adalah chatbot berbahasa Indonesia untuk admin dan kasir Kios Sum
 
 Sistem menggabungkan Machine Learning, entity resolution, information retrieval, business rules, dan Generative AI. AI service bersifat read-only; database, otorisasi pengguna dan transaksi tetap menjadi tanggung jawab aplikasi Full-Stack (FS).
 
-**Status release:** v0.7.0 staging, branch konsolidasi `capstone/reviewer-checklist` dengan runtime dari `feature/improved-product-resolution`. Pipeline Notebook 01–07 telah dievaluasi. Deployment VPS dan respons diskon website serta komunikasi dasar Telegram dalam mode mock telah dilaporkan/didemonstrasikan oleh tim. Hasil tersebut bukan bukti bahwa seluruh perubahan konsolidasi sudah terdeploy atau lulus regression test. Integrasi backend tersedia dalam kode; acceptance live untuk versi konsolidasi masih diperlukan. 
+**Status release:** v0.7.0 staging, branch audit `feature/audit-completion` (berasal dari konsolidasi runtime). Pipeline Notebook 01–07 telah dievaluasi. Deployment VPS dan respons diskon website serta komunikasi dasar Telegram dalam mode mock telah dilaporkan/didemonstrasikan oleh tim. Hasil tersebut bukan bukti bahwa seluruh perubahan konsolidasi sudah terdeploy atau lulus regression test. Integrasi backend tersedia dalam kode; acceptance live untuk versi konsolidasi masih diperlukan. 
 
 ### Panduan reviewer
 
@@ -85,7 +85,7 @@ Backend FS menyediakan /price, /stock, /discount, /discount-rules dan /catalog. 
 | Data & ML | Python, Pandas, NumPy, scikit-learn, Joblib |
 | Intent classification | Word + Character TF-IDF, Logistic Regression, Linear SVM (pembanding) |
 | Entity extraction | Alias dictionary, normalized volume, partial/reordered token matching, conservative fuzzy suggestions |
-| Information retrieval | TF-IDF lexical retrieval; multilingual MiniLM + FAISS sebagai eksperimen dense retrieval |
+| Information retrieval | TF-IDF lexical (default); multilingual MiniLM + FAISS sebagai optional hybrid runtime staging |
 | Generative AI | Google Gemini API, structured facts, response validation, deterministic fallback |
 | API | FastAPI, Pydantic, Uvicorn, HTTPX |
 | Messaging | Telegram Bot API, BotFather, HTTPX long polling |
@@ -204,7 +204,23 @@ Evaluasi pada 351 query produk dari grouped test Notebook 04:
 | TF-IDF lexical | 89,74% | 97,72% | 99,72% | 0,9381 |
 | MiniLM + FAISS | 27,64% | 41,60% | 50,43% | 0,3853 |
 
-TF-IDF dipilih sebagai retrieval default karena memberikan hasil lebih baik pada katalog dan dataset evaluasi ini. Dense retrieval tetap disimpan sebagai eksperimen pembanding. Recall@5 mengukur keberadaan produk target dalam lima kandidat teratas, bukan akurasi jawaban chatbot.
+TF-IDF dipilih sebagai retrieval default karena memberikan hasil lebih baik pada katalog dan dataset evaluasi ini. Dense retrieval tetap menjadi pembanding dan telah diintegrasikan sebagai optional hybrid runtime staging; lihat bagian 8.1. Recall@5 mengukur keberadaan produk target dalam lima kandidat teratas, bukan akurasi jawaban chatbot.
+
+### 8.1 Hybrid RAG runtime — hasil audit Subfase 3.5
+
+Mode `RETRIEVAL_MODE=hybrid` menggunakan multilingual MiniLM (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`) dan FAISS IndexFlatIP dengan embedding ternormalisasi. TF-IDF tetap primary; kandidat lexical tervalidasi dipertahankan dan dense hanya mengisi slot Top-5 yang kosong. Katalog backend dapat membangun ulang index saat metadata aktif berubah; fakta harga/stok/diskon tetap berasal dari provider berotorisasi, bukan vector index. FAISS merupakan vector similarity index, bukan database operasional. Dense error memakai fallback lexical tervalidasi. Mode default tetap lexical; Docker existing belum diuji sebagai image hybrid.
+
+| Evaluasi historical retrieval (949 rows) | Official | Grouped |
+|---|---:|---:|
+| Lexical raw Recall@5 sebelum revisi | 99,50% | 99,72% |
+| Dense raw Recall@5 sebelum revisi | 54,68% | 50,43% |
+| Hybrid filtered Recall@5 sebelum revisi | 12,54% | 23,36% |
+| Hybrid filtered Recall@5 setelah revisi | 69,57% | 78,63% |
+| Revised primary lexical Recall@5 (validator identik) | 69,57% | 78,63% |
+
+Candidate validation memulihkan 540 target eligibility tanpa kehilangan target lama. Fusion mempertahankan 949/949 lexical prefixes, tetapi secondary lexical dan dense masing-masing menghasilkan **0 tambahan target recovery** pada ablation. Dense ditambahkan pada tiga evaluation rows; ini bukan peningkatan recall. Dalam mock API aktual, dua query masing-masing melalui /chat dan /retrieve menghasilkan empat response dengan dense augmentation dan konfirmasi tetap wajib.
+
+Gemini merupakan constrained answer selection dari allowed_answers, dengan deterministic fallback. Pengujian hybrid terbaru dilakukan dengan Gemini nonaktif; live acceptance gabungan embedding + FAISS + Gemini dan FS masih diperlukan. Tidak ada klaim hybrid lebih akurat dari lexical atau sudah terdeploy production.
 
 ### Routing diskon
 
@@ -319,6 +335,37 @@ Seluruh 23 respons HTTP 200; 13 berstatus `rejected` dan 10 `unsupported`. CSV m
 
 Jumlah test methods bukan jumlah test yang lulus. Jangan menggabungkan skor historis dengan klaim performa runtime baru.
 
+### 10.5 Post-revision benchmark & final acceptance — 16 Desember 2026
+
+Hasil terminal reviewer VPS dilaporkan tim; evaluasi mock, Gemini nonaktif, satu worker untuk API. Historical product resolution memakai fixed price intent (949 rows per mode), bukan akurasi chatbot end-to-end.
+
+| Mode | Split | Coverage sebelum | Coverage sesudah |
+|---|---|---:|---:|
+| Lexical | Official | 587/598 (98,16%) | 590/598 (98,66%) |
+| Lexical | Grouped | 348/351 (99,15%) | 349/351 (99,43%) |
+| Hybrid | Official | 304/598 (50,84%) | 513/598 (85,79%) |
+| Hybrid | Grouped | 188/351 (53,56%) | 310/351 (88,32%) |
+
+Coverage = correct resolved + target dalam lima kandidat pertama, dibagi total. Wrong automatic resolution turun dari empat menjadi nol per mode; hybrid empty rows turun dari 449 menjadi 122. Official/grouped dapat memiliki overlap dan agregat bersifat deskriptif.
+
+| Pengujian | Hasil |
+|---|---|
+| Regression methods | 117/117 |
+| Newly authored positive diagnostics | 12/12 per mode |
+| Newly authored negative diagnostics | Lexical 1/6; hybrid 6/6 |
+| API semantic checks | 360/360 |
+| Required hybrid API acceptance | 12/12 |
+| Exploratory API probes | 22/22; empat dense additions |
+| Guardrails | 23/23 |
+| Peak RSS lexical / hybrid | 185236 / 1038668 KiB; keduanya di bawah 1,5 GiB |
+| Latency P95 concurrency 4 (provisional) | Lexical 35,33 ms; hybrid 216,40 ms |
+
+Terdapat 25/180 lexical dan 48/180 hybrid latency samples nonpositive; clock diagnostic juga menemukan interval negatif. Latency dan throughput tidak dapat disahkan sebagai SLA. Original hybrid raw timing baseline tertimpa pada resource recheck; agregat asli tersedia dalam catatan terminal yang ditranskripsikan. Pengukuran RSS adalah proses, bukan cgroup Docker.
+
+**Partial engineering acceptance: 10 PASS, 3 FAIL, 1 INCONCLUSIVE.** Hybrid tidak mencapai lexical parity; lexical menghasilkan kandidat incompatible pada lima negative queries, tanpa fakta otomatis. Safety gain berasal terutama dari validator, bukan dense model. Pertahankan lexical default existing dan hybrid optional staging; periksa keamanan kandidat/konfirmasi lexical sebelum rollout. Tidak ada perubahan production.
+
+Bukti dan protokol publikasi: [Final acceptance & evidence](api_services/sumber-urip-ai-service/evaluation/FINAL_ACCEPTANCE.md), [verifier](api_services/sumber-urip-ai-service/evaluation/verify_final_evidence.py), [service README](api_services/sumber-urip-ai-service/README.md). Raw CSV masih lokal pada VPS saat dokumentasi ini dibuat; publikasi dan verifikasi remote pending. Dataset historis sintetis digunakan selama pengembangan; diagnostic baru tidak memiliki exact normalized-text overlap, tetapi bukan independent held-out real-user set.
+
 ## 11. Getting Started — Standalone AI Service
 
 ### Prerequisites
@@ -333,7 +380,7 @@ Tidak diperlukan GPU, FAISS, Google Colab, atau Google Drive untuk menjalankan r
 ### 11.1 Clone repository
 
 ```bash
-git clone --branch capstone/reviewer-checklist https://github.com/argaNeshaaa/sumber_urip_classification_model.git
+git clone --branch feature/audit-completion https://github.com/argaNeshaaa/sumber_urip_classification_model.git
 cd sumber_urip_classification_model/api_services/sumber-urip-ai-service
 ```
 
@@ -359,6 +406,7 @@ Masukkan key yang dihasilkan ke dalam `.env`:
 ```dotenv
 AI_SERVICE_KEY=REPLACE_WITH_RANDOM_SECRET_AT_LEAST_32_CHARACTERS
 DATA_MODE=mock
+RETRIEVAL_MODE=lexical
 ENABLE_DOCS=true
 AI_PORT=8000
 GEMINI_API_KEY=
@@ -534,7 +582,7 @@ Sebelum redeploy, tarik branch konsolidasi, jalankan compileall dan unittest, la
 
 | Eksperimen | Fungsi | Status |
 |---|---|---|
-| Dense RAG — MiniLM + FAISS | Pembanding retrieval kandidat | Benchmark historis tersedia; demo end-to-end terbaru belum diverifikasi |
+| Dense RAG — MiniLM + FAISS | Optional hybrid retrieval kandidat | Runtime mock API staging terverifikasi; live FS/Gemini dan Docker hybrid pending |
 | Local LLM — Ollama | Alternatif pemilihan jawaban lokal | Adapter eksperimental; belum diuji inference/deployment |
 
 Keduanya opsional dan tidak menggantikan runtime lexical/Gemini. Local LLM tidak otomatis menjadi fallback Gemini dan bukan training model tambahan. Lihat [experiments README](api_services/sumber-urip-ai-service/experiments/README.md).
@@ -556,10 +604,10 @@ Pemetaan kerja berdasarkan daftar kriteria yang digunakan tim; bukan keputusan p
 | Side 9 | Hyperparameter tuning | Bagian 6, baseline vs tuned |
 | Side 10 | Held-out test | Notebook 02/07, hasil historis |
 | Side 11 | Training model tambahan | Belum dipenuhi sebagai fitur tambahan |
-| Side 12 | Dense RAG | Notebook 04 dan dense_rag.py; demo terbaru pending |
+| Side 12 | Dense RAG | Bagian 8.1 dan 10.5: MiniLM + FAISS runtime mock API terverifikasi; live generation/FS dan production pending |
 | Side 13 | Empat intent | Bagian 2 dan runtime |
 | Side 14 | Structured prompt | Notebook 05 dan chat_service.py |
-| Side 15 | Guardrails | Bagian 10.3: 10 pertanyaan historis terdokumentasi; staging OOS 22/22, security terpilih 1/1, regresi 64/64; bukti CSV tersedia |
+| Side 15 | Guardrails | Bagian 10.3: 10 pertanyaan historis terdokumentasi; staging OOS 22/22, security terpilih 1/1, regresi terbaru 117/117 (bagian 10.5); bukti guardrail sebelumnya tersedia, publikasi post-revision pending |
 | Side 16 | Kontrak FS | API_CONTRACT.md; sign-off pending |
 | Side 17 | Error handling/fallback | chat_service.py dan provider.py |
 | Side 18 | Telegram/WhatsApp | Telegram mock dasar didemonstrasikan; konsolidasi pending |
@@ -584,7 +632,10 @@ sumber_urip_classification_model/
 │       │           └── product_matching.py
 │       ├── tests/                 # Integration tests
 │       ├── evaluation/
-│       │   └── run_guardrails.py   # Runner bukti OOS aktual
+│       │   ├── run_guardrails.py   # Runner bukti OOS aktual
+│       │   ├── run_post_revision_resolution.py
+│       │   ├── verify_final_evidence.py
+│       │   └── FINAL_ACCEPTANCE.md
 │       ├── Dockerfile
 │       ├── docker-compose.yml
 │       ├── requirements.txt
@@ -620,7 +671,7 @@ sumber_urip_classification_model/
 - Guardrails bukan audit keamanan lengkap. Telegram memakai shared scope, history volatil, dan belum memiliki RBAC individual.
 - Metrik latency historis tidak mencakup jaringan publik atau concurrent load aktual.
 - Konfirmasi semantik aturan diskon, pemetaan produk/cabang FS, regression suite konsolidasi, acceptance live dan sign-off masih diperlukan.
-- Dense RAG dan Local LLM tetap eksperimen; jangan klaim deployment production.
+- Hybrid RAG tersedia sebagai optional runtime staging, tanpa bukti incremental target recovery dari dense; Local LLM masih eksperimen. Jangan klaim deployment production.
 
 ## 20. References & Contributors
 
