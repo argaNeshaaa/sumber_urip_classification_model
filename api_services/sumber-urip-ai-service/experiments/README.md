@@ -4,7 +4,7 @@ Jalankan dari direktori AI service dengan dependencies runtime terinstal. Fitur 
 
 ## Telegram adapter
 
-Integrasi mock dasar telah didemonstrasikan pada versi sebelumnya. Versi konsolidasi menambahkan pilihan kandidat dan history; hasil pengujian terbaru belum dicatat.
+**Demo reviewer:** [@kiosSumberUrip_bot](https://t.me/kiosSumberUrip_bot). Pada 16 Desember 2026 operator mengonfirmasi bot berfungsi setelah pembaruan VPS. Akun non-allowlist mendapat lima pesan valid total pada mode mock; data bukan fakta bisnis aktual. Hasil suite lengkap 70 tests dan detail acceptance per kasus belum disampaikan.
 
 1. Buat bot melalui [BotFather](https://t.me/BotFather) dengan /newbot. Simpan token secara privat.
 2. Identifikasi User ID numerik dari update Telegram setelah pengguna mengirim /start (gunakan getUpdates sebelum polling adapter dimulai; jangan tampilkan token).
@@ -28,6 +28,8 @@ Ganti ID dengan akun yang diizinkan dan port dengan instance mock yang benar. Ke
 Pesan grup diabaikan. Private chat di luar allowlist memperoleh lima pesan trial total hanya pada mode mock; mode backend tetap mengabaikan akun non-allowlist. Kuota persisten SQLite (`TELEGRAM_QUOTA_DB`, default `~/.local/state/sumber-urip/telegram-quota.sqlite3`); jangan hapus database atau commit file tersebut. Batas global 100 pesan trial per hari UTC. /start, /help, /reset, input invalid gratis; /reset tidak mengembalikan kuota. Pertanyaan valid (termasuk OOS dan konfirmasi kandidat) dihitung sebelum dispatch. Kegagalan health preflight tidak mengurangi kuota, kegagalan sesudah reservasi tetap dihitung. Untuk menambah pengguna, hentikan adapter, ubah daftar ID dipisah koma, lalu jalankan ulang. Tidak perlu restart AI service.
 
 Kandidat maksimal 5 produk ditampilkan bernomor; balas nomor dalam 5 menit untuk mengonfirmasi pertanyaan asli. History terisolasi per User ID, maksimal 8 pesan, tersimpan di memori; /start, /reset dan restart menghapusnya. 
+
+Untuk menjalankan Uvicorn native dengan `--env-file .env`, instal `python-dotenv` pada virtual environment (`python -m pip install python-dotenv`); Docker Compose menggunakan env_file tanpa opsi Uvicorn tersebut. Pada VPS, website port 8001 terpisah dari mock Telegram port 8003. Pertahankan satu polling process dan SQLite yang sama saat restart.
 
 ### Backend staging (opt-in)
 
@@ -57,7 +59,7 @@ python experiments/dense_rag.py "harga oli matic"
 python experiments/dense_rag.py "harga oli matic" --confirm OLI-0001
 ```
 
-Konfirmasi harus berasal dari pilihan pengguna. Dense ranking hanya alternatif retrieval kandidat, bukan otomatis memilih produk atau benchmark baru. Hasil Recall@5 historis terdapat pada Notebook 04 dan README utama. Demo end-to-end terbaru belum diverifikasi.
+Konfirmasi harus berasal dari pilihan pengguna. Dense ranking hanya alternatif retrieval kandidat, bukan otomatis memilih produk atau benchmark baru. Hasil Recall@5 historis terdapat pada Notebook 04 dan README utama. Eksperimen hybrid runtime pada [branch audit](https://github.com/argaNeshaaa/sumber_urip_classification_model/tree/feature/audit-completion) lulus live API E2E 13/13 dalam isolated ASGI, tetapi tidak diadopsi ke main karena benchmark coverage dan resource. Lihat [final acceptance](https://github.com/argaNeshaaa/sumber_urip_classification_model/blob/feature/audit-completion/api_services/sumber-urip-ai-service/evaluation/FINAL_ACCEPTANCE.md).
 
 ## Local generation (Ollama)
 
