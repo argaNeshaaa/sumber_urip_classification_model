@@ -6,7 +6,7 @@ import joblib
 from scipy.sparse import load_npz
 
 class Retriever:
-    def __init__(self, path, catalog=None):
+    def __init__(self, path, catalog=None, dense_encoder=None):
         self.path=Path(path)
         self.config=json.loads((self.path/'config.json').read_text())
         sys.path.insert(0,str(self.path/'resolver'))
@@ -18,28 +18,23 @@ class Retriever:
             self.docs=catalog
             self.by_id={d['product_id']:d for d in self.docs}
             self.vectorizer,self.lex=build_lexical(self.docs,self.normalize)
-            self.dense=False
-            return
-        self.docs=json.loads((self.path/'documents.json').read_text())
-        self.by_id={d['product_id']:d for d in self.docs}
-        self.vectorizer=joblib.load(self.path/'tfidf.joblib')
-        self.lex=load_npz(self.path/'lexical.npz')
-        self.dense=self.config['dense_enabled']
-        if self.dense:
-            import faiss
-            from sentence_transformers import SentenceTransformer
-            self.encoder=SentenceTransformer(self.config['embedding_model'],device='cpu')
-            self.index=faiss.read_index(str(self.path/'products.faiss'))
-            assert self.index.ntotal==len(self.docs)
+        else:
+            self.docs=json.loads((self.path/'documents.json').read_text())
+            self.by_id={d['product_id']:d for d in self.docs}
+            self.vectorizer=joblib.load(self.path/'tfidf.joblib')
+            self.lex=load_npz(self.path/'lexical.npz')
+        self.dense_engine=None
+        if dense_encoder is not None or self.config['dense_enabled']:
+            from dense_retriever import DenseEncoder, DenseIndex
+            encoder=dense_encoder if dense_encoder is not None else DenseEncoder(self.config['embedding_model'])
+            self.dense_engine=DenseIndex(self.docs,self.normalize,encoder)
+        self.dense=self.dense_engine is not None
     def scores(self, queries, method):
-        q=[self.normalize(t) for t in queries]
-        if method=='lexical': return (self.vectorizer.transform(q)@self.lex.T).toarray()
+        if method=='lexical':
+            q=[self.normalize(t) for t in queries]
+            return (self.vectorizer.transform(q)@self.lex.T).toarray() if self.docs and q else np.empty((len(q),len(self.docs)))
         if method!='dense' or not self.dense: raise ValueError('Dense index unavailable')
-        v=np.ascontiguousarray(self.encoder.encode(q,batch_size=32,normalize_embeddings=True,show_progress_bar=False),dtype=np.float32)
-        scores,ids=self.index.search(v,len(self.docs))
-        result=np.empty_like(scores)
-        np.put_along_axis(result,ids,scores,axis=1)
-        return result
+        return self.dense_engine.scores(queries)
     def search(self, query, k=5, method=None, category=None, brand=None, candidate_ids=None,min_score=None):
         if not self.docs: return []
         method=method or 'lexical'
