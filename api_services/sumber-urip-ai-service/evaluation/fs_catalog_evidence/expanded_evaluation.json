@@ -1,0 +1,104 @@
+{
+  "scope": "authorized FS catalog, local real MiniLM/FAISS reference versus loopback API, Gemini disabled",
+  "required_checks": 9,
+  "checks": [
+    {
+      "case": "initial_health",
+      "passed": true
+    },
+    {
+      "case": "approved_product_active",
+      "passed": true
+    },
+    {
+      "case": "local_faiss_mapping",
+      "passed": true
+    },
+    {
+      "case": "probe_invariants_and_api_parity",
+      "passed": true
+    },
+    {
+      "case": "unknown",
+      "passed": true
+    },
+    {
+      "case": "unknown_sku",
+      "passed": true
+    },
+    {
+      "case": "generic",
+      "passed": true
+    },
+    {
+      "case": "catalog_metadata_stable",
+      "passed": true
+    },
+    {
+      "case": "final_health",
+      "passed": true
+    }
+  ],
+  "technical_pass": true,
+  "probes_executed": 5,
+  "dense_positive_probes": 4,
+  "dense_acceptance": "PASS",
+  "expanded_probes": true,
+  "screening": {
+    "generated": 62,
+    "resolver_bypass": 19,
+    "no_eligible": 14,
+    "lexical_full": 7,
+    "all_eligible_covered": 17,
+    "opportunity": 5
+  },
+  "api_parity_observed": true,
+  "probes": [
+    {
+      "probe": 1,
+      "lexical_count": 2,
+      "dense_added": 0,
+      "eligible_count": 3,
+      "local_invariants": true,
+      "api_parity": true,
+      "dense_observed": false
+    },
+    {
+      "probe": 2,
+      "lexical_count": 1,
+      "dense_added": 1,
+      "eligible_count": 2,
+      "local_invariants": true,
+      "api_parity": true,
+      "dense_observed": true
+    },
+    {
+      "probe": 3,
+      "lexical_count": 1,
+      "dense_added": 1,
+      "eligible_count": 2,
+      "local_invariants": true,
+      "api_parity": true,
+      "dense_observed": true
+    },
+    {
+      "probe": 4,
+      "lexical_count": 1,
+      "dense_added": 1,
+      "eligible_count": 2,
+      "local_invariants": true,
+      "api_parity": true,
+      "dense_observed": true
+    },
+    {
+      "probe": 5,
+      "lexical_count": 1,
+      "dense_added": 1,
+      "eligible_count": 2,
+      "local_invariants": true,
+      "api_parity": true,
+      "dense_observed": true
+    }
+  ],
+  "limitations": "Bounded developer-generated probes from approved product identity; expanded mode selects lexical opportunities only, not representative or independent relevance evaluation; zero opportunities means API probe parity not observed in expanded run; no labeled recall or independent catalog relevance evaluation. No raw queries, IDs, facts, catalog or credentials saved. No actual catalog mutation or refresh proof."
+}
