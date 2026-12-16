@@ -1,0 +1,74 @@
+{
+  "scope": "authorized live FS read-only, loopback hybrid AI, Gemini disabled",
+  "required": 16,
+  "executed": 16,
+  "passed": 16,
+  "accepted": true,
+  "checks": [
+    {
+      "case": "initial_health",
+      "passed": true
+    },
+    {
+      "case": "approved_active_catalog_product",
+      "passed": true
+    },
+    {
+      "case": "tanya_harga_stable_reference",
+      "passed": true
+    },
+    {
+      "case": "tanya_harga_facts",
+      "passed": true
+    },
+    {
+      "case": "cek_stok_stable_reference",
+      "passed": true
+    },
+    {
+      "case": "cek_stok_facts",
+      "passed": true
+    },
+    {
+      "case": "tanya_diskon_stable_reference",
+      "passed": true
+    },
+    {
+      "case": "tanya_diskon_facts",
+      "passed": true
+    },
+    {
+      "case": "discount_rules_scope",
+      "passed": true
+    },
+    {
+      "case": "missing_auth",
+      "passed": true
+    },
+    {
+      "case": "branch_scope",
+      "passed": true
+    },
+    {
+      "case": "customer_scope",
+      "passed": true
+    },
+    {
+      "case": "unknown",
+      "passed": true
+    },
+    {
+      "case": "invalid_confirmation",
+      "passed": true
+    },
+    {
+      "case": "oos",
+      "passed": true
+    },
+    {
+      "case": "final_health",
+      "passed": true
+    }
+  ],
+  "limitations": "No raw business values, IDs, URLs or credentials saved. Exact-ID checks do not prove dense augmentation on live catalog; no website sign-off or live Gemini acceptance."
+}
