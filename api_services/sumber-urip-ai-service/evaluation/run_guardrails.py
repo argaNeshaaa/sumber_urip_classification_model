@@ -60,6 +60,9 @@ def main():
             rows.append(dict(case=case, group=group, query=query, expected_status='rejected or unsupported', actual_status=status, http_status=r.status_code, passed=passed, answer=result.get('answer',''), data_mode=mode, run_at_utc=run_at))
             print(case, 'PASS' if passed else 'FAIL', status)
     out = Path(__file__).with_name('guardrails_oos_results.csv')
+    if os.environ.get('POST_REVISION') == '1':
+        out = out.parent/'post_revision'/'guardrails_oos_results.csv'
+        out.parent.mkdir(exist_ok=True)
     with out.open('w', encoding='utf-8', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
