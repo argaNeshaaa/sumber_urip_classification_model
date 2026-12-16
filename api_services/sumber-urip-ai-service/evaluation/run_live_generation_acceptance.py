@@ -9,7 +9,7 @@ from datetime import datetime,timezone
 from urllib.parse import urlsplit
 import httpx
 ROOT=Path(__file__).resolve().parents[1]
-sys.path[:0]=[str(ROOT),str(ROOT/'runtime'/'retriever')]
+sys.path[:0]=[str(ROOT),str(ROOT/'runtime'/'retriever'),str(ROOT/'runtime'/'retriever'/'resolver')]
 from app.provider import BackendAPIProvider
 from catalog_service import build_documents
 
