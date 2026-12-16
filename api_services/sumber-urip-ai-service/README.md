@@ -75,7 +75,7 @@ Otorisasi cabang dan pelanggan berasal dari Express server, bukan browser. custo
 
 ## Telegram dan eksperimen
 
-[Telegram adapter](experiments/README.md#telegram-adapter) berjalan terpisah melalui long polling dan memanggil /chat. Default mock; backend membutuhkan persetujuan eksplisit dan scope admin yang sah. Pilihan kandidat bernomor dan history per pengguna tersedia. Dense RAG dan Ollama adalah eksperimen opsional, bukan runtime utama.
+[Telegram adapter](experiments/README.md#telegram-adapter) berjalan terpisah melalui long polling dan memanggil /chat. Default mock; backend membutuhkan persetujuan eksplisit dan scope admin yang sah. Pilihan kandidat bernomor dan history per pengguna tersedia. Mode mock menyediakan lima pesan trial persisten per non-allowlisted User ID, dengan cap global 100 per hari UTC; backend tetap allowlist-only. Deployment versi trial belum diverifikasi. Dense RAG dan Ollama adalah eksperimen opsional, bukan runtime utama.
 
 ## Deployment dan acceptance
 
