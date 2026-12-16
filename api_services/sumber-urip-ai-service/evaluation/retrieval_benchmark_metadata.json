@@ -1,0 +1,9 @@
+{
+  "source": "data/processed/notebook04/retrieval_predictions.csv",
+  "source_sha256": "9729e69229fce9996e74a1d8a1f1a1e69af944ba9cb9bd3f8b843d7757d90859",
+  "catalog_sha256": "68c1a9dc5ead931f9c631b515d9cc78711b478bf66ffb04c049ec2c6bba001ad",
+  "queries": 949,
+  "documents": 446,
+  "startup_seconds": 11.62800042500021,
+  "note": "Historical synthetic single-ID labels; not independent held-out validation. MRR truncated at 5. Timings exclude entity preprocessing shared by filtered methods."
+}

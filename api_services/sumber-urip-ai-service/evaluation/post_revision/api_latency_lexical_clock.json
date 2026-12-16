@@ -1,0 +1,27 @@
+{
+  "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+  "resolution_seconds": 1e-09,
+  "nonpositive_samples": 25,
+  "initial_health": {
+    "status": "ok",
+    "data_mode": "mock",
+    "llm_enabled": false,
+    "version": "0.7.0",
+    "retrieval_mode": "lexical",
+    "effective_retrieval_mode": "lexical",
+    "dense_available": false,
+    "retrieval_degraded": false,
+    "catalog_refresh_failed": false
+  },
+  "final_health": {
+    "status": "ok",
+    "data_mode": "mock",
+    "llm_enabled": false,
+    "version": "0.7.0",
+    "retrieval_mode": "lexical",
+    "effective_retrieval_mode": "lexical",
+    "dense_available": false,
+    "retrieval_degraded": false,
+    "catalog_refresh_failed": false
+  }
+}

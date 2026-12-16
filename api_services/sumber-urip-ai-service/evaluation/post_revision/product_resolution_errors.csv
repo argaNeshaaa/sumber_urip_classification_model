@@ -1,0 +1,137 @@
+case,split,mode,query,expected,outcome,status,returned_product,candidate_ids,resolver_status,product_query,target_eligible_on_hybrid_miss,dense_added
+17,official,hybrid,stok aki ns60m f 12v 45ah di jln nenas berapa,AKI-0015,empty,needs_clarification,,,not_found,stok aki ns60m f 12v 45ah di berapa,False,0
+48,official,hybrid,"kak cabang jl nenas masih nyetok ban dalam irc rim 21 (275/300-21 (80/010, 90/90-21)) ga?",BNM-0207,empty,needs_clarification,,,not_found,"kak cabang masih nyetok ban dalam irc rim 21 (275/300-21 (80/010, 90/90-21)) ga?",False,0
+50,official,hybrid,"permisi, bisa nego gt radial 155/80r12",BNC-0037,empty,needs_clarification,,,not_found,"permisi, bisa nego gt radial 155/80r12",False,0
+58,official,hybrid,"kak kalau bengkel rekanan, dsikon 100/90-12 nr 82 berapa?",BNM-0096,empty,needs_clarification,,,not_found,"kak kalau , dsikon 100/90-12 nr 82 berapa?",False,0
+64,official,hybrid,tolong cek ban irc 80/80-14 rn 82 bisa dikasih harga keluarga?,BNM-0004,empty,needs_clarification,,,not_found,tolong cek ban irc 80/80-14 rn 82 bisa dikasih harga ?,False,0
+69,official,hybrid,"coba info untuk bengkel langganan, irc ecotrax nr 96 80/90-17 tubeles sdapat potongan berapa persen?",BNM-0151,empty,needs_clarification,,,not_found,"coba info untuk , irc ecotrax nr 96 80/90-17 tubeles sdapat potongan berapa persen?",False,0
+73,official,hybrid,"mau tanya, irc gp 210 100/90-17 ada ngga kak",BNM-0042,empty,needs_clarification,,,not_found,"mau tanya, irc gp 210 100/90-17 ada ngga kak",False,0
+85,official,hybrid,Coba info ban irc 80/90-14 gp 5 kalau ambil banyak dapat diskon?,BNM-0119,empty,needs_clarification,,,not_found,coba info ban irc 80/90-14 gp 5 kalau ambil banyak dapat diskon?,False,0
+88,official,hybrid,"mau tanya, kalaud inas, diskon irc gs 45 275-17 berapa?",BNM-0070,empty,needs_clarification,,,not_found,"mau tanya, kalaud inas, diskon irc gs 45 275-17 berapa?",False,0
+90,official,hybrid,"tolong cek nutuk pelanggan umum, aki yuasa mobil 12v 45ah dapat potongan berapa persen?",AKI-0009,empty,needs_clarification,,,not_found,"tolong cek nutuk , aki yuasa mobil 12v 45ah dapat potongan berapa persen?",False,0
+101,official,lexical,tolong cek boleh kurang ga top 1 matic 0.8 l,OLI-0024,wrong_candidates,needs_clarification,,OLI-0026,not_found,tolong cek boleh kurang ga top 1 matic 800ml,,0
+101,official,hybrid,tolong cek boleh kurang ga top 1 matic 0.8 l,OLI-0024,empty,needs_clarification,,,not_found,tolong cek boleh kurang ga top 1 matic 800ml,False,0
+107,official,lexical,cabang sumber urip 1 masih nyetok gardan 120 ml ga,OLI-0026,wrong_candidates,needs_clarification,,OLI-0003|OLI-0008|OLI-0012|OLI-0017|OLI-0021|OLI-0026,ambiguous,cabang masih nyetok gardan 120ml ga,,0
+107,official,hybrid,cabang sumber urip 1 masih nyetok gardan 120 ml ga,OLI-0026,wrong_candidates,needs_clarification,,OLI-0003|OLI-0008|OLI-0012|OLI-0017|OLI-0021|OLI-0026,ambiguous,cabang masih nyetok gardan 120ml ga,False,0
+113,official,hybrid,coba info oli top 1 gardan 120 ml ada ngga ka,OLI-0026,empty,needs_clarification,,,not_found,coba info oli top 1 gardan 120ml ada ngga ka,False,0
+137,official,lexical,"untuk bengkel rekanan, busi (set 4) mobil dapat potongan berapa persen",SPC-0009,empty,needs_clarification,,,not_found,"untuk , busi (set 4) mobil dapat potongan berapa persen",,0
+137,official,hybrid,"untuk bengkel rekanan, busi (set 4) mobil dapat potongan berapa persen",SPC-0009,empty,needs_clarification,,,not_found,"untuk , busi (set 4) mobil dapat potongan berapa persen",True,0
+149,official,hybrid,antena bisa dikasih harga instasni pemerintah?,ACC-0014,empty,needs_clarification,,,not_found,antena bisa dikasih harga instasni ?,False,0
+151,official,hybrid,"mau tnaya, shell advance matic 0.8 l masih ada di sumber urip 1?",OLI-0014,empty,needs_clarification,,,not_found,"mau tnaya, shell advance matic 800ml masih ada di ?",False,0
+155,official,hybrid,cabagn cabang 2 masih nyetok 70/90-17 nr 72 ga?,BNM-0026,empty,needs_clarification,,,not_found,cabagn masih nyetok 70/90-17 nr 72 ga?,False,0
+160,official,hybrid,coba ifno bridgestone 205/65r15 bisa dikasih harga keluarga?,BNC-0015,empty,needs_clarification,,,not_found,coba ifno bridgestone 205/65r15 bisa dikasih harga ?,False,0
+167,official,hybrid,aki mobil 12v 60ah bisa dikasih harga kleuarga?,AKI-0012,empty,needs_clarification,,,not_found,aki mobil 12v 60ah bisa dikasih harga kleuarga?,False,0
+176,official,hybrid,"kak ban dalam rim 17 (250/275-17 (70/90, 80/90-17)) kalau ambil banyak dapat diskon",BNM-0197,empty,needs_clarification,,,not_found,"kak ban dalam rim 17 (250/275-17 (70/90, 80/90-17)) kalau ambil banyak dapat diskon",False,0
+186,official,hybrid,biaya cat iplok pelek di cabang 3 berapa?,SRV-0019,empty,needs_clarification,,,not_found,biaya cat iplok pelek di berapa?,False,0
+201,official,hybrid,"mau tanya, di cabang padang ketra ada ban 90/80-17 sport xr evo tubeless ga",BNM-0208,empty,needs_clarification,,,not_found,"mau tanya, di cabang padang ketra ada ban 90/80-17 sport xr evo tubeless ga",False,0
+208,official,lexical,coba info stok matic 0.8 l di jalan nenas berapa,OLI-0046,wrong_candidates,needs_clarification,,OLI-0001|OLI-0005|OLI-0014|OLI-0023|OLI-0024|OLI-0046,ambiguous,coba info stok matic 800ml di berapa,,0
+208,official,hybrid,coba info stok matic 0.8 l di jalan nenas berapa,OLI-0046,wrong_candidates,needs_clarification,,OLI-0001|OLI-0005|OLI-0014|OLI-0023|OLI-0024|OLI-0046,ambiguous,coba info stok matic 800ml di berapa,False,0
+212,official,hybrid,tarif ongkos tune up omtor sekarang brp kak,SRV-0007,empty,needs_clarification,,,not_found,tarif ongkos tune up omtor sekarang brp kak,False,0
+215,official,hybrid,bisa nego irc nr 83 90/09-14 tubeless?,BNM-0128,empty,needs_clarification,,,not_found,bisa nego irc nr 83 90/09-14 tubeless?,False,0
+216,official,hybrid,tolong cek ban dalam rim 8 (350-8) kalau ambil banyak dapat diskon?,BNM-0191,empty,needs_clarification,,,not_found,tolong cek ban dalam rim 8 (350-8) kalau ambil banyak dapat diskon?,False,0
+218,official,hybrid,price list ban mobil achilles 195/65r15,BNC-0014,empty,needs_clarification,,,not_found,price list ban mobil achilles 195/65r15,False,0
+229,official,hybrid,"untuk keluarga, ban irc 100/08-14 reborn nr 87 dapat potongan berapa persen?",BNM-0135,empty,needs_clarification,,,not_found,"untuk , ban irc 100/08-14 reborn nr 87 dapat potongan berapa persen?",False,0
+231,official,hybrid,"mau tanya, cabang cabang 1 masih nyetok 90/90-14 gs 45g a?",BNM-0014,empty,needs_clarification,,,not_found,"mau tanya, cabang masih nyetok 90/90-14 gs 45g a?",False,0
+235,official,hybrid,kak bisa nego irc reborn nr 87 110/80-14?,BNM-0140,empty,needs_clarification,,,not_found,kak bisa nego irc reborn nr 87 110/80-14?,False,0
+240,official,hybrid,"mau tanya, cabang cabang 3 masih nyetok ban irc 801/00-17 nf 25 ga?",BNM-0037,empty,needs_clarification,,,not_found,"mau tanya, cabang masih nyetok ban irc 801/00-17 nf 25 ga?",False,0
+246,official,lexical,kak boleh kurang ga mienral 1 l,OLI-0038,wrong_candidates,needs_clarification,,SRV-0017,not_found,kak boleh kurang ga mienral 1000ml,,0
+246,official,hybrid,kak boleh kurang ga mienral 1 l,OLI-0038,empty,needs_clarification,,,not_found,kak boleh kurang ga mienral 1000ml,False,0
+254,official,hybrid,price list 80/90-41 nf 66,BNM-0120,empty,needs_clarification,,,not_found,price list 80/90-41 nf 66,False,0
+260,official,hybrid,coba infoc abang cabang 2 masih nyetok oli federal ultratec matic 0.8 l ga?,OLI-0052,empty,needs_clarification,,,not_found,coba infoc abang masih nyetok oli federal ultratec matic 800ml ga?,False,0
+267,official,hybrid,"permisi, untuk dinas, tr 70/90-14 dapat potongan berapa persne?",BNM-0003,empty,needs_clarification,,,not_found,"permisi, untuk , tr 70/90-14 dapat potongan berapa persne?",False,0
+272,official,hybrid,"perimsi, potongan harga irc ecotrax nr 96 70/90-17 tubeless ada ga",BNM-0143,empty,needs_clarification,,,not_found,"perimsi, potongan harga irc ecotrax nr 96 70/90-17 tubeless ada ga",False,0
+273,official,hybrid,nr 25 300-18 ibsa dikasih harga dinas?,BNM-0083,empty,needs_clarification,,,not_found,nr 25 300-18 ibsa dikasih harga ?,False,0
+277,official,hybrid,"untuk bengkel rekanan, gs 54 300-18 dapat potongan berapa persen?",BNM-0086,empty,needs_clarification,,,not_found,"untuk , gs 54 300-18 dapat potongan berapa persen?",False,0
+278,official,hybrid,tologn cek potongan harga ban 100/80-14 sct-006 tubeless ada ga,BNM-0136,empty,needs_clarification,,,not_found,tologn cek potongan harga ban 100/80-14 sct-006 tubeless ada ga,False,0
+280,official,hybrid,kak cabang cabang padang kerta masih nyetok aki ns40 hybird 12v 32ah ga?,AKI-0013,empty,needs_clarification,,,not_found,kak cabang masih nyetok aki ns40 hybird 12v 32ah ga?,False,0
+283,official,hybrid,"permisi, boleh kurang ga ban irc 80/90-18 nr 57",BNM-0046,empty,needs_clarification,,,not_found,"permisi, boleh kurang ga ban irc 80/90-18 nr 57",False,0
+297,official,hybrid,"kalau keluarga, diskon 185r14c berapa?",BNC-0031,empty,needs_clarification,,,not_found,"kalau , diskon 185r14c berapa?",False,0
+298,official,hybrid,tolong cek 100/90-18 nr 65 ada ngga kak,BNM-0050,empty,needs_clarification,,,not_found,tolong cek 100/90-18 nr 65 ada ngga kak,False,0
+305,official,hybrid,kak harg arv 300-10 brp,BNM-0053,empty,needs_clarification,,,not_found,kak harg arv 300-10 brp,False,0
+307,official,hybrid,"permisi, di pdg kerta ada air aki 1 lg a",LNY-0011,empty,needs_clarification,,,not_found,"permisi, di ada air aki 1 lg a",False,0
+314,official,hybrid,coba info bisa nego ban irc 275-18 fn 25?,BNM-0078,empty,needs_clarification,,,not_found,coba info bisa nego ban irc 275-18 fn 25?,False,0
+327,official,hybrid,"mau tanya, cabang pdg kerat masih nyetok irc reborn nr 87 90/80-14 tubeless ga?",BNM-0125,empty,needs_clarification,,,not_found,"mau tanya, cabang pdg kerat masih nyetok irc reborn nr 87 90/80-14 tubeless ga?",False,0
+335,official,hybrid,MINTA HARGA 90/90-14 SS-560F,BNM-0131,empty,needs_clarification,,,not_found,minta harga 90/90-14 ss-560f,False,0
+352,official,hybrid,"permisi, sport mp27 90/80-14 kalau ambil banyak dapat diskon",BNM-0213,empty,needs_clarification,,,not_found,"permisi, sport mp27 90/80-14 kalau ambil banyak dapat diskon",False,0
+354,official,hybrid,"cabang jalan nenasm asih nyetok ban dalam rim 17 (300/325-17 (90/90, 80/100, 100/70-17)) ga?",BNM-0199,empty,needs_clarification,,,not_found,"cabang jalan nenasm asih nyetok ban dalam rim 17 (300/325-17 (90/90, 80/100, 100/70-17)) ga?",False,0
+372,official,hybrid,potongan harga aki mtoor 12v 5ah ada ga,AKI-0002,empty,needs_clarification,,,not_found,potongan harga aki mtoor 12v 5ah ada ga,False,0
+380,official,hybrid,"mau tanya, 70/80-17 rebonr nr 87 ada ngga kak",BNM-0021,empty,needs_clarification,,,not_found,"mau tanya, 70/80-17 rebonr nr 87 ada ngga kak",False,0
+384,official,hybrid,"permisi, irc exato nr 88 80/80-17 ada ngga kak",BNM-0150,empty,needs_clarification,,,not_found,"permisi, irc exato nr 88 80/80-17 ada ngga kak",False,0
+386,official,lexical,stok 1 l di pk berapa,OLI-0047,empty,needs_clarification,,,not_found,stok 1000ml di berapa,,0
+386,official,hybrid,stok 1 l di pk berapa,OLI-0047,empty,needs_clarification,,,not_found,stok 1000ml di berapa,False,0
+390,official,hybrid,tolong cek hagra 275-18 nr 65,BNM-0080,empty,needs_clarification,,,not_found,tolong cek hagra 275-18 nr 65,False,0
+391,official,hybrid,dunlop 175/65r14 ada ngga kak,BNC-0003,empty,needs_clarification,,,not_found,dunlop 175/65r14 ada ngga kak,False,0
+394,official,hybrid,"mau tanya, untuk keluarga, aki mobil 12v 65ah dapat potongan berapa persen",AKI-0010,empty,needs_clarification,,,not_found,"mau tanya, untuk , aki mobil 12v 65ah dapat potongan berapa persen",False,0
+397,official,hybrid,kak aki ns60 mf 12v 45ah kosong ga dij ln nenas,AKI-0015,empty,needs_clarification,,,not_found,kak aki ns60 mf 12v 45ah kosong ga dij ln,False,0
+418,official,hybrid,"kalau instansi pemerintha, diskon gt radial 195/65r15 berapa?",BNC-0013,empty,needs_clarification,,,not_found,"kalau pemerintha, diskon gt radial 195/65r15 berapa?",False,0
+453,official,hybrid,"kak untukk eluarga, oli total quartz mineral 1 l dapat potongan berapa persen?",OLI-0043,empty,needs_clarification,,,not_found,"kak untukk eluarga, oli total quartz mineral 1000ml dapat potongan berapa persen?",False,0
+472,official,hybrid,ban irc 275-18 tr ada ngga kak,BNM-0081,empty,needs_clarification,,,not_found,ban irc 275-18 tr ada ngga kak,False,0
+474,official,lexical,biaya lampu di cabang jalan nenas berapa?,SRV-0016,wrong_candidates,needs_clarification,,ACC-0004|SPM-0020|SPM-0021|SPM-0022|SPM-0023|SPM-0045|SRV-0016,ambiguous,biaya lampu di berapa?,,0
+474,official,hybrid,biaya lampu di cabang jalan nenas berapa?,SRV-0016,wrong_candidates,needs_clarification,,ACC-0004|SPM-0020|SPM-0021|SPM-0022|SPM-0023|SPM-0045|SRV-0016,ambiguous,biaya lampu di berapa?,True,0
+477,official,hybrid,cob ainfo berapa nr 85 100/80-17?,BNM-0167,empty,needs_clarification,,,not_found,cob ainfo berapa nr 85 100/80-17?,False,0
+484,official,hybrid,coba info oli castrol magnatec full sintetis 4 l ada ngga kak,OLI-0032,empty,needs_clarification,,,not_found,coba info oli castrol magnatec full sintetis 4000ml ada ngga kak,False,0
+485,official,hybrid,"mau tanya, ongkos ongkos pasang ban ular motor berapa ya?",SRV-0001,empty,needs_clarification,,,not_found,"mau tanya, ongkos ongkos pasang ban ular motor berapa ya?",False,0
+487,official,hybrid,"mau tanya,b iaya kuras di cabang padang kerta berapa?",SRV-0017,empty,needs_clarification,,,not_found,"mau tanya,b iaya kuras di berapa?",False,0
+489,official,hybrid,"info harga ban dalam irc rim 18 (3253/50/400/410-18 (90/100, 100/90-18)) dong",BNM-0204,empty,needs_clarification,,,not_found,"info harga ban dalam irc rim 18 (3253/50/400/410-18 (90/100, 100/90-18)) dong",False,0
+498,official,hybrid,"mau tanya, irc ecotrax nr 96 90/90-14 tubeless masih ada dij ln nenas?",BNM-0126,empty,needs_clarification,,,not_found,"mau tanya, irc ecotrax nr 96 90/90-14 tubeless masih ada dij ln ?",False,0
+500,official,hybrid,"mau tanya, untuk pelanggan umum, gt radial 175/65r14 dapatp otongan berapa persen?",BNC-0002,empty,needs_clarification,,,not_found,"mau tanya, untuk , gt radial 175/65r14 dapatp otongan berapa persen?",False,0
+502,official,hybrid,brp dunlop 625/65r17?,BNC-0029,empty,needs_clarification,,,not_found,brp dunlop 625/65r17?,False,0
+507,official,hybrid,kak bisa nego ban irc 410-18 gp 22?,BNM-0089,empty,needs_clarification,,,not_found,kak bisa nego ban irc 410-18 gp 22?,False,0
+509,official,lexical,info harga 1 l dong,OLI-0047,empty,needs_clarification,,,not_found,info harga 1000ml dong,,0
+509,official,hybrid,info harga 1 l dong,OLI-0047,empty,needs_clarification,,,not_found,info harga 1000ml dong,False,0
+512,official,hybrid,"untuk keluarga, gt radial 175/65r14 daapt potongan berapa persen?",BNC-0002,empty,needs_clarification,,,not_found,"untuk , gt radial 175/65r14 daapt potongan berapa persen?",False,0
+513,official,hybrid,stok ban 120/70-14 sct-007 tubeless di sumberu rip 1 berapa,BNM-0141,empty,needs_clarification,,,not_found,stok ban 120/70-14 sct-007 tubeless di sumberu rip 1 berapa,False,0
+515,official,hybrid,stok irc nr 602 75-17 ada?,BNM-0066,empty,needs_clarification,,,not_found,stok irc nr 602 75-17 ada?,False,0
+529,official,hybrid,coba info biaya ongkos ganti v-belt di cabagn 1 berapa?,SRV-0015,empty,needs_clarification,,,not_found,coba info biaya ongkos ganti v-belt di cabagn 1 berapa?,False,0
+544,official,hybrid,"permisi, nutuk dinas, irc tr 90/90-14 dapat potongan berapa persen?",BNM-0013,empty,needs_clarification,,,not_found,"permisi, nutuk , irc tr 90/90-14 dapat potongan berapa persen?",False,0
+545,official,hybrid,stok irc nr 73 70/90-17 di caban g1 berapa,BNM-0027,empty,needs_clarification,,,not_found,stok irc nr 73 70/90-17 di caban g1 berapa,False,0
+553,official,hybrid,harga cat pilo kpelek sekarang,SRV-0019,empty,needs_clarification,,,not_found,harga cat pilo kpelek sekarang,False,0
+557,official,hybrid,stok ytx7l-bs ada?,AKI-0018,empty,needs_clarification,,,not_found,stok ytx7l-bs ada?,False,0
+560,official,hybrid,110/70-17 rx0-1 f ready ga?,BNM-0172,empty,needs_clarification,,,not_found,110/70-17 rx0-1 f ready ga?,False,0
+561,official,hybrid,"mau tany,a stok 90/90-14 gs 45 di paye brp",BNM-0014,empty,needs_clarification,,,not_found,"mau tany,a stok 90/90-14 gs 45 di brp",False,0
+568,official,hybrid,kak dunlop 250/55r16 berapaan kak?,BNC-0019,empty,needs_clarification,,,not_found,kak dunlop 250/55r16 berapaan kak?,False,0
+575,official,hybrid,kak cabang sumber urip 2 masih nyeto kban 90/80-14 reborn nr 87 tubeless ga?,BNM-0125,empty,needs_clarification,,,not_found,kak cabang masih nyeto kban 90/80-14 reborn nr 87 tubeless ga?,False,0
+577,official,hybrid,kak stok ban irc 70/90-14 nf 59 di caban g2 berapa,BNM-0001,empty,needs_clarification,,,not_found,kak stok ban irc 70/90-14 nf 59 di caban g2 berapa,False,0
+605,grouped,hybrid,"mau tanya, ban mobil hankook kinergy eco2 185/651r5 masih ada di jln nenas?",BNC-0039,empty,needs_clarification,,,not_found,"mau tanya, ban mobil hankook kinergy eco2 185/651r5 masih ada di ?",False,0
+606,grouped,hybrid,90/100-16 gp 2 2harga satuannya berapa,BNM-0019,empty,needs_clarification,,,not_found,90/100-16 gp 2 2harga satuannya berapa,False,0
+619,grouped,hybrid,"tolnog cek ban dalam irc rim 19 (275/300-19 (80/100, 90/90-19)) masih ada di sumber urip 2?",BNM-0193,empty,needs_clarification,,,not_found,"tolnog cek ban dalam irc rim 19 (275/300-19 (80/100, 90/90-19)) masih ada di ?",False,0
+623,grouped,hybrid,908/0-17 sport xr evo masih ada di cabang 1?,BNM-0208,empty,needs_clarification,,,not_found,908/0-17 sport xr evo masih ada di ?,False,0
+624,grouped,hybrid,155/80r12 harga satuannya berapa,BNC-0037,empty,needs_clarification,,,not_found,155/80r12 harga satuannya berapa,False,0
+628,grouped,hybrid,coba info harga khusus bengkel langganan untuk bridgestone 205/65r15 ebrapa,BNC-0015,empty,needs_clarification,,,not_found,coba info harga khusus untuk bridgestone 205/65r15 ebrapa,False,0
+647,grouped,hybrid,coba info hargak husus dinas untuk ban mobil bridgestone 185/70r14 berapa,BNC-0005,empty,needs_clarification,,,not_found,coba info hargak husus untuk ban mobil bridgestone 185/70r14 berapa,False,0
+650,grouped,hybrid,coba info ban dalam motor 275-14 masih ada di ennas?,BNM-0218,empty,needs_clarification,,,not_found,coba info ban dalam motor 275-14 masih ada di ennas?,False,0
+653,grouped,hybrid,coba info abn irc 130/70-13 sct-007 harga satuannya brp,BNM-0110,empty,needs_clarification,,,not_found,coba info abn irc 130/70-13 sct-007 harga satuannya brp,False,0
+659,grouped,hybrid,"mau tanay, harga irc reborn nr 87 60/80-17 tubetype di nenas berapa",BNM-0020,empty,needs_clarification,,,not_found,"mau tanay, harga irc reborn nr 87 60/80-17 tubetype di berapa",False,0
+686,grouped,hybrid,"mau tnaya, shell advance matic 0.8 l masih ada di sumber urip 1?",OLI-0014,empty,needs_clarification,,,not_found,"mau tnaya, shell advance matic 800ml masih ada di ?",False,0
+690,grouped,hybrid,coba info harga ongkos kuras di submer urip 2 berapa,SRV-0017,empty,needs_clarification,,,not_found,coba info harga ongkos kuras di submer urip 2 berapa,False,0
+693,grouped,hybrid,coba info sct-001 130/80-12 masih ada id paye?,BNM-0103,empty,needs_clarification,,,not_found,coba info sct-001 130/80-12 masih ada id ?,False,0
+697,grouped,hybrid,"permisi, ns70 masih ada di sumber urip 1?",AKI-0016,empty,needs_clarification,,,not_found,"permisi, ns70 masih ada di ?",False,0
+706,grouped,hybrid,harga khusus keluarga untukn r 82 80/80-14 berapa,BNM-0116,empty,needs_clarification,,,not_found,harga khusus untukn r 82 80/80-14 berapa,False,0
+710,grouped,hybrid,ban dalam rim 14 (70/90-41) berapaan kak?,BNM-0182,empty,needs_clarification,,,not_found,ban dalam rim 14 (70/90-41) berapaan kak?,False,0
+722,grouped,hybrid,kak ss 560 010/80-14 masih ada di pk?,BNM-0016,empty,needs_clarification,,,not_found,kak ss 560 010/80-14 masih ada di ?,False,0
+754,grouped,hybrid,irc exato nr 88 150/60-17 masiha da di cabang 1?,BNM-0181,empty,needs_clarification,,,not_found,irc exato nr 88 150/60-17 masiha da di ?,False,0
+783,grouped,hybrid,cek stok ban irc 300-17 nr 25 d icabang 1,BNM-0071,empty,needs_clarification,,,not_found,cek stok ban irc 300-17 nr 25 d icabang 1,False,0
+784,grouped,hybrid,"permisi, irc nr 80 70/90-17b erapaan kak?",BNM-0028,empty,needs_clarification,,,not_found,"permisi, irc nr 80 70/90-17b erapaan kak?",False,0
+792,grouped,lexical,full ysnthetic 0.8 l masih ada di cabang paye?,OLI-0027,wrong_candidates,needs_clarification,,OLI-0004|OLI-0009|OLI-0013|OLI-0018|OLI-0022|OLI-0027,ambiguous,full ysnthetic 800ml masih ada di ?,,0
+792,grouped,hybrid,full ysnthetic 0.8 l masih ada di cabang paye?,OLI-0027,wrong_candidates,needs_clarification,,OLI-0004|OLI-0009|OLI-0013|OLI-0018|OLI-0022|OLI-0027,ambiguous,full ysnthetic 800ml masih ada di ?,True,0
+793,grouped,hybrid,irc gp 21 701/00-19 berapaan kak?,BNM-0051,empty,needs_clarification,,,not_found,irc gp 21 701/00-19 berapaan kak?,False,0
+798,grouped,hybrid,harga aki mobil 12v 65ah di jalan nenas brp,AKI-0010,empty,needs_clarification,,,not_found,harga aki mobil 12v 65ah di brp,False,0
+801,grouped,hybrid,"mau tany,a cek stok bridgestone 225/65r17 di cabang 3",BNC-0025,empty,needs_clarification,,,not_found,"mau tany,a cek stok bridgestone 225/65r17 di",False,0
+804,grouped,hybrid,coba info cke stok aki massiv motor 12v 3.5ah di cabang padang kerta,AKI-0005,empty,needs_clarification,,,not_found,coba info cke stok aki massiv motor 12v 3.5ah di,False,0
+812,grouped,hybrid,"permisi, cek stok ban irc 350-10 vs di nenas",BNM-0055,empty,needs_clarification,,,not_found,"permisi, cek stok ban irc 350-10 vs di",False,0
+813,grouped,hybrid,coba info harga khusus pelanggan umum untuk aki ns60 fm 12v 45ah brp,AKI-0015,empty,needs_clarification,,,not_found,coba info harga khusus untuk aki ns60 fm 12v 45ah brp,False,0
+823,grouped,hybrid,"PERMISI, AKI MOBIL 12V 60AH MASIH ADA DI CABANG 2?",AKI-0012,empty,needs_clarification,,,not_found,"permisi, aki mobil 12v 60ah masih ada di ?",False,0
+826,grouped,hybrid,tolong cek irc gp 21 70/010-19 tubetype masih ada di paye?,BNM-0051,empty,needs_clarification,,,not_found,tolong cek irc gp 21 70/010-19 tubetype masih ada di ?,False,0
+829,grouped,hybrid,irc nf 67 70/90-14 ebrapaan kak?,BNM-0002,empty,needs_clarification,,,not_found,irc nf 67 70/90-14 ebrapaan kak?,False,0
+834,grouped,hybrid,"permisi, cek stok ns60 di sumber urip 3",AKI-0015,empty,needs_clarification,,,not_found,"permisi, cek stok ns60 di",False,0
+835,grouped,hybrid,tolong cek hargay tx7l-bs di paye berapa,AKI-0018,empty,needs_clarification,,,not_found,tolong cek hargay tx7l-bs di berapa,False,0
+865,grouped,hybrid,coba info 215/55r17 masih ada di cabang jalan nenas?,BNC-0040,empty,needs_clarification,,,not_found,coba info 215/55r17 masih ada di ?,False,0
+874,grouped,hybrid,tolon gcek ban dalam irc rim 19 (250-19 (70/100-19)) berapaan kak?,BNM-0192,empty,needs_clarification,,,not_found,tolon gcek ban dalam irc rim 19 (250-19 (70/100-19)) berapaan kak?,False,0
+879,grouped,hybrid,harga khusus keluarga untuk ss-530r 90/90-14 bearpa,BNM-0130,empty,needs_clarification,,,not_found,harga khusus untuk ss-530r 90/90-14 bearpa,False,0
+884,grouped,hybrid,coba info cek stok aki yuasa mobil 12v 65ah d ipk,AKI-0010,empty,needs_clarification,,,not_found,coba info cek stok aki yuasa mobil 12v 65ah d ipk,False,0
+893,grouped,hybrid,"mau tanya, irc ecotrax nr 96 90/90-14 tubeless masih ada dij ln nenas?",BNM-0126,empty,needs_clarification,,,not_found,"mau tanya, irc ecotrax nr 96 90/90-14 tubeless masih ada dij ln ?",False,0
+907,grouped,hybrid,"mau tany,a cek stok 100/80-17 exato nr 88 di sumber urip 2",BNM-0166,empty,needs_clarification,,,not_found,"mau tany,a cek stok 100/80-17 exato nr 88 di",False,0
+910,grouped,lexical,harag khusus pelanggan umum untuk xp 1 l berapa,OLI-0049,empty,needs_clarification,,,not_found,harag khusus untuk xp 1000ml berapa,,0
+910,grouped,hybrid,harag khusus pelanggan umum untuk xp 1 l berapa,OLI-0049,empty,needs_clarification,,,not_found,harag khusus untuk xp 1000ml berapa,False,0
+918,grouped,hybrid,"permisi, irc nr 72 90/90-17 masih ad adi pdg kerta?",BNM-0038,empty,needs_clarification,,,not_found,"permisi, irc nr 72 90/90-17 masih ad adi ?",False,0
+926,grouped,hybrid,kak dunlop 250/55r16 berapaan kak?,BNC-0019,empty,needs_clarification,,,not_found,kak dunlop 250/55r16 berapaan kak?,False,0

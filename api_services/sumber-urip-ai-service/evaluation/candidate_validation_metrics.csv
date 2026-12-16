@@ -1,0 +1,5 @@
+split,subset,n,legacy_target_eligible,revised_target_eligible,gained,lost,legacy_empty,revised_empty
+grouped,all,351,82,276,194,0,269,71
+grouped,no_resolver_candidates,183,19,143,124,0,164,40
+official,all,598,76,422,346,0,520,171
+official,no_resolver_candidates,303,8,222,214,0,295,81

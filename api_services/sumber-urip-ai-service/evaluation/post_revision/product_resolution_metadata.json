@@ -1,0 +1,7 @@
+{
+  "commit": "db382a2332170a3de13189db81faa3b917890c5a",
+  "source_sha256": "9729e69229fce9996e74a1d8a1f1a1e69af944ba9cb9bd3f8b843d7757d90859",
+  "catalog_sha256": "68c1a9dc5ead931f9c631b515d9cc78711b478bf66ffb04c049ec2c6bba001ad",
+  "rows": 949,
+  "protocol": "mock ContextBuilder; fixed tanya_harga; BR03; umum; same historical baseline; top-5 candidate coverage; no LLM"
+}

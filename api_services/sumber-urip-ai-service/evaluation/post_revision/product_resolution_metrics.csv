@@ -1,0 +1,5 @@
+split,mode,total,correct_resolved,wrong_resolved,target_in_top5,wrong_candidates,empty,target_coverage
+grouped,lexical,351,107,0,242,1,1,0.9943019943019943
+grouped,hybrid,351,107,0,203,1,40,0.8831908831908832
+official,lexical,598,226,0,364,5,3,0.9866220735785953
+official,hybrid,598,226,0,287,3,82,0.8578595317725752

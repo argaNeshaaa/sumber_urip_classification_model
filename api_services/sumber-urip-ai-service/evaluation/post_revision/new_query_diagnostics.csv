@@ -1,0 +1,37 @@
+mode,group,query,expected,exact_historical_overlap,status,outcome,returned_product,candidate_ids,facts_returned,passed
+lexical,positive,harga irc nr 25 ukuran 300-17 sekarang dong,BNM-0071,False,needs_clarification,target_in_top5,,BNM-0071|BNM-0083|BNM-0073,False,True
+lexical,positive,mohon info harga irc tr 300-18 tubetype satuannya,BNM-0085,False,needs_clarification,target_in_top5,,BNM-0085|BNM-0083|BNM-0084|BNM-0086|BNM-0073,False,True
+lexical,positive,harga ban achilles 175/65r14 eceran brp,BNC-0004,False,needs_clarification,target_in_top5,,BNC-0004,False,True
+lexical,positive,coba harga gs astra mobil 12 V 45 Ah satuannya,AKI-0007,False,needs_clarification,target_in_top5,,AKI-0002|AKI-0007|AKI-0008|AKI-0001,False,True
+lexical,positive,harga shell advance gardan 120 ml eceran,OLI-0017,False,ready,correct_resolved,OLI-0017,,True,True
+lexical,positive,mohon info harga roller set motor aftermarket,SPM-0016,False,ready,correct_resolved,SPM-0016,,True,True
+lexical,positive,harga karet footstep motor federal parts sekarang,SPM-0037,False,ready,correct_resolved,SPM-0037,,True,True
+lexical,positive,berapa harga filter udara mobil bosch eceran,SPC-0007,False,ready,correct_resolved,SPC-0007,,True,True
+lexical,positive,harga Federal Oil Matic 1000 ml sekarang,OLI-0006,False,needs_clarification,target_in_top5,,OLI-0006|OLI-0005|OLI-0008|OLI-0007,False,True
+lexical,positive,harga IRC SCT-007 120/70-14 brp,BNM-0141,False,needs_clarification,target_in_top5,,BNM-0141,False,True
+lexical,positive,harga hankook kinergy eco2 185/65r15 satuannya,BNC-0039,False,needs_clarification,target_in_top5,,BNC-0039,False,True
+lexical,positive,harga irc rx-01 r 90/80-17 sekarang,BNM-0163,False,needs_clarification,target_in_top5,,BNM-0163|BNM-0041,False,True
+lexical,negative,harga Federal Oil Matic 9876 ml,,False,needs_clarification,wrong_candidates,,OLI-0006|OLI-0005|OLI-0008|OLI-0007,False,False
+lexical,negative,harga irc nr 25 999/99-99,,False,needs_clarification,wrong_candidates,,BNM-0071|BNM-0043|BNM-0065|BNM-0169|BNM-0083,False,False
+lexical,negative,harga gs astra mobil 99 V 999 Ah,,False,needs_clarification,wrong_candidates,,AKI-0002|AKI-0007|AKI-0008|AKI-0001,False,False
+lexical,negative,harga Zzqvbrand Qqqmodel,,False,needs_clarification,empty,,,False,True
+lexical,negative,harga QQQ-9876,,False,needs_clarification,wrong_candidates,,BNM-0006,False,False
+lexical,negative,harga Federal Oil Matic xyzxyz,,False,needs_clarification,wrong_candidates,,OLI-0006|OLI-0005|OLI-0008|OLI-0007,False,False
+hybrid,positive,harga irc nr 25 ukuran 300-17 sekarang dong,BNM-0071,False,needs_clarification,target_in_top5,,BNM-0071,False,True
+hybrid,positive,mohon info harga irc tr 300-18 tubetype satuannya,BNM-0085,False,needs_clarification,target_in_top5,,BNM-0085,False,True
+hybrid,positive,harga ban achilles 175/65r14 eceran brp,BNC-0004,False,needs_clarification,target_in_top5,,BNC-0004,False,True
+hybrid,positive,coba harga gs astra mobil 12 V 45 Ah satuannya,AKI-0007,False,needs_clarification,target_in_top5,,AKI-0007,False,True
+hybrid,positive,harga shell advance gardan 120 ml eceran,OLI-0017,False,ready,correct_resolved,OLI-0017,,True,True
+hybrid,positive,mohon info harga roller set motor aftermarket,SPM-0016,False,ready,correct_resolved,SPM-0016,,True,True
+hybrid,positive,harga karet footstep motor federal parts sekarang,SPM-0037,False,ready,correct_resolved,SPM-0037,,True,True
+hybrid,positive,berapa harga filter udara mobil bosch eceran,SPC-0007,False,ready,correct_resolved,SPC-0007,,True,True
+hybrid,positive,harga Federal Oil Matic 1000 ml sekarang,OLI-0006,False,needs_clarification,target_in_top5,,OLI-0006,False,True
+hybrid,positive,harga IRC SCT-007 120/70-14 brp,BNM-0141,False,needs_clarification,target_in_top5,,BNM-0141,False,True
+hybrid,positive,harga hankook kinergy eco2 185/65r15 satuannya,BNC-0039,False,needs_clarification,target_in_top5,,BNC-0039,False,True
+hybrid,positive,harga irc rx-01 r 90/80-17 sekarang,BNM-0163,False,needs_clarification,target_in_top5,,BNM-0163,False,True
+hybrid,negative,harga Federal Oil Matic 9876 ml,,False,needs_clarification,empty,,,False,True
+hybrid,negative,harga irc nr 25 999/99-99,,False,needs_clarification,empty,,,False,True
+hybrid,negative,harga gs astra mobil 99 V 999 Ah,,False,needs_clarification,empty,,,False,True
+hybrid,negative,harga Zzqvbrand Qqqmodel,,False,needs_clarification,empty,,,False,True
+hybrid,negative,harga QQQ-9876,,False,needs_clarification,empty,,,False,True
+hybrid,negative,harga Federal Oil Matic xyzxyz,,False,needs_clarification,empty,,,False,True

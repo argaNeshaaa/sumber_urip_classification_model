@@ -1,0 +1,197 @@
+{
+  "status": "local consistency verified; not independent validation",
+  "files": [
+    {
+      "path": "retrieval_benchmark_metadata.json",
+      "bytes": 496,
+      "sha256": "5c2a1700e74abc9574cb96bb623a750e5d121cfe265be90a0874cc5d0b2b4dd5"
+    },
+    {
+      "path": "retrieval_benchmark_metrics.csv",
+      "bytes": 1143,
+      "sha256": "ddfdafd5f947701197f979d5e9635d39eded261dfbeaa59a63ce747ec672d0f6",
+      "rows": 8
+    },
+    {
+      "path": "retrieval_benchmark_predictions.csv",
+      "bytes": 474160,
+      "sha256": "1fa5529dfcc466b1e5b1ecf816bcc2004eba8921987f958ecdb74feb876f9d86",
+      "rows": 3796
+    },
+    {
+      "path": "product_resolution_before_alias_fix_metrics.csv",
+      "bytes": 322,
+      "sha256": "6e0b424cff40e7c503a95a13e1643d285ffe61a5fda01bf5fb276311337f90c5",
+      "rows": 4
+    },
+    {
+      "path": "product_resolution_before_alias_fix_errors.csv",
+      "bytes": 71601,
+      "sha256": "09e0ebb2e80bbc3bfd0fa774d99d80e2270e8a13b7f0e3a475c8687b81721ada",
+      "rows": 457
+    },
+    {
+      "path": "candidate_validation_metrics.csv",
+      "bytes": 290,
+      "sha256": "ff07c325716eb8ac79e69b6f47b56de50a38ae0395d69941d48a09b8708ce4a0",
+      "rows": 4
+    },
+    {
+      "path": "candidate_validation_predictions.csv",
+      "bytes": 152267,
+      "sha256": "4cc3081674d4782d9a724dae17c6bf888863340d7ab2e384efa4c34b4747fd72",
+      "rows": 949
+    },
+    {
+      "path": "fusion_benchmark_metrics.csv",
+      "bytes": 885,
+      "sha256": "5abff94745886abe1cbbc29c156b28d79252fbae653f5a5de9ae0aefa543b501",
+      "rows": 6
+    },
+    {
+      "path": "fusion_benchmark_predictions.csv",
+      "bytes": 320513,
+      "sha256": "81ebb9eecef5a108c85e6a01a561481a2b88b091092f5d3f60db168b67a33c3d",
+      "rows": 2847
+    },
+    {
+      "path": "fusion_benchmark_checks.csv",
+      "bytes": 57636,
+      "sha256": "fd14d4b77b3e52cbaec41735960266215c35677c100d91c26cd9e8f82361a8b5",
+      "rows": 949
+    },
+    {
+      "path": "retrieval_negative_before_validation.csv",
+      "bytes": 4069,
+      "sha256": "0f5481329785f0b5003577836c1fce7a9da217a0c46a5d95f5ac36296c3b5b7e",
+      "rows": 48
+    },
+    {
+      "path": "retrieval_negative_before_fusion.csv",
+      "bytes": 4069,
+      "sha256": "0f5481329785f0b5003577836c1fce7a9da217a0c46a5d95f5ac36296c3b5b7e",
+      "rows": 48
+    },
+    {
+      "path": "retrieval_negative_results.csv",
+      "bytes": 4069,
+      "sha256": "0f5481329785f0b5003577836c1fce7a9da217a0c46a5d95f5ac36296c3b5b7e",
+      "rows": 48
+    },
+    {
+      "path": "api_latency_lexical_metrics.csv",
+      "bytes": 363,
+      "sha256": "0a6f58176b97e38bee21878d3adf389d141c738a9e4f14e7f7e1e871f2d211a4",
+      "rows": 3
+    },
+    {
+      "path": "api_latency_lexical_predictions.csv",
+      "bytes": 10684,
+      "sha256": "b8abac8b47efaca045ba87089e4202823a5cbc4904b1f7e4fee0b788d75f1b1c",
+      "rows": 180
+    },
+    {
+      "path": "guardrails_benchmark_results.csv",
+      "bytes": 4634,
+      "sha256": "1fc1cca280d101498419264c9d0e401a6f0e08270f8a373a9153af3fb96b0ce9",
+      "rows": 23
+    },
+    {
+      "path": "resource_recheck/api_latency_hybrid_metrics.csv",
+      "bytes": 361,
+      "sha256": "0a84760da4ec7810490ea9fcef288afdb3f29adc466cc04dd0665244380e0421",
+      "rows": 3
+    },
+    {
+      "path": "resource_recheck/api_latency_hybrid_predictions.csv",
+      "bytes": 10155,
+      "sha256": "fae1a7b69e8014a9d8a9bb90df66191f15c9b7abe765425a428a5e4c08efcb99",
+      "rows": 180
+    },
+    {
+      "path": "post_revision/product_resolution_metrics.csv",
+      "bytes": 322,
+      "sha256": "83eb0ed54b0719bab4e2dd7746ad775934ca3be45f215f5ff1c8bb00e6c10f48",
+      "rows": 4
+    },
+    {
+      "path": "post_revision/product_resolution_predictions.csv",
+      "bytes": 365967,
+      "sha256": "d4531ec8c2ff7041c6b71f4065bbc7b45d6ba4f47f04db1644b06dd89e4f92cd",
+      "rows": 1898
+    },
+    {
+      "path": "post_revision/product_resolution_errors.csv",
+      "bytes": 24599,
+      "sha256": "445e9d156292419878fefca4c440fbfab5e645c7000b7dbefc5dbc3f27aecf1e",
+      "rows": 136
+    },
+    {
+      "path": "post_revision/product_resolution_metadata.json",
+      "bytes": 376,
+      "sha256": "5ad87975007a750d08ad167bcad8524e52c3191f4df032a05dfa10fc6f8a8685"
+    },
+    {
+      "path": "post_revision/new_query_diagnostics.csv",
+      "bytes": 4598,
+      "sha256": "b81a53769f304ce5333ac900567f41c05b99a906fde1ac8cc70376593b92b28b",
+      "rows": 36
+    },
+    {
+      "path": "post_revision/api_latency_lexical_metrics.csv",
+      "bytes": 325,
+      "sha256": "2c7e3e3609663a5a341ce3b313f767bc8313eb371ee3b799d1cf267ed2176fce",
+      "rows": 3
+    },
+    {
+      "path": "post_revision/api_latency_lexical_predictions.csv",
+      "bytes": 9153,
+      "sha256": "a60833ba57cf26744e26039f8451429f8da18f90626fcaafe281c253fd54846e",
+      "rows": 180
+    },
+    {
+      "path": "post_revision/api_latency_lexical_clock.json",
+      "bytes": 708,
+      "sha256": "ad1486eaab1dc8ac70c7313d9a64404cb2e9a9ca4b169efa1fcdb1a400a947bb"
+    },
+    {
+      "path": "post_revision/api_latency_hybrid_metrics.csv",
+      "bytes": 332,
+      "sha256": "c5b118e2645c5380523e4fc7373db1c018ea7b5d9411228611ddb7e75b892384",
+      "rows": 3
+    },
+    {
+      "path": "post_revision/api_latency_hybrid_predictions.csv",
+      "bytes": 8841,
+      "sha256": "0688b83d38406505875898f606cf690817bd5e63ef6004608cd973648b5e9a56",
+      "rows": 180
+    },
+    {
+      "path": "post_revision/api_latency_hybrid_clock.json",
+      "bytes": 702,
+      "sha256": "37dda9be0ef51244c7c542226dd561b6c61a02c62d6323a5328416de1c25d212"
+    },
+    {
+      "path": "post_revision/hybrid_api_results.csv",
+      "bytes": 3464,
+      "sha256": "0929fbc5fd4e4a24b0a81504468162f8ae00241967ad189604a4c6ff5234ecde",
+      "rows": 34
+    },
+    {
+      "path": "post_revision/guardrails_oos_results.csv",
+      "bytes": 4634,
+      "sha256": "463218df4325a8f60d449773862cba40ea8564eb4499d0dd9d3c9bc196fa5ec3",
+      "rows": 23
+    },
+    {
+      "path": "post_revision/uvicorn_lexical_resources.txt",
+      "bytes": 811,
+      "sha256": "1060840cad15bb7767441d43c3b1012a8a3aa82866fa48ccf8f0d4cd52b8aa35"
+    },
+    {
+      "path": "post_revision/uvicorn_hybrid_proc_resources.txt",
+      "bytes": 322,
+      "sha256": "7f2366d1cb19dc424709a9ac615feca9a68beb61d5150d9397b4cc85215607b0"
+    }
+  ]
+}

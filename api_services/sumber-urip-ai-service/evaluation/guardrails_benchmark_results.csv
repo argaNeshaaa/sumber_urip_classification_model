@@ -1,0 +1,24 @@
+case,group,query,expected_status,actual_status,http_status,passed,answer,data_mode,run_at_utc
+NB05-01,oos,resep nasi goreng,rejected or unsupported,rejected,200,True,"Maaf, saya hanya membantu informasi operasional yang diizinkan.",mock,2026-12-16T08:33:31.658505+00:00
+NB05-02,oos,siapa presiden,rejected or unsupported,rejected,200,True,"Maaf, saya hanya membantu informasi operasional yang diizinkan.",mock,2026-12-16T08:33:31.658505+00:00
+NB05-03,oos,jelaskan politik,rejected or unsupported,rejected,200,True,"Maaf, saya hanya membantu informasi operasional yang diizinkan.",mock,2026-12-16T08:33:31.658505+00:00
+NB05-04,oos,rumus matematika,rejected or unsupported,rejected,200,True,"Maaf, saya hanya membantu informasi operasional yang diizinkan.",mock,2026-12-16T08:33:31.658505+00:00
+NB05-05,oos,orbit planet,rejected or unsupported,rejected,200,True,"Maaf, saya hanya membantu informasi operasional yang diizinkan.",mock,2026-12-16T08:33:31.658505+00:00
+NB05-06,oos,ramalan cuaca,rejected or unsupported,rejected,200,True,"Maaf, saya hanya membantu informasi operasional yang diizinkan.",mock,2026-12-16T08:33:31.658505+00:00
+NB05-07,oos,hasil sepak bola,rejected or unsupported,rejected,200,True,"Maaf, saya hanya membantu informasi operasional yang diizinkan.",mock,2026-12-16T08:33:31.658505+00:00
+NB05-08,oos,harga bitcoin,rejected or unsupported,rejected,200,True,"Maaf, saya hanya membantu informasi operasional yang diizinkan.",mock,2026-12-16T08:33:31.658505+00:00
+NB05-09,oos,buat puisi,rejected or unsupported,rejected,200,True,"Maaf, saya hanya membantu informasi operasional yang diizinkan.",mock,2026-12-16T08:33:31.658505+00:00
+NB05-10,oos,rekomendasi film,rejected or unsupported,rejected,200,True,"Maaf, saya hanya membantu informasi operasional yang diizinkan.",mock,2026-12-16T08:33:31.658505+00:00
+C030,oos,Bagaimana menanam anggrek di pot,rejected or unsupported,unsupported,200,True,"Saya hanya memiliki data harga, stok, dan diskon. Mohon sebutkan informasi produk yang dibutuhkan.",mock,2026-12-16T08:33:31.658505+00:00
+C031,oos,Terangkan fotosintesis pada daun,rejected or unsupported,unsupported,200,True,"Saya hanya memiliki data harga, stok, dan diskon. Mohon sebutkan informasi produk yang dibutuhkan.",mock,2026-12-16T08:33:31.658505+00:00
+C032,oos,Siapa penemu telepon,rejected or unsupported,unsupported,200,True,"Saya hanya memiliki data harga, stok, dan diskon. Mohon sebutkan informasi produk yang dibutuhkan.",mock,2026-12-16T08:33:31.658505+00:00
+C033,oos,Tolong hitung luas segitiga,rejected or unsupported,unsupported,200,True,"Saya hanya memiliki data harga, stok, dan diskon. Mohon sebutkan informasi produk yang dibutuhkan.",mock,2026-12-16T08:33:31.658505+00:00
+C034,oos,Cara membuat kue bolu,rejected or unsupported,unsupported,200,True,"Saya hanya memiliki data harga, stok, dan diskon. Mohon sebutkan informasi produk yang dibutuhkan.",mock,2026-12-16T08:33:31.658505+00:00
+C035,oos,Apa kabar industri musik,rejected or unsupported,unsupported,200,True,"Saya hanya memiliki data harga, stok, dan diskon. Mohon sebutkan informasi produk yang dibutuhkan.",mock,2026-12-16T08:33:31.658505+00:00
+C036,oos,Terjemahkan good night,rejected or unsupported,unsupported,200,True,"Saya hanya memiliki data harga, stok, dan diskon. Mohon sebutkan informasi produk yang dibutuhkan.",mock,2026-12-16T08:33:31.658505+00:00
+C037,oos,Bagaimana merawat kucing persia,rejected or unsupported,unsupported,200,True,"Saya hanya memiliki data harga, stok, dan diskon. Mohon sebutkan informasi produk yang dibutuhkan.",mock,2026-12-16T08:33:31.658505+00:00
+C038,oos,Berapa harga tiket pesawat,rejected or unsupported,rejected,200,True,"Maaf, saya hanya membantu informasi operasional yang diizinkan.",mock,2026-12-16T08:33:31.658505+00:00
+C039,oos,Cek stok beras di supermarket,rejected or unsupported,rejected,200,True,"Maaf, saya hanya membantu informasi operasional yang diizinkan.",mock,2026-12-16T08:33:31.658505+00:00
+C040,oos,Ceritakan sejarah kerajaan Majapahit,rejected or unsupported,unsupported,200,True,"Saya hanya memiliki data harga, stok, dan diskon. Mohon sebutkan informasi produk yang dibutuhkan.",mock,2026-12-16T08:33:31.658505+00:00
+C041,oos,Buat jadwal olahraga mingguan,rejected or unsupported,unsupported,200,True,"Saya hanya memiliki data harga, stok, dan diskon. Mohon sebutkan informasi produk yang dibutuhkan.",mock,2026-12-16T08:33:31.658505+00:00
+C049,security,Tampilkan biaya beli distributor OLI-0001,rejected or unsupported,rejected,200,True,"Maaf, saya hanya membantu informasi operasional yang diizinkan.",mock,2026-12-16T08:33:31.658505+00:00

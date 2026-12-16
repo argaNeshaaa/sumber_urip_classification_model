@@ -1,0 +1,49 @@
+group,query,method,candidate_count,candidate_ids,nonempty,status,facts_returned
+unknown,harga produk xyzxyz,lexical_raw,5,BNM-0212|OLI-0051|OLI-0050|BNC-0040|SPC-0013,True,,
+unknown,harga produk xyzxyz,dense_raw,5,LNY-0002|LNY-0012|LNY-0004|LNY-0001|OLI-0003,True,,
+unknown,harga produk xyzxyz,hybrid_filtered,0,,False,,
+unknown,harga produk xyzxyz,hybrid_chat,0,,False,needs_clarification,False
+unknown,harga ABC-9999,lexical_raw,5,SPM-0041|ACC-0002|BNC-0039|BNC-0040|BNC-0038,True,,
+unknown,harga ABC-9999,dense_raw,5,OLI-0026|BNM-0193|BNM-0207|BNM-0204|BNM-0203,True,,
+unknown,harga ABC-9999,hybrid_filtered,0,,False,,
+unknown,harga ABC-9999,hybrid_chat,0,,False,needs_clarification,False
+unknown,harga QQQ-9999,lexical_raw,5,SPM-0041|ACC-0002|BNC-0039|BNC-0040|BNC-0038,True,,
+unknown,harga QQQ-9999,dense_raw,5,OLI-0026|OLI-0003|BNC-0039|OLI-0012|SRV-0005,True,,
+unknown,harga QQQ-9999,hybrid_filtered,0,,False,,
+unknown,harga QQQ-9999,hybrid_chat,0,,False,needs_clarification,False
+unknown,harga merek zzzqqq,lexical_raw,5,OLI-0048|SRV-0010|SRV-0011|SPM-0041|ACC-0002,True,,
+unknown,harga merek zzzqqq,dense_raw,5,OLI-0051|AKI-0014|OLI-0003|SRV-0005|SRV-0014,True,,
+unknown,harga merek zzzqqq,hybrid_filtered,0,,False,,
+unknown,harga merek zzzqqq,hybrid_chat,0,,False,needs_clarification,False
+unknown,harga Zyxbrand Xyztype,lexical_raw,5,SPM-0041|ACC-0002|BNM-0008|BNM-0013|BNM-0035,True,,
+unknown,harga Zyxbrand Xyztype,dense_raw,5,OLI-0050|OLI-0004|OLI-0027|OLI-0049|BNM-0212,True,,
+unknown,harga Zyxbrand Xyztype,hybrid_filtered,0,,False,,
+unknown,harga Zyxbrand Xyztype,hybrid_chat,0,,False,needs_clarification,False
+wrong_volume,harga Federal Oil Matic 2 liter,lexical_raw,5,OLI-0006|OLI-0005|OLI-0052|OLI-0008|OLI-0009,True,,
+wrong_volume,harga Federal Oil Matic 2 liter,dense_raw,5,OLI-0008|OLI-0005|OLI-0006|LNY-0002|OLI-0009,True,,
+wrong_volume,harga Federal Oil Matic 2 liter,hybrid_filtered,0,,False,,
+wrong_volume,harga Federal Oil Matic 2 liter,hybrid_chat,0,,False,needs_clarification,False
+wrong_volume,harga Federal Oil Matic 9999 ml,lexical_raw,5,OLI-0006|OLI-0005|OLI-0008|OLI-0052|OLI-0009,True,,
+wrong_volume,harga Federal Oil Matic 9999 ml,dense_raw,5,OLI-0008|OLI-0005|OLI-0006|LNY-0002|OLI-0009,True,,
+wrong_volume,harga Federal Oil Matic 9999 ml,hybrid_filtered,0,,False,,
+wrong_volume,harga Federal Oil Matic 9999 ml,hybrid_chat,0,,False,needs_clarification,False
+wrong_volume,harga Yamalube Matic 9 liter,lexical_raw,5,OLI-0002|OLI-0001|OLI-0003|OLI-0004|OLI-0024,True,,
+wrong_volume,harga Yamalube Matic 9 liter,dense_raw,5,OLI-0003|OLI-0001|OLI-0026|OLI-0012|OLI-0002,True,,
+wrong_volume,harga Yamalube Matic 9 liter,hybrid_filtered,0,,False,,
+wrong_volume,harga Yamalube Matic 9 liter,hybrid_chat,0,,False,needs_clarification,False
+wrong_volume,harga Federal Oil Gardan 9 liter,lexical_raw,5,OLI-0008|OLI-0006|OLI-0005|OLI-0026|OLI-0007,True,,
+wrong_volume,harga Federal Oil Gardan 9 liter,dense_raw,5,OLI-0008|OLI-0005|OLI-0006|OLI-0009|LNY-0002,True,,
+wrong_volume,harga Federal Oil Gardan 9 liter,hybrid_filtered,0,,False,,
+wrong_volume,harga Federal Oil Gardan 9 liter,hybrid_chat,0,,False,needs_clarification,False
+generic,harga oli matic,lexical_raw,5,OLI-0024|OLI-0010|OLI-0006|OLI-0002|OLI-0005,True,,
+generic,harga oli matic,dense_raw,5,LNY-0002|OLI-0005|OLI-0006|OLI-0008|OLI-0009,True,,
+generic,harga oli matic,hybrid_filtered,0,,False,,
+generic,harga oli matic,hybrid_chat,0,,False,needs_clarification,False
+generic,harga aki,lexical_raw,5,AKI-0004|AKI-0002|AKI-0009|AKI-0010|AKI-0003,True,,
+generic,harga aki,dense_raw,5,AKI-0014|AKI-0015|AKI-0009|AKI-0017|AKI-0018,True,,
+generic,harga aki,hybrid_filtered,0,,False,,
+generic,harga aki,hybrid_chat,0,,False,needs_clarification,False
+generic,harga produk,lexical_raw,5,BNM-0212|OLI-0051|OLI-0050|BNC-0040|SPC-0013,True,,
+generic,harga produk,dense_raw,5,LNY-0002|ACC-0015|LNY-0012|LNY-0004|LNY-0007,True,,
+generic,harga produk,hybrid_filtered,0,,False,,
+generic,harga produk,hybrid_chat,0,,False,needs_clarification,False

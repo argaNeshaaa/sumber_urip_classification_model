@@ -1,0 +1,458 @@
+split,query,expected,product_query,resolver_status,compatible_count,target_compatible,returned_product,candidate_ids,failure_type
+official,tolong cek ban irc 300-17 nr 25 bisa dikasih harga instansi pemerintah?,BNM-0071,tolong cek ban irc 300-17 nr 25 bisa dikasih harga ?,not_found,0,False,,,empty
+official,"mau tanya, stok aki gs astra mobil 12v 45ah di sumber urip 3 berapa",AKI-0007,"mau tanya, stok aki gs astra mobil 12v 45ah di berapa",not_found,0,False,,,empty
+official,"mau tanya, sisa irc tr 300-18 tubetype di sumber urip 1 berapa",BNM-0085,"mau tanya, sisa irc tr 300-18 tubetype di berapa",not_found,0,False,,,empty
+official,harga irc nr 65 300-18 tubetype sekarang,BNM-0084,harga irc nr 65 300-18 tubetype sekarang,not_found,0,False,,,empty
+official,"mau tanya, achilles 175/65r14 harga satuannya berapa",BNC-0004,"mau tanya, achilles 175/65r14 harga satuannya berapa",not_found,0,False,,,empty
+official,tolong cek ban irc 300-17 sp 1m bisa dikasih harga bengkel langganan?,BNM-0072,tolong cek ban irc 300-17 sp 1m bisa dikasih harga ?,not_found,0,False,,,empty
+official,stok aki ns60m f 12v 45ah di jln nenas berapa,AKI-0015,stok aki ns60m f 12v 45ah di berapa,not_found,0,False,,,empty
+official,coba info ada diskon untuk ban mobil hankook kinergy eco2 185/65r15?,BNC-0039,coba info ada diskon untuk ban mobil hankook kinergy eco2 185/65r15?,not_found,0,False,,,empty
+official,coba info stok rx-01 r 90/80-17 ada?,BNM-0163,coba info stok rx-01 r 90/80-17 ada?,not_found,0,False,,,empty
+official,"permisi, cabang jln nenas masih nyetok 120/70-14 sct-007 ga?",BNM-0141,"permisi, cabang masih nyetok 120/70-14 sct-007 ga?",not_found,0,False,,,empty
+official,coba info cek stok 70/90-17 nf 63b di cabang paye,BNM-0023,coba info cek stok 70/90-17 nf 63b di,not_found,0,False,,,empty
+official,Kak shell advance gardan 120 ml kosong ga di cabang paye,OLI-0017,kak shell advance gardan 120ml kosong ga di,not_found,0,False,,,empty
+official,"mau tanya, cabang sumber urip 1 masih nyetok ban 150/60-17 exato nr 88 tubeless ga",BNM-0181,"mau tanya, cabang masih nyetok ban 150/60-17 exato nr 88 tubeless ga",not_found,0,False,,,empty
+official,"mau tanya, cabang cabang 2 masih nyetok nf 66 90/80-17 ga",BNM-0161,"mau tanya, cabang masih nyetok nf 66 90/80-17 ga",not_found,0,False,,,empty
+official,Kak cabang pdg kerta masih nyetok irc gp 210 80/100-17 ga?,BNM-0036,kak cabang masih nyetok irc gp 210 80/100-17 ga?,not_found,0,False,,,empty
+official,90/80-14 nr 87z bisa dikasih harga pelanggan umum,BNM-0123,90/80-14 nr 87z bisa dikasih harga,not_found,0,False,,,empty
+official,"mau tanya, available irc sct-006 110/70-14 tubeless?",BNM-0138,"mau tanya, available irc sct-006 110/70-14 tubeless?",not_found,0,False,,,empty
+official,"kak cabang jl nenas masih nyetok ban dalam irc rim 21 (275/300-21 (80/010, 90/90-21)) ga?",BNM-0207,"kak cabang masih nyetok ban dalam irc rim 21 (275/300-21 (80/010, 90/90-21)) ga?",not_found,0,False,,,empty
+official,cabang cabang padang kerta masih nyetok irc gp 211 140/70-17 tubeless ga?,BNM-0179,cabang masih nyetok irc gp 211 140/70-17 tubeless ga?,not_found,0,False,,,empty
+official,"permisi, bisa nego gt radial 155/80r12",BNC-0037,"permisi, bisa nego gt radial 155/80r12",not_found,0,False,,,empty
+official,"mau tanya, exato nr 88 150/60-17 bisa dikasih harga keluarga?",BNM-0181,"mau tanya, exato nr 88 150/60-17 bisa dikasih harga ?",not_found,0,False,,,empty
+official,coba info stok 110/70-13 ecotrax nr 96 ada?,BNM-0104,coba info stok 110/70-13 ecotrax nr 96 ada?,not_found,0,False,,,empty
+official,"permisi, oli top 1 bebek/sport 1 l bisa dikasih harga instansi pemerintah?",OLI-0025,"permisi, oli top 1 bebek/sport 1000ml bisa dikasih harga ?",not_found,0,False,,,empty
+official,kak cabang jalan nenas masih nyetok ban irc 70/90-17 enviro nr 91 ga,BNM-0148,kak masih nyetok ban irc 70/90-17 enviro nr 91 ga,not_found,0,False,,,empty
+official,"kak kalau bengkel rekanan, dsikon 100/90-12 nr 82 berapa?",BNM-0096,"kak kalau , dsikon 100/90-12 nr 82 berapa?",not_found,0,False,,,empty
+official,"mau tanya, stok ban mobil dunlop 265/65r17 di paye berapa",BNC-0029,"mau tanya, stok ban mobil dunlop 265/65r17 di berapa",not_found,0,False,,,empty
+official,stikers triping bisa dikasih harga bengkel langganan?,ACC-0006,stikers triping bisa dikasih harga ?,not_found,0,False,,,empty
+official,tolong cek ban irc 80/80-14 rn 82 bisa dikasih harga keluarga?,BNM-0004,tolong cek ban irc 80/80-14 rn 82 bisa dikasih harga ?,not_found,0,False,,,empty
+official,"permisi, 300-17 nr 25 bisa dikasih harga keluarga?",BNM-0071,"permisi, 300-17 nr 25 bisa dikasih harga ?",not_found,0,False,,,empty
+official,"tolong cek untuk keluarga, shell advance bebek/sport 1 l dapat potongan berapa persen?",OLI-0016,"tolong cek untuk , shell advance bebek/sport 1000ml dapat potongan berapa persen?",not_found,0,False,,,empty
+official,"coba info untuk bengkel langganan, irc ecotrax nr 96 80/90-17 tubeles sdapat potongan berapa persen?",BNM-0151,"coba info untuk , irc ecotrax nr 96 80/90-17 tubeles sdapat potongan berapa persen?",not_found,0,False,,,empty
+official,"mau tanya, stok oli castrol magnatec mineral 1 l di cabang jalan nenas berapa",OLI-0031,"mau tanya, stok oli castrol magnatec mineral 1000ml di berapa",not_found,0,False,,,empty
+official,"mau tanya, irc gp 210 100/90-17 ada ngga kak",BNM-0042,"mau tanya, irc gp 210 100/90-17 ada ngga kak",not_found,0,False,,,empty
+official,"mau tanya, castrol power1 matic 1 l bisa dikasih harga keluarga?",OLI-0019,"mau tanya, castrol power1 matic 1000ml bisa dikasih harga ?",not_found,0,False,,,empty
+official,cabang nenas masih nyetok oli sgo ecstar 1 l ga,OLI-0047,cabang masih nyetok oli sgo ecstar 1000ml ga,not_found,0,False,,,empty
+official,coba info stok exato nr 88 120/70-13 ada,BNM-0107,coba info stok exato nr 88 120/70-13 ada,not_found,0,False,,,empty
+official,"mau tanya, untuk instansi pemerintah, 100/80-14 gp 5 dapat potongan berapa persen?",BNM-0133,"mau tanya, untuk , 100/80-14 gp 5 dapat potongan berapa persen?",not_found,0,False,,,empty
+official,"untuk pelanggan umum, victra s98 110/70-13 dapat potongan berapa persen?",BNM-0214,"untuk , victra s98 110/70-13 dapat potongan berapa persen?",not_found,0,False,,,empty
+official,Coba info ban irc 80/90-14 gp 5 kalau ambil banyak dapat diskon?,BNM-0119,coba info ban irc 80/90-14 gp 5 kalau ambil banyak dapat diskon?,not_found,0,False,,,empty
+official,Coba info di jl nenas ada irc exato nr 88 80/80-14 tubeless ga,BNM-0117,coba info di ada irc exato nr 88 80/80-14 tubeless ga,not_found,0,False,,,empty
+official,"mau tanya, kalaud inas, diskon irc gs 45 275-17 berapa?",BNM-0070,"mau tanya, kalaud inas, diskon irc gs 45 275-17 berapa?",not_found,0,False,,,empty
+official,"tolong cek nutuk pelanggan umum, aki yuasa mobil 12v 45ah dapat potongan berapa persen?",AKI-0009,"tolong cek nutuk , aki yuasa mobil 12v 45ah dapat potongan berapa persen?",not_found,0,False,,,empty
+official,"mau tanya, cabang cabang 3 masih nyetok irc exato nr 88 150/60-17 ga?",BNM-0181,"mau tanya, cabang masih nyetok irc exato nr 88 150/60-17 ga?",not_found,0,False,,,empty
+official,coba info cabang sumber urip 3 masih nyetok reborn nr 87 90/80-14 ga?,BNM-0125,coba info cabang masih nyetok reborn nr 87 90/80-14 ga?,not_found,0,False,,,empty
+official,"permisi, cabang cabang 3 masih nyetok 275-17 tr ga",BNM-0069,"permisi, cabang masih nyetok 275-17 tr ga",not_found,0,False,,,empty
+official,tolong cek boleh kurang ga top 1 matic 0.8 l,OLI-0024,tolong cek boleh kurang ga top 1 matic 800ml,not_found,0,False,,,empty
+official,coba info stok nr 57 80/90-18 ada?,BNM-0046,coba info stok nr 57 80/90-18 ada?,not_found,0,False,,,empty
+official,110/70-17 sport xr evo bisa dikasih harga dinas?,BNM-0210,110/70-17 sport xr evo bisa dikasih harga ?,not_found,0,False,,,empty
+official,harga khusus pelanggan umum untuk ban 110/70-12 sct-001 tubeless berapa,BNM-0099,harga khusus untuk ban 110/70-12 sct-001 tubeless berapa,not_found,0,False,,,empty
+official,cabang sumber urip 1 masih nyetok gardan 120 ml ga,OLI-0026,cabang masih nyetok gardan 120ml ga,ambiguous,0,False,,OLI-0003|OLI-0008|OLI-0012|OLI-0017|OLI-0021|OLI-0026,wrong_candidates
+official,potongan harga ban 140/70-13 exato nr 88 tubeless ada ga,BNM-0112,potongan harga ban 140/70-13 exato nr 88 tubeless ada ga,not_found,0,False,,,empty
+official,"cabang cabang 1 masih nyetok ban dalam irc rim 17 (50/90, 60/80-17) ga?",BNM-0195,"cabang masih nyetok ban dalam irc rim 17 (50/90, 60/80-17) ga?",not_found,0,False,,,empty
+official,"permisi, available irc ban dalam rim 14 (70/90, 80/80, 80/90-14 (250/275-14))?",BNM-0184,"permisi, available irc ban dalam rim 14 (70/90, 80/80, 80/90-14 (250/275-14))?",not_found,0,False,,,empty
+official,coba info oli top 1 gardan 120 ml ada ngga ka,OLI-0026,coba info oli top 1 gardan 120ml ada ngga ka,not_found,0,False,,,empty
+official,"permisi, ban dalam irc rim 18 (225/250-18) bisa diskon berapa?",BNM-0201,"permisi, ban dalam irc rim 18 (225/250-18) bisa diskon berapa?",not_found,0,False,,,empty
+official,coba info sport xr evo 110/70-17 masih ada di nenas,BNM-0210,coba info sport xr evo 110/70-17 masih ada di,not_found,0,False,,,empty
+official,kak di pdg kerta ada ss 570 f d 110/70-13 ga,BNM-0106,kak di ada ss 570 f d 110/70-13 ga,not_found,0,False,,,empty
+official,"PERMISI, POTONGAN HARGA NF 67 70/90-14 ADA GA",BNM-0002,"permisi, potongan harga nf 67 70/90-14 ada ga",not_found,0,False,,,empty
+official,oli yamalube gardan 120 ml bisa dikasih harga keluarga?,OLI-0003,oli yamalube gardan 120ml bisa dikasih harga ?,not_found,0,False,,,empty
+official,"kak untuk pelanggan umum, oli sgo ecstar matic 0.8 l dapat potongan berapa persen?",OLI-0046,"kak untuk , oli sgo ecstar matic 800ml dapat potongan berapa persen?",not_found,0,False,,,empty
+official,"untuk bengkel rekanan, busi (set 4) mobil dapat potongan berapa persen",SPC-0009,"untuk , busi (set 4) mobil dapat potongan berapa persen",not_found,0,False,,,empty
+official,info harga gt radial 185/70r14 dong,BNC-0006,info harga gt radial 185/70r14 dong,not_found,0,False,,,empty
+official,coba info oli honda mpx bebek/sport 1 l bisa dikasih harga bengkel langganan?,OLI-0011,coba info oli honda mpx bebek/sport 1000ml bisa dikasih harga ?,not_found,0,False,,,empty
+official,cabang paye masih nyetok ban dalam irc rim 17 (225/250-17 (70/90-17)) ga,BNM-0196,masih nyetok ban dalam irc rim 17 (225/250-17 (70/90-17)) ga,not_found,0,False,,,empty
+official,coba info stok castrol magnatec mineral 1 l di jl nenas berapa,OLI-0031,coba info stok castrol magnatec mineral 1000ml di berapa,not_found,0,False,,,empty
+official,cabang cabang padang kerta masih nyetok sct-007 120/70-14 ga?,BNM-0141,cabang masih nyetok sct-007 120/70-14 ga?,not_found,0,False,,,empty
+official,"mau tnaya, shell advance matic 0.8 l masih ada di sumber urip 1?",OLI-0014,"mau tnaya, shell advance matic 800ml masih ada di ?",not_found,0,False,,,empty
+official,"mau tanya, irc sct-005f 110/80-14 masih ada di sumber urip 1?",BNM-0139,"mau tanya, irc sct-005f 110/80-14 masih ada di ?",not_found,0,False,,,empty
+official,Harga ban 110/70-13 exato nr 88 tubeless sekarang,BNM-0105,harga ban 110/70-13 exato nr 88 tubeless sekarang,not_found,0,False,,,empty
+official,cabagn cabang 2 masih nyetok 70/90-17 nr 72 ga?,BNM-0026,cabagn masih nyetok 70/90-17 nr 72 ga?,not_found,0,False,,,empty
+official,coba ifno bridgestone 205/65r15 bisa dikasih harga keluarga?,BNC-0015,coba ifno bridgestone 205/65r15 bisa dikasih harga ?,not_found,0,False,,,empty
+official,cabang sumber urip 1 masih nyetok ban irc 90/80-14 nr 87z ga?,BNM-0123,cabang masih nyetok ban irc 90/80-14 nr 87z ga?,not_found,0,False,,,empty
+official,coba info harga irc mb 520 z 100/90-10 berapa?,BNM-0093,coba info harga irc mb 520 z 100/90-10 berapa?,not_found,0,False,,,empty
+official,"permisi, sisa ban 140/70-14 sct-005r tubeless di jln nenas berapa",BNM-0142,"permisi, sisa ban 140/70-14 sct-005r tubeless di berapa",not_found,0,False,,,empty
+official,tolong cek oli honda mpx bebek/sport 1 l bisa dikasih harga keluarga?,OLI-0011,tolong cek oli honda mpx bebek/sport 1000ml bisa dikasih harga ?,not_found,0,False,,,empty
+official,"permisi, oli shell advance full synthetic 0.8 l bisa dikasih harga pelanggan umum",OLI-0018,"permisi, oli shell advance full synthetic 800ml bisa dikasih harga",not_found,0,False,,,empty
+official,"permisi, untuk keluarga, ban irc 90/90-14 ss-560f dapat potongan berapa persen?",BNM-0131,"permisi, untuk , ban irc 90/90-14 ss-560f dapat potongan berapa persen?",not_found,0,False,,,empty
+official,aki mobil 12v 60ah bisa dikasih harga kleuarga?,AKI-0012,aki mobil 12v 60ah bisa dikasih harga kleuarga?,not_found,0,False,,,empty
+official,"coba info kalau instansi pemerintah, diskon busi mootr federal parts berapa?",SPM-0008,"coba info kalau , diskon busi mootr federal parts berapa?",not_found,0,False,,,empty
+official,"kak ban dalam rim 17 (250/275-17 (70/90, 80/90-17)) kalau ambil banyak dapat diskon",BNM-0197,"kak ban dalam rim 17 (250/275-17 (70/90, 80/90-17)) kalau ambil banyak dapat diskon",not_found,0,False,,,empty
+official,"Kak untuk dinas, maxxis victra s98 110/70-13 tubeless dapat potongan berapa persen?",BNM-0214,"kak untuk , maxxis victra s98 110/70-13 tubeless dapat potongan berapa persen?",not_found,0,False,,,empty
+official,tolong cek irc nf 63b 70/90-17 tubetype kosong ga di cabang padang kerta,BNM-0023,tolong cek irc nf 63b 70/90-17 tubetype kosong ga di,not_found,0,False,,,empty
+official,coba info cabang pk masih nyetok gp 22 410-18 ga?,BNM-0089,coba info cabang masih nyetok gp 22 410-18 ga?,not_found,0,False,,,empty
+official,biaya cat iplok pelek di cabang 3 berapa?,SRV-0019,biaya cat iplok pelek di berapa?,not_found,0,False,,,empty
+official,kak diskon oli shell advance matic 0.8 l berapa persen,OLI-0014,kak diskon oli shell advance matic 800ml berapa persen,not_found,0,False,,,empty
+official,"mau tanya, ban dalam rim 19 (275/300-19 (80/100, 90/90-19)) bisa dikasih harga bengkel rekanan?",BNM-0193,"mau tanya, ban dalam rim 19 (275/300-19 (80/100, 90/90-19)) bisa dikasih harga ?",not_found,0,False,,,empty
+official,"permisi, ban irc 80/90-14 ss-530r bisa dikasih harga keluarga?",BNM-0122,"permisi, ban irc 80/90-14 ss-530r bisa dikasih harga ?",not_found,0,False,,,empty
+official,"coba info untuk keluarga, 300-10 rv dapat potongan berapa persen?",BNM-0053,"coba info untuk , 300-10 rv dapat potongan berapa persen?",not_found,0,False,,,empty
+official,"mau tanya, 275-17 nr 25 bisa dikasih harga pelanggan umum?",BNM-0065,"mau tanya, 275-17 nr 25 bisa dikasih harga ?",not_found,0,False,,,empty
+official,"permisi, cabang jln nenas masih nyetok nr 85 100/80-17 ga?",BNM-0167,"permisi, cabang masih nyetok nr 85 100/80-17 ga?",not_found,0,False,,,empty
+official,"mau tanya, di cabang padang ketra ada ban 90/80-17 sport xr evo tubeless ga",BNM-0208,"mau tanya, di cabang padang ketra ada ban 90/80-17 sport xr evo tubeless ga",not_found,0,False,,,empty
+official,"permisi, oli top 1 full synthetic 0.8 l harganya berapa ya",OLI-0027,"permisi, oli top 1 full synthetic 800ml harganya berapa ya",not_found,0,False,,,empty
+official,coba info stok matic 0.8 l di jalan nenas berapa,OLI-0046,coba info stok matic 800ml di berapa,ambiguous,0,False,,OLI-0001|OLI-0005|OLI-0014|OLI-0023|OLI-0024|OLI-0046,wrong_candidates
+official,COBA INFO STOK OLI TOP 1 SEMI SINTETIS 1 L DI CABANG 3 BERAPA,OLI-0039,coba info stok oli top 1 semi sintetis 1000ml di berapa,not_found,0,False,,,empty
+official,tarif ongkos tune up omtor sekarang brp kak,SRV-0007,tarif ongkos tune up omtor sekarang brp kak,not_found,0,False,,,empty
+official,"untuk keluarga, ban irc 80/90-14 enviro nr 91 dapat potongan berapa persen?",BNM-0121,"untuk , ban irc 80/90-14 enviro nr 91 dapat potongan berapa persen?",not_found,0,False,,,empty
+official,bisa nego irc nr 83 90/09-14 tubeless?,BNM-0128,bisa nego irc nr 83 90/09-14 tubeless?,not_found,0,False,,,empty
+official,tolong cek ban dalam rim 8 (350-8) kalau ambil banyak dapat diskon?,BNM-0191,tolong cek ban dalam rim 8 (350-8) kalau ambil banyak dapat diskon?,not_found,0,False,,,empty
+official,price list ban mobil achilles 195/65r15,BNC-0014,price list ban mobil achilles 195/65r15,not_found,0,False,,,empty
+official,"mau tanya, harga sct-001 110/70-12 sekarang",BNM-0099,"mau tanya, harga sct-001 110/70-12 sekarang",not_found,0,False,,,empty
+official,kak harga bridgestone 195r15c sekarang,BNC-0032,kak harga bridgestone 195r15c sekarang,not_found,0,False,,,empty
+official,"mau tanya, harga evalube pro synthetic 0.8 l di sumber urip 3 berapa",OLI-0050,"mau tanya, harga evalube pro synthetic 800ml di berapa",not_found,0,False,,,empty
+official,"untuk keluarga, ban irc 100/08-14 reborn nr 87 dapat potongan berapa persen?",BNM-0135,"untuk , ban irc 100/08-14 reborn nr 87 dapat potongan berapa persen?",not_found,0,False,,,empty
+official,coba info stok ban irc 120/70-13 ecotrax nr 96 di sumber urip 3 berapa,BNM-0108,coba info stok ban irc 120/70-13 ecotrax nr 96 di berapa,not_found,0,False,,,empty
+official,"mau tanya, cabang cabang 1 masih nyetok 90/90-14 gs 45g a?",BNM-0014,"mau tanya, cabang masih nyetok 90/90-14 gs 45g a?",not_found,0,False,,,empty
+official,"tolong cek untuk bengkel langganan, ban mobil achilles 175/65r14 dapat potongan brp persen?",BNC-0004,"tolong cek untuk , ban mobil achilles 175/65r14 dapat potongan brp persen?",not_found,0,False,,,empty
+official,"permisi, stok top 1 diesel 6 l di paye berapa",OLI-0042,"permisi, stok top 1 diesel 6000ml di berapa",not_found,0,False,,,empty
+official,kak bisa nego irc reborn nr 87 110/80-14?,BNM-0140,kak bisa nego irc reborn nr 87 110/80-14?,not_found,0,False,,,empty
+official,cabang cabang 1 masih nyetok oli federal oil bebek/sport 1 l ga?,OLI-0007,cabang masih nyetok oli federal oil bebek/sport 1000ml ga?,not_found,0,False,,,empty
+official,"mau tanya, cabang cabang 3 masih nyetok ban irc 801/00-17 nf 25 ga?",BNM-0037,"mau tanya, cabang masih nyetok ban irc 801/00-17 nf 25 ga?",not_found,0,False,,,empty
+official,"mau tanya, stok irc ecotrax nr 96 120/70-13 tubeless di pk brp",BNM-0108,"mau tanya, stok irc ecotrax nr 96 120/70-13 tubeless di brp",not_found,0,False,,,empty
+official,kak harga ban mobil gt radial 185r14c brp,BNC-0031,kak harga ban mobil gt radial 185r14c brp,not_found,0,False,,,empty
+official,coba info cek stok irc exato nr 88 110/70-17 tubeless di sumber urip 3,BNM-0171,coba info cek stok irc exato nr 88 110/70-17 tubeless di,not_found,0,False,,,empty
+official,kak boleh kurang ga mienral 1 l,OLI-0038,kak boleh kurang ga mienral 1000ml,not_found,0,False,,,empty
+official,"mau tanya, stok water pum pmobil di sumber urip 3 berapa",SPC-0019,"mau tanya, stok water pum pmobil di berapa",not_found,0,False,,,empty
+official,cabang cabang 2 masih nyetok irc nf 25 80/100-17 tubetype ga?,BNM-0037,cabang masih nyetok irc nf 25 80/100-17 tubetype ga?,not_found,0,False,,,empty
+official,"ban dalam irc rim 18 (275/300-18 (80/100, 90/90-18)) bisa dikasih harga bengkel rekanan?",BNM-0203,"ban dalam irc rim 18 (275/300-18 (80/100, 90/90-18)) bisa dikasih harga ?",not_found,0,False,,,empty
+official,price list 80/90-41 nf 66,BNM-0120,price list 80/90-41 nf 66,not_found,0,False,,,empty
+official,"COBA INFO UNTUK DINAS, BAN 110/70-17 GP 211 TUBELESS DAPAT POTONGAN BERAPA PERSEN?",BNM-0170,"coba info untuk , ban 110/70-17 gp 211 tubeless dapat potongan berapa persen?",not_found,0,False,,,empty
+official,"mau tanya, stok 80/90-14 gs 45 di cabang paye berapa",BNM-0009,"mau tanya, stok 80/90-14 gs 45 di berapa",not_found,0,False,,,empty
+official,coba infoc abang cabang 2 masih nyetok oli federal ultratec matic 0.8 l ga?,OLI-0052,coba infoc abang masih nyetok oli federal ultratec matic 800ml ga?,not_found,0,False,,,empty
+official,coba info irc sp 2 350-8 harganya berapa ya,BNM-0052,coba info irc sp 2 350-8 harganya berapa ya,not_found,0,False,,,empty
+official,tolong cek irc nr 93 70/90-17 bisa dikasih harga instansi pemerintah?,BNM-0147,tolong cek irc nr 93 70/90-17 bisa dikasih harga ?,not_found,0,False,,,empty
+official,"Untuk pelanggan umum, pertamina fastron diesel 6 l dapat potongan berapa persen?",OLI-0037,"untuk , pertamina fastron diesel 6000ml dapat potongan berapa persen?",not_found,0,False,,,empty
+official,"permisi, untuk dinas, tr 70/90-14 dapat potongan berapa persne?",BNM-0003,"permisi, untuk , tr 70/90-14 dapat potongan berapa persne?",not_found,0,False,,,empty
+official,"permisi, untuk bengkel langganan, oli castrol power1 matic 1 l dapat potongan berapa persen?",OLI-0019,"permisi, untuk , oli castrol power1 matic 1000ml dapat potongan berapa persen?",not_found,0,False,,,empty
+official,irc nr 83 120/70-17 ready ga?,BNM-0174,irc nr 83 120/70-17 ready ga?,not_found,0,False,,,empty
+official,coba info di cabang jalan nenas ada ecotrax nr 96 70/90-17 ga,BNM-0143,coba info di ada ecotrax nr 96 70/90-17 ga,not_found,0,False,,,empty
+official,"perimsi, potongan harga irc ecotrax nr 96 70/90-17 tubeless ada ga",BNM-0143,"perimsi, potongan harga irc ecotrax nr 96 70/90-17 tubeless ada ga",not_found,0,False,,,empty
+official,nr 25 300-18 ibsa dikasih harga dinas?,BNM-0083,nr 25 300-18 ibsa dikasih harga ?,not_found,0,False,,,empty
+official,irc nr 82 100/90-12 bisa dikasih harga dinas,BNM-0096,irc nr 82 100/90-12 bisa dikasih harga,not_found,0,False,,,empty
+official,"untuk bengkel rekanan, gs 54 300-18 dapat potongan berapa persen?",BNM-0086,"untuk , gs 54 300-18 dapat potongan berapa persen?",not_found,0,False,,,empty
+official,tologn cek potongan harga ban 100/80-14 sct-006 tubeless ada ga,BNM-0136,tologn cek potongan harga ban 100/80-14 sct-006 tubeless ada ga,not_found,0,False,,,empty
+official,kak cabang cabang padang kerta masih nyetok aki ns40 hybird 12v 32ah ga?,AKI-0013,kak cabang masih nyetok aki ns40 hybird 12v 32ah ga?,not_found,0,False,,,empty
+official,"permisi, boleh kurang ga ban irc 80/90-18 nr 57",BNM-0046,"permisi, boleh kurang ga ban irc 80/90-18 nr 57",not_found,0,False,,,empty
+official,"mau tanya, oli castrol magnatec diesel 6 l bisa dikasih harga pelanggan umum?",OLI-0033,"mau tanya, oli castrol magnatec diesel 6000ml bisa dikasih harga ?",not_found,0,False,,,empty
+official,"permisi, potongan harga achilles 215/65r16 ada ga",BNC-0024,"permisi, potongan harga achilles 215/65r16 ada ga",not_found,0,False,,,empty
+official,"permisi, untuk bengkel langganan, 100/80-14 nr 95 dapat potongan berapa persen?",BNM-0134,"permisi, untuk , 100/80-14 nr 95 dapat potongan berapa persen?",not_found,0,False,,,empty
+official,cabang sumber urip 3 masih nyetok tr 350-18 ga?,BNM-0088,cabang masih nyetok tr 350-18 ga?,not_found,0,False,,,empty
+official,"mau tanya, oli top 1 gardan 120 ml harga satuannya berapa",OLI-0026,"mau tanya, oli top 1 gardan 120ml harga satuannya berapa",not_found,0,False,,,empty
+official,"permisi, 275-18 nr 25 bisa dikasih harga bengkel rekanan?",BNM-0079,"permisi, 275-18 nr 25 bisa dikasih harga ?",not_found,0,False,,,empty
+official,"kalau keluarga, diskon 185r14c berapa?",BNC-0031,"kalau , diskon 185r14c berapa?",not_found,0,False,,,empty
+official,tolong cek 100/90-18 nr 65 ada ngga kak,BNM-0050,tolong cek 100/90-18 nr 65 ada ngga kak,not_found,0,False,,,empty
+official,"permisi, sisa ban irc 350-8 sp 2 di cabang padang kerta berapa",BNM-0052,"permisi, sisa ban irc 350-8 sp 2 di berapa",not_found,0,False,,,empty
+official,kak harg arv 300-10 brp,BNM-0053,kak harg arv 300-10 brp,not_found,0,False,,,empty
+official,"permisi, di pdg kerta ada air aki 1 lg a",LNY-0011,"permisi, di ada air aki 1 lg a",not_found,0,False,,,empty
+official,"MAU TANYA, STOK NF 2 250-18 DI JLN NENAS BERAPA",BNM-0075,"mau tanya, stok nf 2 250-18 di berapa",not_found,0,False,,,empty
+official,"permisi, oli yamalube full synthetic 0.8 l bisa dikasih harga pelanggan umum?",OLI-0004,"permisi, oli yamalube full synthetic 800ml bisa dikasih harga ?",not_found,0,False,,,empty
+official,coba info bisa nego ban irc 275-18 fn 25?,BNM-0078,coba info bisa nego ban irc 275-18 fn 25?,not_found,0,False,,,empty
+official,cabang pk masih nyetok dunlop 175/65r14 ga?,BNC-0003,cabang masih nyetok dunlop 175/65r14 ga?,not_found,0,False,,,empty
+official,"mau tanya, stok ban 110/70-13 ecotrax nr 96 tubeless di paye berapa",BNM-0104,"mau tanya, stok ban 110/70-13 ecotrax nr 96 tubeless di berapa",not_found,0,False,,,empty
+official,kak info harga achilles 195/65r15 dong,BNC-0014,kak info harga achilles 195/65r15 dong,not_found,0,False,,,empty
+official,"tolong cek untuk instansi pemerintah, irc nr 65 275-18 dapat potongan berapa persen?",BNM-0080,"tolong cek untuk , irc nr 65 275-18 dapat potongan berapa persen?",not_found,0,False,,,empty
+official,"mau tanya, cabang pdg kerat masih nyetok irc reborn nr 87 90/80-14 tubeless ga?",BNM-0125,"mau tanya, cabang pdg kerat masih nyetok irc reborn nr 87 90/80-14 tubeless ga?",not_found,0,False,,,empty
+official,Coba info cabang paye masih nyetok 80/90-17 nr 72 ga?,BNM-0032,coba info masih nyetok 80/90-17 nr 72 ga?,not_found,0,False,,,empty
+official,"mau tanya, oli shell advance matic 1 l bisa dikasih harga bengkel rekanan?",OLI-0015,"mau tanya, oli shell advance matic 1000ml bisa dikasih harga ?",not_found,0,False,,,empty
+official,"mau tanya, berapa ban mobil dunlop 185/65r15?",BNC-0010,"mau tanya, berapa ban mobil dunlop 185/65r15?",not_found,0,False,,,empty
+official,info harga gt radial 185/65r15 dong,BNC-0009,info harga gt radial 185/65r15 dong,not_found,0,False,,,empty
+official,MINTA HARGA 90/90-14 SS-560F,BNM-0131,minta harga 90/90-14 ss-560f,not_found,0,False,,,empty
+official,"Untuk dinas, irc enviro nr 91 90/90-17 tubeless dapat potongan berapa persen?",BNM-0165,"untuk , irc enviro nr 91 90/90-17 tubeless dapat potongan berapa persen?",not_found,0,False,,,empty
+official,nr 76 80/90-14 bisa dikasih harga keluarga?,BNM-0006,nr 76 80/90-14 bisa dikasih harga ?,not_found,0,False,,,empty
+official,coba info ada diskon untuk ban irc 300-17 gs 45?,BNM-0074,coba info ada diskon untuk ban irc 300-17 gs 45?,not_found,0,False,,,empty
+official,tolong cek cabang cabang 2 masih nyetok gt radial 155/80r12 ga,BNC-0037,tolong cek cabang masih nyetok gt radial 155/80r12 ga,not_found,0,False,,,empty
+official,coba info stok federal oil matic 1 l di cabang 2 berapa,OLI-0006,coba info stok federal oil matic 1000ml di berapa,not_found,0,False,,,empty
+official,"permisi, sport mp27 90/80-14 kalau ambil banyak dapat diskon",BNM-0213,"permisi, sport mp27 90/80-14 kalau ambil banyak dapat diskon",not_found,0,False,,,empty
+official,"cabang jalan nenasm asih nyetok ban dalam rim 17 (300/325-17 (90/90, 80/100, 100/70-17)) ga?",BNM-0199,"cabang jalan nenasm asih nyetok ban dalam rim 17 (300/325-17 (90/90, 80/100, 100/70-17)) ga?",not_found,0,False,,,empty
+official,potongan harga achilles 175/65r14 ada ga,BNC-0004,potongan harga achilles 175/65r14 ada ga,not_found,0,False,,,empty
+official,"permisi, irc rv 300-10 bisa dikasih harga bengkel langganan?",BNM-0053,"permisi, irc rv 300-10 bisa dikasih harga ?",not_found,0,False,,,empty
+official,"untuk pelanggan umum, oli yamalube matic 0.8 l dapat potongan berapa persen?",OLI-0001,"untuk , oli yamalube matic 800ml dapat potongan berapa persen?",not_found,0,False,,,empty
+official,cabang sumber urip 3 masih nyetok yamalube gardan 120 ml ga?,OLI-0003,cabang masih nyetok yamalube gardan 120ml ga?,not_found,0,False,,,empty
+official,cabang sumber urip 3 masih nyetok irc nr 93 70/90-17 tubeless ga?,BNM-0147,cabang masih nyetok irc nr 93 70/90-17 tubeless ga?,not_found,0,False,,,empty
+official,coba info berapa mb 67 110/90-12?,BNM-0100,coba info berapa mb 67 110/90-12?,not_found,0,False,,,empty
+official,diskon ban dalam irc rim 14 (300/360-14 (90/80-14)) berapa persen,BNM-0186,diskon ban dalam irc rim 14 (300/360-14 (90/80-14)) berapa persen,not_found,0,False,,,empty
+official,coba info di sumber urip 3 ada irc nr 72 275-17 ga,BNM-0067,coba info di ada irc nr 72 275-17 ga,not_found,0,False,,,empty
+official,brp harga irc enviro nr 91 90/90-14,BNM-0129,brp harga irc enviro nr 91 90/90-14,not_found,0,False,,,empty
+official,"untuk bengkel rekanan, shell advance matic 1 l dapat potongan berapa persen?",OLI-0015,"untuk , shell advance matic 1000ml dapat potongan berapa persen?",not_found,0,False,,,empty
+official,potongan harga aki mtoor 12v 5ah ada ga,AKI-0002,potongan harga aki mtoor 12v 5ah ada ga,not_found,0,False,,,empty
+official,COBA INFO STOK NF 63B 70/90-17 DI CABANG PADANG KERTA BERAPA,BNM-0023,coba info stok nf 63b 70/90-17 di berapa,not_found,0,False,,,empty
+official,coba info cabang padang kerta masih nyetok oli castrol power1 gardan 120 ml ga?,OLI-0021,coba info masih nyetok oli castrol power1 gardan 120ml ga?,not_found,0,False,,,empty
+official,"mau tanya, 70/80-17 rebonr nr 87 ada ngga kak",BNM-0021,"mau tanya, 70/80-17 rebonr nr 87 ada ngga kak",not_found,0,False,,,empty
+official,ban dalam motor 275-14 kosong ga di sumber urip 3,BNM-0218,ban dalam motor 275-14 kosong ga di,not_found,0,False,,,empty
+official,"mau tanya, irc mb 520 z 90/90-12 tubeless bisa dikasih harga bengkel rekanan?",BNM-0094,"mau tanya, irc mb 520 z 90/90-12 tubeless bisa dikasih harga ?",not_found,0,False,,,empty
+official,"permisi, irc exato nr 88 80/80-17 ada ngga kak",BNM-0150,"permisi, irc exato nr 88 80/80-17 ada ngga kak",not_found,0,False,,,empty
+official,stok 1 l di pk berapa,OLI-0047,stok 1000ml di berapa,not_found,0,False,,,empty
+official,"permisi, stok 90/90-18 nr 57 ada",BNM-0047,"permisi, stok 90/90-18 nr 57 ada",not_found,0,False,,,empty
+official,kak potongan harga 80/90-14 gp 5 ada ga,BNM-0119,kak potongan harga 80/90-14 gp 5 ada ga,not_found,0,False,,,empty
+official,kak nf 67 120/70-17 berapaan kak?,BNM-0173,kak nf 67 120/70-17 berapaan kak?,not_found,0,False,,,empty
+official,tolong cek hagra 275-18 nr 65,BNM-0080,tolong cek hagra 275-18 nr 65,not_found,0,False,,,empty
+official,dunlop 175/65r14 ada ngga kak,BNC-0003,dunlop 175/65r14 ada ngga kak,not_found,0,False,,,empty
+official,"untuk keluarga, achilles 265/65r17 dapat potongan berapa persen",BNC-0030,"untuk , achilles 265/65r17 dapat potongan berapa persen",not_found,0,False,,,empty
+official,"mau tanya, untuk keluarga, aki mobil 12v 65ah dapat potongan berapa persen",AKI-0010,"mau tanya, untuk , aki mobil 12v 65ah dapat potongan berapa persen",not_found,0,False,,,empty
+official,ban irc 80/90-17 nr 72 kosong ga di pk,BNM-0032,ban irc 80/90-17 nr 72 kosong ga di,not_found,0,False,,,empty
+official,kak irc nr 76 80/90-14 ready ga?,BNM-0006,kak irc nr 76 80/90-14 ready ga?,not_found,0,False,,,empty
+official,kak aki ns60 mf 12v 45ah kosong ga dij ln nenas,AKI-0015,kak aki ns60 mf 12v 45ah kosong ga dij ln,not_found,0,False,,,empty
+official,"tolong cek untuk bengkel langganan, irc mb 520 350-10 tubetype dapat potongan berapa persen?",BNM-0054,"tolong cek untuk , irc mb 520 350-10 tubetype dapat potongan berapa persen?",not_found,0,False,,,empty
+official,cabang cabang 1 masih nyetok federal oil matic 0.8 l ga,OLI-0005,cabang masih nyetok federal oil matic 800ml ga,not_found,0,False,,,empty
+official,"permisi, stok oli shell helix diesel 6 l ada",OLI-0030,"permisi, stok oli shell helix diesel 6000ml ada",not_found,0,False,,,empty
+official,"permisi, irc ban dalam rim 18 (325/350/400/410-18 (90/100, 100/90-18)) bisa dikasih harga bengkel langganan",BNM-0204,"permisi, irc ban dalam rim 18 (325/350/400/410-18 (90/100, 100/90-18)) bisa dikasih harga",not_found,0,False,,,empty
+official,"Mau tanya, ada diskon untuk 80/90-17 enviro nr 91?",BNM-0156,"mau tanya, ada diskon untuk 80/90-17 enviro nr 91?",not_found,0,False,,,empty
+official,tolong cek cabang sumber urip 2 masih nyetok irc nr 92 80/90-17 ga,BNM-0153,tolong cek cabang masih nyetok irc nr 92 80/90-17 ga,not_found,0,False,,,empty
+official,"kak untuk bengkel langganan, irc nr 57m 80/90-17 tubetype dapat potongan berapa persen?",BNM-0030,"kak untuk , irc nr 57m 80/90-17 tubetype dapat potongan berapa persen?",not_found,0,False,,,empty
+official,kak cabang paye masih nyetok oli shell advance full synthetic 0.8 l ga,OLI-0018,kak masih nyetok oli shell advance full synthetic 800ml ga,not_found,0,False,,,empty
+official,harga khusus pelanggan umum untuk oli top 1 full synthetic 0.8 l berapa,OLI-0027,harga khusus untuk oli top 1 full synthetic 800ml berapa,not_found,0,False,,,empty
+official,"kak harga ban dalam irc rim 18 (325/350/400/410-18 (90/100, 100/90-18)) brp",BNM-0204,"kak harga ban dalam irc rim 18 (325/350/400/410-18 (90/100, 100/90-18)) brp",not_found,0,False,,,empty
+official,kak cabang cabang 3 masih nyetok enviro nr 91 70/90-14 ga?,BNM-0115,kak cabang masih nyetok enviro nr 91 70/90-14 ga?,not_found,0,False,,,empty
+official,"kalau instansi pemerintha, diskon gt radial 195/65r15 berapa?",BNC-0013,"kalau pemerintha, diskon gt radial 195/65r15 berapa?",not_found,0,False,,,empty
+official,"kak untuk keluarga, oli castrol magnatec mineral 1 l dapat potongan berapa persen?",OLI-0031,"kak untuk , oli castrol magnatec mineral 1000ml dapat potongan berapa persen?",not_found,0,False,,,empty
+official,"permisi, stok irc tr 325-18 tubetype di nenas berapa",BNM-0087,"permisi, stok irc tr 325-18 tubetype di berapa",not_found,0,False,,,empty
+official,"Permisi, cek stok 100/90-18 nr 65 di cabang paye",BNM-0050,"permisi, cek stok 100/90-18 nr 65 di",not_found,0,False,,,empty
+official,"mau tanya, untuk bengkel rekanan, irc rx-01 f 110/70-17 tubetype dapat potongan berapa persen?",BNM-0044,"mau tanya, untuk , irc rx-01 f 110/70-17 tubetype dapat potongan berapa persen?",not_found,0,False,,,empty
+official,"permisi, cabang pdg kerta masih nyetok irc ban dalam rim 17 (225/250-17 (70/90-17)) ga?",BNM-0196,"permisi, cabang masih nyetok irc ban dalam rim 17 (225/250-17 (70/90-17)) ga?",not_found,0,False,,,empty
+official,"mau tanya, untuk keluarga, federal oil gardan 120 ml dapat potongan brp persen",OLI-0008,"mau tanya, untuk , federal oil gardan 120ml dapat potongan brp persen",not_found,0,False,,,empty
+official,Cabang jalan nenas masih nyetok ban 120/70-13 exato nr 88 tubeless ga?,BNM-0107,masih nyetok ban 120/70-13 exato nr 88 tubeless ga?,not_found,0,False,,,empty
+official,"mau tanya, irc gp 5 70/90-17 masih ada di jalan nenas?",BNM-0144,"mau tanya, irc gp 5 70/90-17 masih ada di ?",not_found,0,False,,,empty
+official,"permisi, stok ban dalam irc rim 18 (225/250-18) di jalan nenas berapa",BNM-0201,"permisi, stok ban dalam irc rim 18 (225/250-18) di berapa",not_found,0,False,,,empty
+official,ka cabang jl nenas masih nyetok sp 1h 275-17 ga?,BNM-0068,ka cabang masih nyetok sp 1h 275-17 ga?,not_found,0,False,,,empty
+official,"coba info kalau pelanggan umum, diskon sport mp27 90/80-14 berapa?",BNM-0213,"coba info kalau , diskon sport mp27 90/80-14 berapa?",not_found,0,False,,,empty
+official,tolong cek harga khusus instansi pemerintah untuk irc nr 72 225-17 berapa,BNM-0057,tolong cek harga khusus untuk irc nr 72 225-17 berapa,not_found,0,False,,,empty
+official,CABANG PAYE MASIH NYETOK 2T PRO 0.7 L GA?,OLI-0051,masih nyetok 2t pro 700ml ga?,not_found,0,False,,,empty
+official,"kak untukk eluarga, oli total quartz mineral 1 l dapat potongan berapa persen?",OLI-0043,"kak untukk eluarga, oli total quartz mineral 1000ml dapat potongan berapa persen?",not_found,0,False,,,empty
+official,"untuk instansi pemerintah, ban 80/90-14 ecotrax nr 96 tubeless dapat potongan berapa persen?",BNM-0118,"untuk , ban 80/90-14 ecotrax nr 96 tubeless dapat potongan berapa persen?",not_found,0,False,,,empty
+official,Ban irc 80/90-17 nr 41 bisa dikasih harga dinas?,BNM-0029,ban irc 80/90-17 nr 41 bisa dikasih harga ?,not_found,0,False,,,empty
+official,"permisi, untuk bengkel rekanan, nr 87z 90/80-14 dapat potongan berapa persen?",BNM-0123,"permisi, untuk , nr 87z 90/80-14 dapat potongan berapa persen?",not_found,0,False,,,empty
+official,"mau tanya, ban irc 140/70-14 sct-005r bisa dikasih harga pelanggan umum?",BNM-0142,"mau tanya, ban irc 140/70-14 sct-005r bisa dikasih harga ?",not_found,0,False,,,empty
+official,COBA INFO GEMUK/GREASE 100 G BISA DIKASIH HARGA BENGKEL LANGGANAN?,LNY-0004,coba info gemuk/grease 100 g bisa dikasih harga ?,not_found,0,False,,,empty
+official,victra s98 130/70-13 bisa dikasih harga pelanggan umum,BNM-0215,victra s98 130/70-13 bisa dikasih harga,not_found,0,False,,,empty
+official,cabang paye masih nyetok dongkrak botol 2t ga?,LNY-0012,masih nyetok dongkrak botol 2t ga?,not_found,0,False,,,empty
+official,"mau tanya, stok ban mobil hankook dynapro 215/55r17 di cabang paye berapa",BNC-0040,"mau tanya, stok ban mobil hankook dynapro 215/55r17 di berapa",not_found,0,False,,,empty
+official,"permisi, cek stok ss 530 f 80/90-14 di cabang 1",BNM-0007,"permisi, cek stok ss 530 f 80/90-14 di",not_found,0,False,,,empty
+official,ban irc 275-18 tr ada ngga kak,BNM-0081,ban irc 275-18 tr ada ngga kak,not_found,0,False,,,empty
+official,biaya lampu di cabang jalan nenas berapa?,SRV-0016,biaya lampu di berapa?,ambiguous,7,True,,ACC-0004|SPM-0020|SPM-0021|SPM-0022|SPM-0023|SPM-0045|SRV-0016,wrong_candidates
+official,"mau tanya, diskon irc nr 57 80/90-18 tubetyep berapa persen",BNM-0046,"mau tanya, diskon irc nr 57 80/90-18 tubetyep berapa persen",not_found,0,False,,,empty
+official,cob ainfo berapa nr 85 100/80-17?,BNM-0167,cob ainfo berapa nr 85 100/80-17?,not_found,0,False,,,empty
+official,"permisi, fdr spotr mp27 90/80-14 ready ga?",BNM-0213,"permisi, fdr spotr mp27 90/80-14 ready ga?",not_found,0,False,,,empty
+official,tolong cek harga 100/90-14 sct-004,BNM-0137,tolong cek harga 100/90-14 sct-004,not_found,0,False,,,empty
+official,coba info oli castrol magnatec full sintetis 4 l ada ngga kak,OLI-0032,coba info oli castrol magnatec full sintetis 4000ml ada ngga kak,not_found,0,False,,,empty
+official,"mau tanya, ongkos ongkos pasang ban ular motor berapa ya?",SRV-0001,"mau tanya, ongkos ongkos pasang ban ular motor berapa ya?",not_found,0,False,,,empty
+official,"info harga ban dalam irc rim 18 (3253/50/400/410-18 (90/100, 100/90-18)) dong",BNM-0204,"info harga ban dalam irc rim 18 (3253/50/400/410-18 (90/100, 100/90-18)) dong",not_found,0,False,,,empty
+official,"tolong cek kalau keluarga, diskon filter udaram obil berapa?",SPC-0007,"tolong cek kalau , diskon filter udaram obil berapa?",resolved,0,False,SRV-0006,,wrong_resolved
+official,coba info stok ban dalam irc rim 8 (350-8) di jl nenas berapa,BNM-0191,coba info stok ban dalam irc rim 8 (350-8) di berapa,not_found,0,False,,,empty
+official,"mau tanya, irc ecotrax nr 96 90/90-14 tubeless masih ada dij ln nenas?",BNM-0126,"mau tanya, irc ecotrax nr 96 90/90-14 tubeless masih ada dij ln ?",not_found,0,False,,,empty
+official,"Permisi, available irc nr 82 100/70-14 tubetype?",BNM-0015,"permisi, available irc nr 82 100/70-14 tubetype?",not_found,0,False,,,empty
+official,"mau tanya, untuk pelanggan umum, gt radial 175/65r14 dapatp otongan berapa persen?",BNC-0002,"mau tanya, untuk , gt radial 175/65r14 dapatp otongan berapa persen?",not_found,0,False,,,empty
+official,brp dunlop 625/65r17?,BNC-0029,brp dunlop 625/65r17?,not_found,0,False,,,empty
+official,stok ban irc 120/70-17 nr 83 di cabang paye brp,BNM-0174,stok ban irc 120/70-17 nr 83 di brp,not_found,0,False,,,empty
+official,kak bisa nego ban irc 410-18 gp 22?,BNM-0089,kak bisa nego ban irc 410-18 gp 22?,not_found,0,False,,,empty
+official,info harga 1 l dong,OLI-0047,info harga 1000ml dong,not_found,0,False,,,empty
+official,coba info cabang sumber urip 3 masih nyetok gemuk/grease 100 g ga?,LNY-0004,coba info cabang masih nyetok gemuk/grease 100 g ga?,not_found,0,False,,,empty
+official,"untuk keluarga, gt radial 175/65r14 daapt potongan berapa persen?",BNC-0002,"untuk , gt radial 175/65r14 daapt potongan berapa persen?",not_found,0,False,,,empty
+official,stok ban 120/70-14 sct-007 tubeless di sumberu rip 1 berapa,BNM-0141,stok ban 120/70-14 sct-007 tubeless di sumberu rip 1 berapa,not_found,0,False,,,empty
+official,stok irc nr 602 75-17 ada?,BNM-0066,stok irc nr 602 75-17 ada?,not_found,0,False,,,empty
+official,ka cabang pdg kerta masih nyetok shell advance matic 1 l ga?,OLI-0015,ka cabang masih nyetok shell advance matic 1000ml ga?,not_found,0,False,,,empty
+official,cabang padang kerta masih nyetok ban irc 100/90-17 gp 210 ga?,BNM-0042,masih nyetok ban irc 100/90-17 gp 210 ga?,not_found,0,False,,,empty
+official,"coba info untuk bengkel langganan, irc gs 45 80/90-14 dapat potongan berapa persen",BNM-0009,"coba info untuk , irc gs 45 80/90-14 dapat potongan berapa persen",not_found,0,False,,,empty
+official,"mau tanya, stok irc ban dalam rim 19 (325/350-19 (100/90-19)) di cabang paye berapa",BNM-0194,"mau tanya, stok irc ban dalam rim 19 (325/350-19 (100/90-19)) di berapa",not_found,0,False,,,empty
+official,coba info biaya ongkos ganti v-belt di cabagn 1 berapa?,SRV-0015,coba info biaya ongkos ganti v-belt di cabagn 1 berapa?,not_found,0,False,,,empty
+official,cabang cabang paye masih nyetok ban dalam rim 17 (225/250-17 (70/90-17)) ga?,BNM-0196,cabang masih nyetok ban dalam rim 17 (225/250-17 (70/90-17)) ga?,not_found,0,False,,,empty
+official,Stok irc ss 560 100/80-14 di sumber urip 3 brp,BNM-0016,stok irc ss 560 100/80-14 di brp,not_found,0,False,,,empty
+official,coba info stok ban irc 80/90-17 nr 41 di sumber urip 1 berapa,BNM-0029,coba info stok ban irc 80/90-17 nr 41 di berapa,not_found,0,False,,,empty
+official,ban 100/80-14 gp 5 tubeless bisa dikasih harga bengkel langganan?,BNM-0133,ban 100/80-14 gp 5 tubeless bisa dikasih harga ?,not_found,0,False,,,empty
+official,"permisi, harga khusus bengkel rekanan untuk irc enviro nr 91 90/90-17 berapa",BNM-0165,"permisi, harga khusus untuk irc enviro nr 91 90/90-17 berapa",not_found,0,False,,,empty
+official,ban mobil gt radial 205/55r16 bisa dikasih harga bengkel rekanan?,BNC-0018,ban mobil gt radial 205/55r16 bisa dikasih harga ?,not_found,0,False,,,empty
+official,"permisi, 300-17 tr harganya berapa ya",BNM-0073,"permisi, 300-17 tr harganya berapa ya",not_found,0,False,,,empty
+official,"permisi, nutuk dinas, irc tr 90/90-14 dapat potongan berapa persen?",BNM-0013,"permisi, nutuk , irc tr 90/90-14 dapat potongan berapa persen?",not_found,0,False,,,empty
+official,stok irc nr 73 70/90-17 di caban g1 berapa,BNM-0027,stok irc nr 73 70/90-17 di caban g1 berapa,not_found,0,False,,,empty
+official,"mau tanya, 250-18 tr bisa dikasih harga keluarga?",BNM-0077,"mau tanya, 250-18 tr bisa dikasih harga ?",not_found,0,False,,,empty
+official,CABANG JL NENAS MASIH NYETOK IRC GS 45 300-17 GA?,BNM-0074,cabang masih nyetok irc gs 45 300-17 ga?,not_found,0,False,,,empty
+official,"cabang cabang paye masih nyetok ban dalam rim 17 (250/275-17 (70/90, 80/90-17)) ga?",BNM-0197,"cabang masih nyetok ban dalam rim 17 (250/275-17 (70/90, 80/90-17)) ga?",not_found,0,False,,,empty
+official,kak ban 100/90-12 nr 82 tubeless harga satuannya berapa,BNM-0096,kak ban 100/90-12 nr 82 tubeless harga satuannya berapa,not_found,0,False,,,empty
+official,coba info 90/90-14 tr bisa dikasih harga pelanggan umum?,BNM-0013,coba info 90/90-14 tr bisa dikasih harga ?,not_found,0,False,,,empty
+official,harga cat pilo kpelek sekarang,SRV-0019,harga cat pilo kpelek sekarang,not_found,0,False,,,empty
+official,diskon karet fotostep motor federal parts berapa persen,SPM-0037,diskon karet fotostep motor federal parts berapa persen,resolved,0,False,ACC-0008,,wrong_resolved
+official,stok ytx7l-bs ada?,AKI-0018,stok ytx7l-bs ada?,not_found,0,False,,,empty
+official,110/70-17 rx0-1 f ready ga?,BNM-0172,110/70-17 rx0-1 f ready ga?,not_found,0,False,,,empty
+official,"mau tany,a stok 90/90-14 gs 45 di paye brp",BNM-0014,"mau tany,a stok 90/90-14 gs 45 di brp",not_found,0,False,,,empty
+official,kak cabang sumber urip 3 masih nyetok ban dalam irc rim 18 (275-18) ga?,BNM-0202,kak cabang masih nyetok ban dalam irc rim 18 (275-18) ga?,not_found,0,False,,,empty
+official,coba info oli yamalube full synthetic 0.8 l berapaan kak?,OLI-0004,coba info oli yamalube full synthetic 800ml berapaan kak?,not_found,0,False,,,empty
+official,tolong cek available roller set federa lparts?,SPM-0014,tolong cek available roller set federa lparts?,resolved,0,False,SRV-0015,,wrong_resolved
+official,"permisi, cabang cabang 1 masih nyetok ban irc 100/90-17 gp 210 ga",BNM-0042,"permisi, cabang masih nyetok ban irc 100/90-17 gp 210 ga",not_found,0,False,,,empty
+official,kak dunlop 250/55r16 berapaan kak?,BNC-0019,kak dunlop 250/55r16 berapaan kak?,not_found,0,False,,,empty
+official,aki yuasa ytx7l-bs mf 12v 6ah ready ga?,AKI-0018,aki yuasa ytx7l-bs mf 12v 6ah ready ga?,not_found,0,False,,,empty
+official,dunlop 225/65r17 bisa dikasih harga pelanggan umum?,BNC-0026,dunlop 225/65r17 bisa dikasih harga ?,not_found,0,False,,,empty
+official,kak cabang sumber urip 2 masih nyeto kban 90/80-14 reborn nr 87 tubeless ga?,BNM-0125,kak cabang masih nyeto kban 90/80-14 reborn nr 87 tubeless ga?,not_found,0,False,,,empty
+official,kak stok ban irc 70/90-14 nf 59 di caban g2 berapa,BNM-0001,kak stok ban irc 70/90-14 nf 59 di caban g2 berapa,not_found,0,False,,,empty
+official,tolong cek ban mobil achilles 215/60r16 kosong ga di sumber urip 3,BNC-0021,tolong cek ban mobil achilles 215/60r16 kosong ga di,not_found,0,False,,,empty
+official,"mau tanya, sisa ban 110/90-12 mb 67 tubeless di nenas berapa",BNM-0100,"mau tanya, sisa ban 110/90-12 mb 67 tubeless di berapa",not_found,0,False,,,empty
+official,"coba info sisa ban dalam rim 14 (70/90, 80/80, 80/90-14 (250/275-14)) di padang kerta berapa",BNM-0184,"coba info sisa ban dalam rim 14 (70/90, 80/80, 80/90-14 (250/275-14)) di berapa",not_found,0,False,,,empty
+official,"permisi, cabang paye masih nyetok ban 130/70-13 victra s98 tubeless ga?",BNM-0215,"permisi, masih nyetok ban 130/70-13 victra s98 tubeless ga?",not_found,0,False,,,empty
+official,Ban mobil bridgestone 195r15c bisa dikasih harga pelanggan umum?,BNC-0032,ban mobil bridgestone 195r15c bisa dikasih harga ?,not_found,0,False,,,empty
+official,"mau tanya, ecotrax nr 96 90/90-17 bisa dikasih harga pelanggan umum?",BNM-0164,"mau tanya, ecotrax nr 96 90/90-17 bisa dikasih harga ?",not_found,0,False,,,empty
+official,"untuk instansi pemerintah, mb 67 110/90-12 dapat potongan berapa persen",BNM-0100,"untuk , mb 67 110/90-12 dapat potongan berapa persen",not_found,0,False,,,empty
+official,"Untuk bengkel langganan, irc gs 45 275-17 dapat potongan berapa persen?",BNM-0070,"untuk , irc gs 45 275-17 dapat potongan berapa persen?",not_found,0,False,,,empty
+official,"Permisi, berapa ban irc 90/90-14 ss-560f?",BNM-0131,"permisi, berapa ban irc 90/90-14 ss-560f?",not_found,0,False,,,empty
+official,irc sct-006 100/80-14 tubeless bisa dikasih harga keluarga?,BNM-0136,irc sct-006 100/80-14 tubeless bisa dikasih harga ?,not_found,0,False,,,empty
+grouped,coba info nr 85 100/80-17 berapaan kak?,BNM-0167,coba info nr 85 100/80-17 berapaan kak?,not_found,0,False,,,empty
+grouped,"mau tanya, achilles 175/65r14 harga satuannya berapa",BNC-0004,"mau tanya, achilles 175/65r14 harga satuannya berapa",not_found,0,False,,,empty
+grouped,COBA INFO CASTROL MAGNATEC FULL SINTETIS 4 L HARGA SATUANNYA BERAPA,OLI-0032,coba info castrol magnatec full sintetis 4000ml harga satuannya berapa,not_found,0,False,,,empty
+grouped,"mau tanya, ban mobil hankook kinergy eco2 185/651r5 masih ada di jln nenas?",BNC-0039,"mau tanya, ban mobil hankook kinergy eco2 185/651r5 masih ada di ?",not_found,0,False,,,empty
+grouped,90/100-16 gp 2 2harga satuannya berapa,BNM-0019,90/100-16 gp 2 2harga satuannya berapa,not_found,0,False,,,empty
+grouped,ka irc exato nr 88 90/80-17 tubeless masih ada di cabang 1?,BNM-0162,ka irc exato nr 88 90/80-17 tubeless masih ada di ?,not_found,0,False,,,empty
+grouped,coba info cek stok 70/90-17 nf 63b di cabang paye,BNM-0023,coba info cek stok 70/90-17 nf 63b di,not_found,0,False,,,empty
+grouped,coba info cek stok ir cexato nr 88 150/60-17 di sumber urip 2,BNM-0181,coba info cek stok ir cexato nr 88 150/60-17 di,not_found,0,False,,,empty
+grouped,coba info 90/90-14 ecotrax nr 96 berapaan kak?,BNM-0126,coba info 90/90-14 ecotrax nr 96 berapaan kak?,not_found,0,False,,,empty
+grouped,"tolnog cek ban dalam irc rim 19 (275/300-19 (80/100, 90/90-19)) masih ada di sumber urip 2?",BNM-0193,"tolnog cek ban dalam irc rim 19 (275/300-19 (80/100, 90/90-19)) masih ada di ?",not_found,0,False,,,empty
+grouped,coba info cek stok aki ns60 mf 12v 45ah di cabang jalan nenas,AKI-0015,coba info cek stok aki ns60 mf 12v 45ah di,not_found,0,False,,,empty
+grouped,harga ongkos paasng pentil di cabang jalan nenas berapa,SRV-0013,harga ongkos paasng pentil di berapa,not_found,0,False,,,empty
+grouped,908/0-17 sport xr evo masih ada di cabang 1?,BNM-0208,908/0-17 sport xr evo masih ada di ?,not_found,0,False,,,empty
+grouped,155/80r12 harga satuannya berapa,BNC-0037,155/80r12 harga satuannya berapa,not_found,0,False,,,empty
+grouped,coba info harga khusus bengkel langganan untuk bridgestone 205/65r15 ebrapa,BNC-0015,coba info harga khusus untuk bridgestone 205/65r15 ebrapa,not_found,0,False,,,empty
+grouped,irc gs 45 90/90-14 harga satuannya berapa,BNM-0014,irc gs 45 90/90-14 harga satuannya berapa,not_found,0,False,,,empty
+grouped,"permisi, harga khusus dinas untuk ban irc 70/90-17 ecotrax nr 96 berapa",BNM-0143,"permisi, harga khusus untuk ban irc 70/90-17 ecotrax nr 96 berapa",not_found,0,False,,,empty
+grouped,harga khusus keluarga untuk irc ss 530 f 80/90-14 berapa,BNM-0007,harga khusus untuk irc ss 530 f 80/90-14 berapa,not_found,0,False,,,empty
+grouped,"mau tanya, harga khusus pelanggan umum untuk irc nf 67 120/70-17 tubeless berapa",BNM-0173,"mau tanya, harga khusus untuk irc nf 67 120/70-17 tubeless berapa",not_found,0,False,,,empty
+grouped,"Mau tanya, harga khusus instansi pemerintah untuk ecotrax nr 96 110/70-13 berapa",BNM-0104,"mau tanya, harga khusus untuk ecotrax nr 96 110/70-13 berapa",not_found,0,False,,,empty
+grouped,kak harga khusus keluarga untuk irc nf 35 70/90-17 tubetype berapa,BNM-0022,kak harga khusus untuk irc nf 35 70/90-17 tubetype berapa,not_found,0,False,,,empty
+grouped,oli honda mpx bebek/sport 1 l berapaan kak?,OLI-0011,oli honda mpx bebek/sport 1000ml berapaan kak?,not_found,0,False,,,empty
+grouped,tolong cek harga khusus keluarga untuk evalube 2t pro 0.7 l berapa,OLI-0051,tolong cek harga khusus untuk evalube 2t pro 700ml berapa,not_found,0,False,,,empty
+grouped,"permisi, 250-18 nr 2 harga satuannya berapa",BNM-0076,"permisi, 250-18 nr 2 harga satuannya berapa",not_found,0,False,,,empty
+grouped,"mau tanya, cek stok selang radiator ombil di cabang 3",SPC-0017,"mau tanya, cek stok selang radiator ombil di",not_found,0,False,,,empty
+grouped,coba info harga khusus instansi pemerintah untuk ban fdr 130/70-17 sport xr evo berapa,BNM-0211,coba info harga khusus untuk ban fdr 130/70-17 sport xr evo berapa,not_found,0,False,,,empty
+grouped,gt radial maxmiler 165 r13 berapaan kak,BNC-0034,gt radial maxmiler 165 r13 berapaan kak,not_found,0,False,,,empty
+grouped,coba info hargak husus dinas untuk ban mobil bridgestone 185/70r14 berapa,BNC-0005,coba info hargak husus untuk ban mobil bridgestone 185/70r14 berapa,not_found,0,False,,,empty
+grouped,coba info ban dalam motor 275-14 masih ada di ennas?,BNM-0218,coba info ban dalam motor 275-14 masih ada di ennas?,not_found,0,False,,,empty
+grouped,coba info abn irc 130/70-13 sct-007 harga satuannya brp,BNM-0110,coba info abn irc 130/70-13 sct-007 harga satuannya brp,not_found,0,False,,,empty
+grouped,kak harga khusus keluarga untuk oli federal oil gardan 120 ml berapa,OLI-0008,kak harga khusus untuk oli federal oil gardan 120ml berapa,not_found,0,False,,,empty
+grouped,coba info ecotrax nr 96 110/90-12 masih ada di jl nenas?,BNM-0102,coba info ecotrax nr 96 110/90-12 masih ada di ?,not_found,0,False,,,empty
+grouped,tolong cek harga sport xr evo 100/80-17 di pdg kerta brp,BNM-0209,tolong cek harga sport xr evo 100/80-17 di brp,not_found,0,False,,,empty
+grouped,harga khusus pelanggan umum untuk ban 110/70-12 sct-001 tubeless berapa,BNM-0099,harga khusus untuk ban 110/70-12 sct-001 tubeless berapa,not_found,0,False,,,empty
+grouped,"mau tanay, harga irc reborn nr 87 60/80-17 tubetype di nenas berapa",BNM-0020,"mau tanay, harga irc reborn nr 87 60/80-17 tubetype di berapa",not_found,0,False,,,empty
+grouped,"permisi, nf 66 80/90-14 berapaan kak?",BNM-0120,"permisi, nf 66 80/90-14 berapaan kak?",not_found,0,False,,,empty
+grouped,bridgestone 195r15c harga satuannya berapa,BNC-0032,bridgestone 195r15c harga satuannya berapa,not_found,0,False,,,empty
+grouped,coba info sport xr evo 110/70-17 masih ada di nenas,BNM-0210,coba info sport xr evo 110/70-17 masih ada di,not_found,0,False,,,empty
+grouped,kak ban mobil bridgestone 185/70r14 harga satuannya berapa,BNC-0005,kak ban mobil bridgestone 185/70r14 harga satuannya berapa,not_found,0,False,,,empty
+grouped,"mau tanya, harga irc enviro nr 91 70/90-14 tubeless di cabang jalan nenas berapa",BNM-0115,"mau tanya, harga irc enviro nr 91 70/90-14 tubeless di berapa",not_found,0,False,,,empty
+grouped,kak pro synthteic 0.8 l berapaan kak?,OLI-0050,kak pro synthteic 800ml berapaan kak?,not_found,0,False,,,empty
+grouped,coba info harga khusus bengkel rekanan untuk fdr psort xr evo 100/80-17 berapa,BNM-0209,coba info harga khusus untuk fdr psort xr evo 100/80-17 berapa,not_found,0,False,,,empty
+grouped,coba info 300-18 nr 25 harga satuannya berapa,BNM-0083,coba info 300-18 nr 25 harga satuannya berapa,not_found,0,False,,,empty
+grouped,"mau tnaya, shell advance matic 0.8 l masih ada di sumber urip 1?",OLI-0014,"mau tnaya, shell advance matic 800ml masih ada di ?",not_found,0,False,,,empty
+grouped,"mau tanya, irc sct-005f 110/80-14 masih ada di sumber urip 1?",BNM-0139,"mau tanya, irc sct-005f 110/80-14 masih ada di ?",not_found,0,False,,,empty
+grouped,coba info harga khusus pelanggan umum untuk nr 25 300-18 berapa,BNM-0083,coba info harga khusus untuk nr 25 300-18 berapa,not_found,0,False,,,empty
+grouped,"permisi, harga sct-007 130/70-13 di cabang 3 berapa",BNM-0110,"permisi, harga sct-007 130/70-13 di berapa",not_found,0,False,,,empty
+grouped,coba info harga ongkos kuras di submer urip 2 berapa,SRV-0017,coba info harga ongkos kuras di submer urip 2 berapa,not_found,0,False,,,empty
+grouped,coba info sct-001 130/80-12 masih ada id paye?,BNM-0103,coba info sct-001 130/80-12 masih ada id ?,not_found,0,False,,,empty
+grouped,tolong cek harga khusus bengkel rekanan untuk enviro nr 91 90/90-14 brp,BNM-0129,tolong cek harga khusus untuk enviro nr 91 90/90-14 brp,not_found,0,False,,,empty
+grouped,"permisi, ns70 masih ada di sumber urip 1?",AKI-0016,"permisi, ns70 masih ada di ?",not_found,0,False,,,empty
+grouped,"mau tanya, aki massiv mobil 12v 55ah masih ada di cabang 3?",AKI-0011,"mau tanya, aki massiv mobil 12v 55ah masih ada di ?",not_found,0,False,,,empty
+grouped,harga khusus keluarga untuk ban irc 90/90-17 ecotrax nr 96 berapa,BNM-0164,harga khusus untuk ban irc 90/90-17 ecotrax nr 96 berapa,not_found,0,False,,,empty
+grouped,"Permisi, 130/70-13 ss 560 r d masih ada di paye?",BNM-0111,"permisi, 130/70-13 ss 560 r d masih ada di ?",not_found,0,False,,,empty
+grouped,harga khusus keluarga untukn r 82 80/80-14 berapa,BNM-0116,harga khusus untukn r 82 80/80-14 berapa,not_found,0,False,,,empty
+grouped,ban dalam rim 14 (70/90-41) berapaan kak?,BNM-0182,ban dalam rim 14 (70/90-41) berapaan kak?,not_found,0,False,,,empty
+grouped,irc exato nr 88 140/70-13 tubeless berapaan kak?,BNM-0112,irc exato nr 88 140/70-13 tubeless berapaan kak?,not_found,0,False,,,empty
+grouped,tolong cek gt radial super 640-13 berapaan kak,BNC-0036,tolong cek gt radial super 640-13 berapaan kak,not_found,0,False,,,empty
+grouped,coba info harga khusus pelanggan umum untuk irc tr 275-18 berapa,BNM-0081,coba info harga khusus untuk irc tr 275-18 berapa,not_found,0,False,,,empty
+grouped,Coba info harga khusus bengkel langganan untuk irc rx-01 r 90/80-17 tubeless berapa,BNM-0163,coba info harga khusus untuk irc rx-01 r 90/80-17 tubeless berapa,not_found,0,False,,,empty
+grouped,kak ss 560 010/80-14 masih ada di pk?,BNM-0016,kak ss 560 010/80-14 masih ada di ?,not_found,0,False,,,empty
+grouped,kak ban 110/70-14 sct-006 tubeless berapaan kak?,BNM-0138,kak ban 110/70-14 sct-006 tubeless berapaan kak?,not_found,0,False,,,empty
+grouped,"mau tanya, harga evalube pro synthetic 0.8 l di sumber urip 3 berapa",OLI-0050,"mau tanya, harga evalube pro synthetic 800ml di berapa",not_found,0,False,,,empty
+grouped,ban irc 70/100-19 gp 21 harga satuannya brp,BNM-0051,ban irc 70/100-19 gp 21 harga satuannya brp,not_found,0,False,,,empty
+grouped,kak ecotrax nr 96 110/70-13 harga satuannya berapa,BNM-0104,kak ecotrax nr 96 110/70-13 harga satuannya berapa,not_found,0,False,,,empty
+grouped,coba info cek stok irc exato nr 88 110/70-17 tubeless di sumber urip 3,BNM-0171,coba info cek stok irc exato nr 88 110/70-17 tubeless di,not_found,0,False,,,empty
+grouped,"Mau tanya, irc ecotrax nr 96 70/90-14 tubeless masih ada di paye?",BNM-0113,"mau tanya, irc ecotrax nr 96 70/90-14 tubeless masih ada di ?",not_found,0,False,,,empty
+grouped,Kak tr 350-18 berapaan kak?,BNM-0088,kak tr 350-18 berapaan kak?,not_found,0,False,,,empty
+grouped,kak federal ultratec matic 0.8 l harga satuannya berapa,OLI-0052,kak federal ultratec matic 800ml harga satuannya berapa,not_found,0,False,,,empty
+grouped,irc exato nr 88 150/60-17 masiha da di cabang 1?,BNM-0181,irc exato nr 88 150/60-17 masiha da di ?,not_found,0,False,,,empty
+grouped,Coba info harga ban irc 110/80-14 sct-005f di cabang jalan nenas berapa,BNM-0139,coba info harga ban irc 110/80-14 sct-005f di berapa,not_found,0,False,,,empty
+grouped,gs 45 80/90-14 harga satuannya berapa,BNM-0009,gs 45 80/90-14 harga satuannya berapa,not_found,0,False,,,empty
+grouped,"mau tanya, oli top 1 gardan 120 ml harga satuannya berapa",OLI-0026,"mau tanya, oli top 1 gardan 120ml harga satuannya berapa",not_found,0,False,,,empty
+grouped,"mau tanya, harga khusus keluarga untuk oli pertamina enduro matic 0.8 l berapa",OLI-0023,"mau tanya, harga khusus untuk oli pertamina enduro matic 800ml berapa",not_found,0,False,,,empty
+grouped,tolong cek 250-17 tr harga satuannya berapa,BNM-0063,tolong cek 250-17 tr harga satuannya berapa,not_found,0,False,,,empty
+grouped,110/70-13 VICTRA S98 HARGA SATUANNYA BERAPA,BNM-0214,110/70-13 victra s98 harga satuannya berapa,not_found,0,False,,,empty
+grouped,"permisi, harga ban irc 130/80-12 sct-001 di sumber urip 3 brp",BNM-0103,"permisi, harga ban irc 130/80-12 sct-001 di brp",not_found,0,False,,,empty
+grouped,"Mau tanya, harga irc nr 82 100/90-12 di jalan nenas berapa",BNM-0096,"mau tanya, harga irc nr 82 100/90-12 di berapa",not_found,0,False,,,empty
+grouped,ban mobil gt radial 155/80r12 harga satuannya berapa,BNC-0037,ban mobil gt radial 155/80r12 harga satuannya berapa,not_found,0,False,,,empty
+grouped,"Permisi, irc nr 72 90/90-18 masih ada di sumber urip 1?",BNM-0048,"permisi, irc nr 72 90/90-18 masih ada di ?",not_found,0,False,,,empty
+grouped,COBA INFO IRC TR 80/90-14 TUBETYPE MASIH ADA DI CABANG 1?,BNM-0008,coba info irc tr 80/90-14 tubetype masih ada di ?,not_found,0,False,,,empty
+grouped,"mau tanya, cek stok 130/70-13 sct-007 di paye",BNM-0110,"mau tanya, cek stok 130/70-13 sct-007 di",not_found,0,False,,,empty
+grouped,harga khusus dinas untuk oli evalube 2t pro 0.7 l berapa,OLI-0051,harga khusus untuk oli evalube 2t pro 700ml berapa,not_found,0,False,,,empty
+grouped,cek stok ban irc 300-17 nr 25 d icabang 1,BNM-0071,cek stok ban irc 300-17 nr 25 d icabang 1,not_found,0,False,,,empty
+grouped,"permisi, irc nr 80 70/90-17b erapaan kak?",BNM-0028,"permisi, irc nr 80 70/90-17b erapaan kak?",not_found,0,False,,,empty
+grouped,irc nr 73t 80/90-14 berapaan kak,BNM-0005,irc nr 73t 80/90-14 berapaan kak,not_found,0,False,,,empty
+grouped,nr 76a 90/80-14 berapaan kak?,BNM-0010,nr 76a 90/80-14 berapaan kak?,not_found,0,False,,,empty
+grouped,ban mobil bridgestone 195r15c harga satuannya berapa,BNC-0032,ban mobil bridgestone 195r15c harga satuannya berapa,not_found,0,False,,,empty
+grouped,full ysnthetic 0.8 l masih ada di cabang paye?,OLI-0027,full ysnthetic 800ml masih ada di ?,ambiguous,6,True,,OLI-0004|OLI-0009|OLI-0013|OLI-0018|OLI-0022|OLI-0027,wrong_candidates
+grouped,irc gp 21 701/00-19 berapaan kak?,BNM-0051,irc gp 21 701/00-19 berapaan kak?,not_found,0,False,,,empty
+grouped,irc ss 530 f 80/90-14 tubetype berapaan kak?,BNM-0007,irc ss 530 f 80/90-14 tubetype berapaan kak?,not_found,0,False,,,empty
+grouped,harga aki mobil 12v 65ah di jalan nenas brp,AKI-0010,harga aki mobil 12v 65ah di brp,not_found,0,False,,,empty
+grouped,"mau tany,a cek stok bridgestone 225/65r17 di cabang 3",BNC-0025,"mau tany,a cek stok bridgestone 225/65r17 di",not_found,0,False,,,empty
+grouped,top 1 bebek/sport 1 l berapaan kak?,OLI-0025,top 1 bebek/sport 1000ml berapaan kak?,not_found,0,False,,,empty
+grouped,"permisi, indotire ban dalam motor 275-17 masih ada di cabang 1?",BNM-0217,"permisi, indotire ban dalam motor 275-17 masih ada di ?",not_found,0,False,,,empty
+grouped,coba info cke stok aki massiv motor 12v 3.5ah di cabang padang kerta,AKI-0005,coba info cke stok aki massiv motor 12v 3.5ah di,not_found,0,False,,,empty
+grouped,dunlop 225/65r17 harga satuannya berapa,BNC-0026,dunlop 225/65r17 harga satuannya berapa,not_found,0,False,,,empty
+grouped,kak harga khusus pelanggan umum untuk gs 45 275-18 berapa,BNM-0082,kak harga khusus untuk gs 45 275-18 berapa,not_found,0,False,,,empty
+grouped,"permisi, cek stok ban irc 350-10 vs di nenas",BNM-0055,"permisi, cek stok ban irc 350-10 vs di",not_found,0,False,,,empty
+grouped,coba info harga khusus pelanggan umum untuk aki ns60 fm 12v 45ah brp,AKI-0015,coba info harga khusus untuk aki ns60 fm 12v 45ah brp,not_found,0,False,,,empty
+grouped,TOLONG CEK 130/80-12 SCT-001 MASIH ADA DI CABANG PADANG KERTA?,BNM-0103,tolong cek 130/80-12 sct-001 masih ada di ?,not_found,0,False,,,empty
+grouped,ban mobil dunlop 225/65r17 berapaan kak,BNC-0026,ban mobil dunlop 225/65r17 berapaan kak,not_found,0,False,,,empty
+grouped,Coba info harga aki gs astra mobil 12v 45ah di cabang 1 berapa,AKI-0007,coba info harga aki gs astra mobil 12v 45ah di berapa,not_found,0,False,,,empty
+grouped,harga khusus pelanggan umum untuk irc exato nr 88 90/80-14 tubeless berapa,BNM-0124,harga khusus untuk irc exato nr 88 90/80-14 tubeless berapa,not_found,0,False,,,empty
+grouped,kak nf 67 120/70-17 berapaan kak?,BNM-0173,kak nf 67 120/70-17 berapaan kak?,not_found,0,False,,,empty
+grouped,tolong cek harga khusus keluarga untuk roller set aftermarekt berapa,SPM-0016,tolong cek harga khusus untuk roller set aftermarekt berapa,resolved,0,False,SRV-0015,,wrong_resolved
+grouped,tolong cek pro synthetic 0.8 l harga satuannya berapa,OLI-0050,tolong cek pro synthetic 800ml harga satuannya berapa,not_found,0,False,,,empty
+grouped,"PERMISI, AKI MOBIL 12V 60AH MASIH ADA DI CABANG 2?",AKI-0012,"permisi, aki mobil 12v 60ah masih ada di ?",not_found,0,False,,,empty
+grouped,harga khusus dinas untuk sct-001 130/80-12 berapa,BNM-0103,harga khusus untuk sct-001 130/80-12 berapa,not_found,0,False,,,empty
+grouped,tolong cek irc gp 21 70/010-19 tubetype masih ada di paye?,BNM-0051,tolong cek irc gp 21 70/010-19 tubetype masih ada di ?,not_found,0,False,,,empty
+grouped,irc nf 67 70/90-14 ebrapaan kak?,BNM-0002,irc nf 67 70/90-14 ebrapaan kak?,not_found,0,False,,,empty
+grouped,coba info harga irc gs 45 80/90-14 di paye brp,BNM-0009,coba info harga irc gs 45 80/90-14 di brp,not_found,0,False,,,empty
+grouped,"permisi, fdr genzi pro 90/80-17 tubetype masih ada di cabang 3?",BNM-0212,"permisi, fdr genzi pro 90/80-17 tubetype masih ada di ?",not_found,0,False,,,empty
+grouped,harga khusus pelanggan umum untuk oli top 1 full synthetic 0.8 l berapa,OLI-0027,harga khusus untuk oli top 1 full synthetic 800ml berapa,not_found,0,False,,,empty
+grouped,"permisi, cek stok ns60 di sumber urip 3",AKI-0015,"permisi, cek stok ns60 di",not_found,0,False,,,empty
+grouped,tolong cek hargay tx7l-bs di paye berapa,AKI-0018,tolong cek hargay tx7l-bs di berapa,not_found,0,False,,,empty
+grouped,Kak sct-004 100/90-14 masih ada di cabang 1?,BNM-0137,kak sct-004 100/90-14 masih ada di ?,not_found,0,False,,,empty
+grouped,90/90-14 ss-530r masih ada di cabang 1,BNM-0130,90/90-14 ss-530r masih ada di,not_found,0,False,,,empty
+grouped,kak ban irc 300-17 gs 45 harga satuannya berapa,BNM-0074,kak ban irc 300-17 gs 45 harga satuannya berapa,not_found,0,False,,,empty
+grouped,"Permisi, cek stok 100/90-18 nr 65 di cabang paye",BNM-0050,"permisi, cek stok 100/90-18 nr 65 di",not_found,0,False,,,empty
+grouped,"permisi, harga khusus pelanggan umum untuk oli evalube 2t pro 0.7 l berapa",OLI-0051,"permisi, harga khusus untuk oli evalube 2t pro 700ml berapa",not_found,0,False,,,empty
+grouped,"mau tanya, ban 120/70-14 sct-007 tubeless harga satuannya berapa",BNM-0141,"mau tanya, ban 120/70-14 sct-007 tubeless harga satuannya berapa",not_found,0,False,,,empty
+grouped,harga khusus keluarga untuk ban mobil dunlop 195r15c berapa,BNC-0033,harga khusus untuk ban mobil dunlop 195r15c berapa,not_found,0,False,,,empty
+grouped,"mau tanya, irc gp 5 70/90-17 masih ada di jalan nenas?",BNM-0144,"mau tanya, irc gp 5 70/90-17 masih ada di ?",not_found,0,False,,,empty
+grouped,tolong cek harga khusus instansi pemerintah untuk irc nr 72 225-17 berapa,BNM-0057,tolong cek harga khusus untuk irc nr 72 225-17 berapa,not_found,0,False,,,empty
+grouped,coba info 215/55r17 masih ada di cabang jalan nenas?,BNC-0040,coba info 215/55r17 masih ada di ?,not_found,0,False,,,empty
+grouped,"Permisi, harga khusus bengkel langganan untuk ban dalam rim 17 (225/250-17 (70/90-17)) berapa",BNM-0196,"permisi, harga khusus untuk ban dalam rim 17 (225/250-17 (70/90-17)) berapa",not_found,0,False,,,empty
+grouped,"coba info harga ban dalma irc rim 17 (100/90, 110/80, 120/70-17) di pk berapa",BNM-0200,"coba info harga ban dalma irc rim 17 (100/90, 110/80, 120/70-17) di berapa",not_found,0,False,,,empty
+grouped,"permisi, maxxis victra s98 110/70-13 tubeless berapaan kak?",BNM-0214,"permisi, maxxis victra s98 110/70-13 tubeless berapaan kak?",not_found,0,False,,,empty
+grouped,"permisi, cek stok ss 530 f 80/90-14 di cabang 1",BNM-0007,"permisi, cek stok ss 530 f 80/90-14 di",not_found,0,False,,,empty
+grouped,"permisi, harga khusus pelanggan umum untuk top 1 matic 0.8 l berapa",OLI-0024,"permisi, harga khusus untuk top 1 matic 800ml berapa",not_found,0,False,,,empty
+grouped,cek stok ss-530r 90/90-14 di pdg kerta,BNM-0130,cek stok ss-530r 90/90-14 di,not_found,0,False,,,empty
+grouped,tolon gcek ban dalam irc rim 19 (250-19 (70/100-19)) berapaan kak?,BNM-0192,tolon gcek ban dalam irc rim 19 (250-19 (70/100-19)) berapaan kak?,not_found,0,False,,,empty
+grouped,coba info harga khusus bengkel langganan untuk 250-18 nf 2 berapa,BNM-0075,coba info harga khusus untuk 250-18 nf 2 berapa,not_found,0,False,,,empty
+grouped,harga khusus keluarga untuk ss-530r 90/90-14 bearpa,BNM-0130,harga khusus untuk ss-530r 90/90-14 bearpa,not_found,0,False,,,empty
+grouped,"permisi, ban dalam irc rim 17 (100/90, 110/80, 120/70-17) masih ada di cabang 3?",BNM-0200,"permisi, ban dalam irc rim 17 (100/90, 110/80, 120/70-17) masih ada di ?",not_found,0,False,,,empty
+grouped,coba info cek stok aki yuasa mobil 12v 65ah d ipk,AKI-0010,coba info cek stok aki yuasa mobil 12v 65ah d ipk,not_found,0,False,,,empty
+grouped,tolong cek harga khusus pelanggan umum untuk ban 100/90-12 nr 82 tubeless berapa,BNM-0096,tolong cek harga khusus untuk ban 100/90-12 nr 82 tubeless berapa,not_found,0,False,,,empty
+grouped,"permisi, harga oli pertamina fastron semi sintetis 1 l di jalan nenas berapa",OLI-0035,"permisi, harga oli pertamina fastron semi sintetis 1000ml di berapa",not_found,0,False,,,empty
+grouped,"mau tanya, irc ecotrax nr 96 90/90-14 tubeless masih ada dij ln nenas?",BNM-0126,"mau tanya, irc ecotrax nr 96 90/90-14 tubeless masih ada dij ln ?",not_found,0,False,,,empty
+grouped,"Mau tanya, harga irc rx-01 r 140/70-17 tubeless di nenas berapa",BNM-0180,"mau tanya, harga irc rx-01 r 140/70-17 tubeless di berapa",not_found,0,False,,,empty
+grouped,"Mau tanya, ban dalam irc rim 16 (90/100-16) masih ada di cabang jalan nenas?",BNM-0190,"mau tanya, ban dalam irc rim 16 (90/100-16) masih ada di ?",not_found,0,False,,,empty
+grouped,aki massiv motro 12v 3.5ah berapaan kak?,AKI-0005,aki massiv motro 12v 3.5ah berapaan kak?,not_found,0,False,,,empty
+grouped,irc mb 67 110/90-12 berapaan kak?,BNM-0100,irc mb 67 110/90-12 berapaan kak?,not_found,0,False,,,empty
+grouped,"mau tany,a cek stok 100/80-17 exato nr 88 di sumber urip 2",BNM-0166,"mau tany,a cek stok 100/80-17 exato nr 88 di",not_found,0,False,,,empty
+grouped,oli shell advance matic 1 l harga satuannya berapa,OLI-0015,oli shell advance matic 1000ml harga satuannya berapa,not_found,0,False,,,empty
+grouped,harag khusus pelanggan umum untuk xp 1 l berapa,OLI-0049,harag khusus untuk xp 1000ml berapa,not_found,0,False,,,empty
+grouped,"permisi, harga khusus bengkel rekanan untuk irc enviro nr 91 90/90-17 berapa",BNM-0165,"permisi, harga khusus untuk irc enviro nr 91 90/90-17 berapa",not_found,0,False,,,empty
+grouped,coba info harga khusus keluarga untuk irc ecotrax nr 96 80/90-17 berapa,BNM-0151,coba info harga khusus untuk irc ecotrax nr 96 80/90-17 berapa,not_found,0,False,,,empty
+grouped,"mau tanya, cek stok irc nf 25 275-18 di cabang 2",BNM-0078,"mau tanya, cek stok irc nf 25 275-18 di",not_found,0,False,,,empty
+grouped,"permisi, irc nr 72 90/90-17 masih ad adi pdg kerta?",BNM-0038,"permisi, irc nr 72 90/90-17 masih ad adi ?",not_found,0,False,,,empty
+grouped,kak ban 100/90-12 nr 82 tubeless harga satuannya berapa,BNM-0096,kak ban 100/90-12 nr 82 tubeless harga satuannya berapa,not_found,0,False,,,empty
+grouped,"Mau tanya, harga ban 90/90-14 nr 83 tubeless di jalan nenas berapa",BNM-0128,"mau tanya, harga ban 90/90-14 nr 83 tubeless di berapa",not_found,0,False,,,empty
+grouped,coba info oli yamalube full synthetic 0.8 l berapaan kak?,OLI-0004,coba info oli yamalube full synthetic 800ml berapaan kak?,not_found,0,False,,,empty
+grouped,ban dalam irc rim 19 (250-19 (70/100-19)) berapaan kak?,BNM-0192,ban dalam irc rim 19 (250-19 (70/100-19)) berapaan kak?,not_found,0,False,,,empty
+grouped,kak dunlop 250/55r16 berapaan kak?,BNC-0019,kak dunlop 250/55r16 berapaan kak?,not_found,0,False,,,empty
+grouped,"mau tanya, harga ban irc 70/90-17 nr 73 di padang kerta berapa",BNM-0027,"mau tanya, harga ban irc 70/90-17 nr 73 di berapa",not_found,0,False,,,empty
+grouped,"permisi, gt radial 205/55r16 masih ada di paye?",BNC-0018,"permisi, gt radial 205/55r16 masih ada di ?",not_found,0,False,,,empty
+grouped,harga 80/90-14 ss-530r di cabang paye berapa,BNM-0122,harga 80/90-14 ss-530r di berapa,not_found,0,False,,,empty
+grouped,tolong cek ban 110/70-13 ss 570 f d tubeless berapaan kak?,BNM-0106,tolong cek ban 110/70-13 ss 570 f d tubeless berapaan kak?,not_found,0,False,,,empty
+grouped,harga khusus bengkel rekanan untuk honda mpx bebek/sport 1 l berapa,OLI-0011,harga khusus untuk honda mpx bebek/sport 1000ml berapa,not_found,0,False,,,empty
+grouped,kak harga khusus bengkel rekanan untuk irc nf 66 80/90-14 tubeless berapa,BNM-0120,kak harga khusus untuk irc nf 66 80/90-14 tubeless berapa,not_found,0,False,,,empty
+grouped,Tolong cek harga khusus pelanggan umum untuk oli federal oil matic 1 l berapa,OLI-0006,tolong cek harga khusus untuk oli federal oil matic 1000ml berapa,not_found,0,False,,,empty
