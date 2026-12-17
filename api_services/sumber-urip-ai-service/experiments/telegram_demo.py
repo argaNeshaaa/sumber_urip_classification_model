@@ -93,9 +93,17 @@ def main():
             ports.append(u.port)
         if len(set(ports))!=2:
             raise ValueError('Mock and backend endpoints must be separate')
+        if endpoints['mock'][1]==endpoints['backend'][1]:
+            raise ValueError('Dual endpoints require distinct AI service keys')
     else:
         endpoints={mode:(validated_url(os.environ.get('AI_BASE_URL','http://127.0.0.1:8000')),os.environ['AI_SERVICE_KEY'])}
     logging.getLogger('httpx').setLevel(logging.WARNING)
+    logging.getLogger('httpcore').setLevel(logging.WARNING)
+    secrets_to_protect=tuple(x for x in (token, *(key for _,key in endpoints.values())) if len(x)>=8)
+    # Do not expose credentials even if an upstream unexpectedly echoes them.
+    def check_answer(answer):
+        if not isinstance(answer,str) or not answer.strip() or any(secret in answer for secret in secrets_to_protect):
+            raise ValueError('Unsafe upstream response')
     quota=TrialQuota(Path(os.environ.get('TELEGRAM_QUOTA_DB', str(Path.home()/'.local/state/sumber-urip/telegram-quota.sqlite3')))) if mode in {'mock','dual'} else None
     context=ConversationContext()
     with ExitStack() as stack:
@@ -103,9 +111,16 @@ def main():
         clients={name:stack.enter_context(httpx.Client(base_url=url,timeout=35,follow_redirects=False,trust_env=False)) for name,(url,key) in endpoints.items()}
         def call(method,body):
             r=tg.post(method,json=body); r.raise_for_status()
-            payload=r.json()
-            if not payload.get('ok'): raise RuntimeError('Telegram request failed')
-            return payload['result']
+            try:
+                payload=r.json()
+                if not isinstance(payload,dict) or payload.get('ok') is not True or 'result' not in payload:
+                    raise ValueError('Invalid Telegram response')
+                result=payload['result']
+                if method=='getUpdates' and not isinstance(result,list):
+                    raise ValueError('Invalid Telegram updates')
+                return result
+            except (ValueError,TypeError):
+                raise RuntimeError('Telegram request failed') from None
         def check_mode(selected_mode):
             h=clients[selected_mode].get('health'); h.raise_for_status()
             if h.json().get('data_mode')!=selected_mode: raise ValueError('Unexpected data mode')
@@ -119,12 +134,16 @@ def main():
         while True:
             try:
                 for update in call('getUpdates',{'offset':offset,'timeout':20,'allowed_updates':['message']}):
+                    if not isinstance(update,dict) or type(update.get('update_id')) is not int or update['update_id']<0: continue
                     offset=update['update_id']+1
-                    msg=update.get('message',{})
-                    chat=msg.get('chat',{})
-                    uid=msg.get('from',{}).get('id')
+                    msg=update.get('message')
+                    if not isinstance(msg,dict): continue
+                    chat=msg.get('chat')
+                    sender=msg.get('from')
+                    if not isinstance(chat,dict) or not isinstance(sender,dict): continue
+                    uid=sender.get('id')
                     if chat.get('type')!='private' or type(uid) is not int or not 0<uid<2**52: continue
-                    if chat.get('id')!=uid: continue
+                    if type(chat.get('id')) is not int or chat['id']!=uid: continue
                     selected_mode=route_mode(mode,uid,users,live_users)
                     if selected_mode is None: continue
                     ai=clients[selected_mode]
@@ -132,7 +151,9 @@ def main():
                     selected_branch,selected_customers,selected_customer=scopes[selected_mode]
                     state=(uid,selected_mode,selected_branch,tuple(sorted(selected_customers)),selected_customer)
                     trial=uid not in users
-                    message=msg.get('text','').strip()
+                    raw_message=msg.get('text')
+                    if raw_message is not None and not isinstance(raw_message,str): continue
+                    message=(raw_message or '').strip()
                     if message=='/id':
                         answer=f'Telegram User ID Anda: {uid}. '
                         answer+=('Akses backend disetujui untuk akun ini.' if selected_mode=='backend' else 'Mode demo. Hubungi administrator untuk meminta izin akses aktual.')
@@ -185,8 +206,15 @@ def main():
                             result=r.json()
                             if result.get('data_mode')!=selected_mode: raise ValueError('Unexpected data mode')
                             answer=format_answer(result)
+                            check_answer(answer)
+                            # Validate the untruncated fields too, including candidate IDs kept in RAM.
+                            check_answer(result['answer'])
+                            for candidate in result.get('candidates',[])[:5]:
+                                check_answer(candidate['product_id'])
+                                check_answer(candidate['canonical_name'])
                             context.remember(state,original,confirmed,result,answer)
                         except Exception:
+                            context.clear(state)
                             answer='Maaf, layanan AI sedang tidak tersedia.'
                         if trial:
                             answer=answer[:4000]+f'\n\nSisa kesempatan gratis: {remaining}/5'
