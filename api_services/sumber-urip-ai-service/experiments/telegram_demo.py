@@ -5,7 +5,7 @@ import logging
 import re
 from pathlib import Path
 from telegram_quota import TrialQuota
-from collections import deque
+from telegram_context import ConversationContext
 from contextlib import ExitStack
 from urllib.parse import urlparse
 import httpx
@@ -97,8 +97,7 @@ def main():
         endpoints={mode:(validated_url(os.environ.get('AI_BASE_URL','http://127.0.0.1:8000')),os.environ['AI_SERVICE_KEY'])}
     logging.getLogger('httpx').setLevel(logging.WARNING)
     quota=TrialQuota(Path(os.environ.get('TELEGRAM_QUOTA_DB', str(Path.home()/'.local/state/sumber-urip/telegram-quota.sqlite3')))) if mode in {'mock','dual'} else None
-    histories={}
-    pending={}
+    context=ConversationContext()
     with ExitStack() as stack:
         tg=stack.enter_context(httpx.Client(base_url=f'https://api.telegram.org/bot{token}/',timeout=35,follow_redirects=False,trust_env=False))
         clients={name:stack.enter_context(httpx.Client(base_url=url,timeout=35,follow_redirects=False,trust_env=False)) for name,(url,key) in endpoints.items()}
@@ -131,7 +130,7 @@ def main():
                     ai=clients[selected_mode]
                     key=endpoints[selected_mode][1]
                     selected_branch,selected_customers,selected_customer=scopes[selected_mode]
-                    state=(uid,selected_mode)
+                    state=(uid,selected_mode,selected_branch,tuple(sorted(selected_customers)),selected_customer)
                     trial=uid not in users
                     message=msg.get('text','').strip()
                     if message=='/id':
@@ -144,7 +143,7 @@ def main():
                                 answer+=' Status kuota tidak tersedia.'
                     elif message in ('/start','/reset','/help'):
                         if message!='/help':
-                            histories.pop(state,None); pending.pop(state,None)
+                            context.clear(state)
                         answer=('Demo Sumber Urip. Data simulasi.' if selected_mode=='mock' else 'Asisten internal Sumber Urip. Data backend.')+' Tanyakan harga, stok, atau diskon. Gunakan /id untuk melihat ID Anda.'
                     elif not message or len(message)>500:
                         answer='Masukkan pertanyaan 1–500 karakter.'
@@ -160,30 +159,25 @@ def main():
                             except Exception:
                                 call('sendMessage',{'chat_id':chat['id'],'text':'Maaf, layanan AI sedang tidak tersedia.'}); continue
                             if not permitted:
-                                histories.pop(state,None); pending.pop(state,None)
+                                context.clear(state)
                                 if remaining==0:
                                     call('sendMessage',{'chat_id':chat['id'],'text':'Anda telah menggunakan seluruh 5 pesan gratis untuk pengguna di luar allowlist. Silakan hubungi administrator.'})
                                 elif remaining==-1:
                                     call('sendMessage',{'chat_id':chat['id'],'text':'Kuota demo harian sedang habis. Silakan coba besok.'})
                                 continue
-                        # Bound volatile trial histories independently of the persistent quota.
-                        if trial and state not in histories and len(histories)>=len(users)+200:
-                            oldest=next((x for x in histories if x[0] not in users),None)
-                            if oldest is not None:
-                                histories.pop(oldest,None); pending.pop(oldest,None)
-                        histories.setdefault(state,deque(maxlen=8))
-                        original=message
-                        confirmed=None
-                        selection=pending.pop(state,None)
-                        if selection and time.monotonic()-selection[2]<=300 and re.fullmatch(r'[1-5]',message):
-                            index=int(message)-1
-                            if index<len(selection[1]):
-                                original=selection[0]
-                                confirmed=selection[1][index]['product_id']
+                        context.activate(state, trial)
+                        original,confirmed,selection_error=context.select(state,message)
+                        if selection_error:
+                            answer=selection_error
+                            if trial:
+                                answer+=f'\n\nSisa kesempatan gratis: {remaining}/5'
+                                if remaining==0: context.clear(state)
+                            call('sendMessage',{'chat_id':chat['id'],'text':answer})
+                            continue
                         try:
                             if not trial: check_mode(selected_mode)
                             payload={'message':original,'branch_id':selected_branch,'allowed_branch_ids':[selected_branch],
-                                     'customer_type':selected_customer,'history':list(histories[state]),
+                                     'customer_type':selected_customer,'history':context.history(state),
                                      'allowed_customer_types':sorted(selected_customers)}
                             if confirmed: payload['confirmed_product_id']=confirmed
                             r=ai.post('chat',headers={'X-API-Key':key},json=payload)
@@ -191,21 +185,13 @@ def main():
                             result=r.json()
                             if result.get('data_mode')!=selected_mode: raise ValueError('Unexpected data mode')
                             answer=format_answer(result)
-                            if result.get('needs_clarification') and result.get('candidates'):
-                                pending[state]=(original,result['candidates'][:5],time.monotonic())
-                            if result.get('status') in ('ready','needs_clarification'):
-                                # Preserve explicit chosen product for later references.
-                                history_text=original
-                                if confirmed and result.get('status')=='ready':
-                                    history_text=confirmed
-                                histories[state].append({'role':'user','content':history_text})
-                                histories[state].append({'role':'assistant','content':answer})
+                            context.remember(state,original,confirmed,result,answer)
                         except Exception:
                             answer='Maaf, layanan AI sedang tidak tersedia.'
                         if trial:
                             answer=answer[:4000]+f'\n\nSisa kesempatan gratis: {remaining}/5'
                             if remaining==0:
-                                histories.pop(state,None); pending.pop(state,None)
+                                context.clear(state)
                     if trial and message in ('/start','/reset','/help'):
                         try:
                             answer+=f' Sisa kesempatan gratis: {quota.remaining(uid)}/5. /reset tidak mengembalikan kuota.'
