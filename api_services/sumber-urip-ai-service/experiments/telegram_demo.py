@@ -11,6 +11,22 @@ from urllib.parse import urlparse
 import httpx
 
 CUSTOMERS={'umum','rekanan','keluarga','pemerintah'}
+BRANCHES={'BR01','BR02','BR03'}
+
+def parse_ids(raw):
+    parts=[x.strip() for x in raw.split(',')]
+    if not parts or any(not re.fullmatch(r'[1-9][0-9]{0,15}',x) for x in parts):
+        raise ValueError('Configure positive numeric Telegram IDs')
+    ids={int(x) for x in parts}
+    if any(x>=2**52 for x in ids):
+        raise ValueError('Telegram ID outside supported range')
+    return ids
+
+
+def validate_scope(branch, customers, customer):
+    if branch not in BRANCHES or not customers or not customers<=CUSTOMERS or customer not in customers:
+        raise ValueError('Configure approved branch and customer scope')
+    return branch, customers, customer
 
 def format_answer(result):
     answer=result['answer']
@@ -32,7 +48,7 @@ def validated_url(url):
 def route_mode(mode, uid, users, live_users):
     """Identity is taken from Telegram, never from message content."""
     if mode=='dual':
-        return 'backend' if uid in live_users else 'mock'
+        return 'backend' if uid in users and uid in live_users else 'mock'
     if mode=='backend' and uid not in users:
         return None
     return mode
@@ -40,23 +56,28 @@ def route_mode(mode, uid, users, live_users):
 
 def main():
     token=os.environ['TELEGRAM_BOT_TOKEN']
-    users={int(x) for x in os.environ['TELEGRAM_ALLOWED_USER_IDS'].split(',') if x.strip()}
+    users=parse_ids(os.environ['TELEGRAM_ALLOWED_USER_IDS'])
     branch=os.environ.get('TELEGRAM_BRANCH_ID','BR03')
     mode=os.environ.get('TELEGRAM_DATA_MODE','mock')
     customers={x.strip() for x in os.environ.get('TELEGRAM_ALLOWED_CUSTOMER_TYPES','umum').split(',') if x.strip()}
     customer=os.environ.get('TELEGRAM_CUSTOMER_TYPE','umum')
-    if branch not in {'BR01','BR02','BR03'} or not users or any(x<=0 for x in users):
-        raise ValueError('Configure approved users and branch')
-    if mode not in {'mock','backend','dual'} or not customers<=CUSTOMERS or customer not in customers:
-        raise ValueError('Configure approved mode and customer scope')
+    if mode not in {'mock','backend','dual'}:
+        raise ValueError('Configure approved mode')
+    base_scope=validate_scope(branch,customers,customer)
+    scopes={'mock':base_scope,'backend':base_scope}
     # Dual mode requires a distinct, explicitly approved live allowlist.
     live_users=set()
     if mode in {'backend','dual'} and os.environ.get('TELEGRAM_LIVE_APPROVED')!='true':
         raise ValueError('Live Telegram access requires operator approval')
     if mode=='dual':
-        live_users={int(x) for x in os.environ.get('TELEGRAM_LIVE_ALLOWED_USER_IDS','').split(',') if x.strip()}
+        live_users=parse_ids(os.environ.get('TELEGRAM_LIVE_ALLOWED_USER_IDS',''))
         if not live_users or not live_users<=users:
             raise ValueError('Live IDs must be a nonempty subset of approved users')
+        # No implicit inheritance of the demo scope into live access.
+        live_branch=os.environ.get('TELEGRAM_LIVE_BRANCH_ID','')
+        live_customers={x.strip() for x in os.environ.get('TELEGRAM_LIVE_ALLOWED_CUSTOMER_TYPES','').split(',') if x.strip()}
+        live_customer=os.environ.get('TELEGRAM_LIVE_CUSTOMER_TYPE','')
+        scopes['backend']=validate_scope(live_branch,live_customers,live_customer)
         endpoints={
             'mock': (validated_url(os.environ['TELEGRAM_MOCK_AI_BASE_URL']), os.environ['TELEGRAM_MOCK_AI_SERVICE_KEY']),
             'backend': (validated_url(os.environ['TELEGRAM_LIVE_AI_BASE_URL']), os.environ['TELEGRAM_LIVE_AI_SERVICE_KEY']),
@@ -103,23 +124,32 @@ def main():
                     msg=update.get('message',{})
                     chat=msg.get('chat',{})
                     uid=msg.get('from',{}).get('id')
-                    if chat.get('type')!='private' or not isinstance(uid,int) or uid<=0: continue
+                    if chat.get('type')!='private' or type(uid) is not int or not 0<uid<2**52: continue
                     if chat.get('id')!=uid: continue
                     selected_mode=route_mode(mode,uid,users,live_users)
                     if selected_mode is None: continue
                     ai=clients[selected_mode]
                     key=endpoints[selected_mode][1]
+                    selected_branch,selected_customers,selected_customer=scopes[selected_mode]
                     state=(uid,selected_mode)
                     trial=uid not in users
                     message=msg.get('text','').strip()
-                    if message in ('/start','/reset','/help'):
+                    if message=='/id':
+                        answer=f'Telegram User ID Anda: {uid}. '
+                        answer+=('Akses backend disetujui untuk akun ini.' if selected_mode=='backend' else 'Mode demo. Hubungi administrator untuk meminta izin akses aktual.')
+                        if trial:
+                            try:
+                                answer+=f' Sisa kesempatan gratis: {quota.remaining(uid)}/5.'
+                            except Exception:
+                                answer+=' Status kuota tidak tersedia.'
+                    elif message in ('/start','/reset','/help'):
                         if message!='/help':
                             histories.pop(state,None); pending.pop(state,None)
-                        answer=('Demo Sumber Urip. Data simulasi.' if selected_mode=='mock' else 'Asisten internal Sumber Urip. Data backend.')+' Tanyakan harga, stok, atau diskon.'
+                        answer=('Demo Sumber Urip. Data simulasi.' if selected_mode=='mock' else 'Asisten internal Sumber Urip. Data backend.')+' Tanyakan harga, stok, atau diskon. Gunakan /id untuk melihat ID Anda.'
                     elif not message or len(message)>500:
                         answer='Masukkan pertanyaan 1–500 karakter.'
                     elif message.startswith('/'):
-                        answer='Gunakan /start, /help, atau /reset.'
+                        answer='Gunakan /start, /help, /reset, atau /id.'
                     else:
                         if trial:
                             try:
@@ -152,9 +182,9 @@ def main():
                                 confirmed=selection[1][index]['product_id']
                         try:
                             if not trial: check_mode(selected_mode)
-                            payload={'message':original,'branch_id':branch,'allowed_branch_ids':[branch],
-                                     'customer_type':customer,'history':list(histories[state]),
-                                     'allowed_customer_types':sorted(customers)}
+                            payload={'message':original,'branch_id':selected_branch,'allowed_branch_ids':[selected_branch],
+                                     'customer_type':selected_customer,'history':list(histories[state]),
+                                     'allowed_customer_types':sorted(selected_customers)}
                             if confirmed: payload['confirmed_product_id']=confirmed
                             r=ai.post('chat',headers={'X-API-Key':key},json=payload)
                             r.raise_for_status()
