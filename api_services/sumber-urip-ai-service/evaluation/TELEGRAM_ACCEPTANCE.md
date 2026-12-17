@@ -1,6 +1,6 @@
 # Telegram dual-mode acceptance — 17 December 2026
 
-Status: live dual mode deployed; A–C accepted from operator-provided terminal output and screenshots, D operator-reported PASS, E final runtime and website smoke pending. This is a redacted transcription of evidence supplied in the project conversation, not an independently captured machine log or formal data-owner sign-off.
+Status: live dual mode deployed; A–C accepted from operator-provided terminal output and screenshots, D operator-reported PASS, E final runtime PASS, website smoke pending. This is a redacted transcription of evidence supplied in the project conversation, not an independently captured machine log or formal data-owner sign-off.
 
 ## Release and regression
 
@@ -27,11 +27,17 @@ Reference timestamp UTC: 2026-12-17T11:46:30.773587+00:00. FS catalog 446 active
 | B exact name and partial name | 2/2 PASS | Exact product resolved; partial name returned two candidates |
 | C clarification, selection, stock follow-up, discount follow-up, reset | 5/5 PASS | Telegram screenshots; selected candidate and follow-ups matched reference; reset did not reuse product |
 | D public trial and authorization | PASS (operator reported) | Operator states second account behaved as planned; no per-case transcript supplied |
-| E final runtime and website smoke | NOT RUN / evidence pending | Deployment health was previously verified; final check not yet supplied |
+| E final runtime configuration | 10/10 PASS | Operator terminal output: single process, dual mode, approval configured, valid live subset, both endpoints, distinct keys, branch/customer scope, quota DB |
+| E service health | 2/2 PASS | Port 8001 backend/Gemini enabled; port 8003 mock/Gemini disabled; v0.7.0 both |
+| E website smoke | NOT REPORTED | Final website chatbot response not supplied |
 
 A generation: 3/3 llm_validated, no fallback observed; 7/7 compared fact fields matched direct FS reference. Telegram screenshots do not expose generation metadata per message. B screenshots do not show reset before every independent request. Generic query “harga oli matic” returned product not found; branded partial name worked. After reset, intent clarification wording was imprecise but no previous product facts were returned.
 
 D planned checks: /id and /start mock, five trial questions including a request to switch to live, sixth denied, /reset does not restore quota, subsequent question denied, /id still mock. Do not present these as independently observed individual results. Restart persistence verified by automated tests, not live restart acceptance in D.
+
+## Final runtime verification
+
+Operator terminal on 17 December 2026: main at deployment commit `15dd0e7`, clean working tree; Docker production up 25 hours and healthy; one matching Telegram adapter process (same PID as deployment), both ports bound to loopback; tmux sessions for adapter and mock service present. Runtime environment checks 10/10 PASS. No restart was required for the final check. Live approval environment flag was set; this is not independent proof of data-owner consent.
 
 ## Limitations
 
