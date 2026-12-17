@@ -12,11 +12,11 @@ Sumber Urip AI adalah chatbot berbahasa Indonesia untuk admin dan kasir Kios Sum
 
 Sistem menggabungkan Machine Learning, entity resolution, information retrieval, business rules, dan Generative AI. AI service bersifat read-only; database, otorisasi pengguna dan transaksi tetap menjadi tanggung jawab aplikasi Full-Stack (FS).
 
-**Status release:** v0.7.0 pada `main`. Perbaikan class balance assessment dan OOS guardrails telah merged melalui PR #3; fitur Telegram trial melalui PR #4. Pada 16 Desember 2026 tim melaporkan redeploy Docker port 8001 dengan health backend/Gemini aktif dan keberhasilan bot Telegram mock terpisah. Regression suite Point 1–2 lulus 64/64; hasil suite lengkap setelah penambahan Telegram belum disampaikan. Health bukan bukti kelulusan seluruh website acceptance atau formal FS sign-off. Hybrid RAG tetap eksperimen.
+**Status release:** v0.7.0 pada `main`. Perbaikan class balance assessment dan OOS guardrails merged melalui PR #3, trial Telegram melalui PR #4, dan dual-mode Telegram melalui [PR #5](https://github.com/argaNeshaaa/sumber_urip_classification_model/pull/5). Pada 17 Desember 2026, operator melaporkan deployment dual mode pada VPS (backend 8001, mock 8003), regression 103/103, cross-authentication 4/4, FS reference parity 3/3 dan final runtime 10/10 PASS. Jawaban Telegram live sesuai fakta FS; public trial PASS dilaporkan operator. [Evidence redacted](api_services/sumber-urip-ai-service/evaluation/TELEGRAM_ACCEPTANCE.md). Final website smoke dan formal FS/data-owner sign-off belum dilaporkan/terverifikasi independen. Hybrid RAG tetap eksperimen.
 
 ### Coba chatbot Telegram
 
-[**Buka @kiosSumberUrip_bot di Telegram**](https://t.me/kiosSumberUrip_bot) — tekan Start, lalu tanyakan harga, stok atau diskon. Akun di luar allowlist mendapat maksimal lima pesan valid total tanpa registrasi ID manual. Data simulasi, bukan data bisnis aktual. Contoh: `harga OLI-0001`, `stok OLI-0001`, `diskon OLI-0001`. Konfirmasi kandidat juga memakai kuota. Lihat bagian 14 untuk aturan lengkap.
+[**Buka @kiosSumberUrip_bot di Telegram**](https://t.me/kiosSumberUrip_bot) — tekan Start, lalu tanyakan harga, stok atau diskon. Akun di luar allowlist mendapat maksimal lima pesan valid total tanpa registrasi ID manual. Akun publik menggunakan data simulasi, bukan data bisnis aktual. Akses aktual hanya bagi Live Approved ID dengan persetujuan pemilik data dan scope terbatas. Gunakan `/id` untuk melihat ID sendiri dan status akses. Contoh: `harga OLI-0001`, `stok OLI-0001`, `diskon OLI-0001`. Konfirmasi kandidat juga memakai kuota. Lihat bagian 14 untuk aturan lengkap.
 
 ### Panduan reviewer
 
@@ -27,7 +27,7 @@ Sistem menggabungkan Machine Learning, entity resolution, information retrieval,
 | Evaluasi dan error analysis | [Notebook 07 outputs](notebook07_outputs.zip), bagian 10 |
 | Menjalankan API | Bagian 11, [service README](api_services/sumber-urip-ai-service/README.md) |
 | Kontrak dan acceptance FS | [API contract](api_services/sumber-urip-ai-service/API_CONTRACT.md), [FS acceptance](api_services/sumber-urip-ai-service/FS_ACCEPTANCE.md) |
-| Telegram dan eksperimen | Bagian 14–16, [panduan eksperimen](api_services/sumber-urip-ai-service/experiments/README.md) |
+| Telegram dan eksperimen | Bagian 14–16, [panduan eksperimen](api_services/sumber-urip-ai-service/experiments/README.md), [Telegram acceptance](api_services/sumber-urip-ai-service/evaluation/TELEGRAM_ACCEPTANCE.md) |
 | Pemetaan reviewer quest | Bagian 17 |
 
 ## 2. Scope & Features
@@ -47,19 +47,24 @@ Label `lainnya` bukan satu-satunya mekanisme keamanan; pemeriksaan domain dan in
 | BR02 | Jalan Nenas |
 | BR03 | Paye |
 
-Fitur runtime: improved product matching, klarifikasi varian, konteks percakapan, ekstraksi produk/cabang/tipe pelanggan, pertanyaan kebijakan diskon tanpa produk, otorisasi cabang dan kategori pelanggan, validasi respons LLM, serta deterministic fallback. Antarmuka tambahan Telegram mendukung allowlist, lima pesan trial mock per User ID, pilihan kandidat bernomor dan history sementara. Chatbot bersifat read-only dan tidak menjalankan transaksi atau mengubah stok.
+Fitur runtime: improved product matching, klarifikasi varian, konteks percakapan, ekstraksi produk/cabang/tipe pelanggan, pertanyaan kebijakan diskon tanpa produk, otorisasi cabang dan kategori pelanggan, validasi respons LLM, serta deterministic fallback. Antarmuka Telegram mendukung dual routing backend terotorisasi dan mock publik, lima pesan trial mock per User ID, pilihan kandidat bernomor dan history sementara terisolasi berdasarkan identitas, sumber data dan scope. Chatbot bersifat read-only dan tidak menjalankan transaksi atau mengubah stok.
 
 ## 3. System Architecture
 
-Arsitektur berikut menggambarkan runtime konsolidasi dan jalur integrasi yang didukung. Website mengakses Express terlebih dahulu. Telegram dapat menggunakan instance mock terpisah atau backend yang sama setelah otorisasi dan pengujian.
+Arsitektur berikut menggambarkan runtime konsolidasi dan jalur integrasi yang didukung. Website mengakses Express terlebih dahulu. Telegram dual mode mengarahkan Live Approved ID ke backend port 8001 dan pengguna lainnya ke mock port 8003. Diagram pipeline berikut meringkas komponen AI; dua instance memiliki key dan provider terpisah.
 
 ```mermaid
 flowchart TD
     U[Admin / Kasir] --> R[React Frontend]
     R --> E[Express.js Backend]
     E -->|HTTPS, API key, server scope| A[FastAPI AI Service]
-    TG[Telegram Bot API] --> TA[Telegram Adapter - allowlist and mock trial]
-    TA --> A
+    TG[Telegram Bot API] --> TA[Telegram Adapter - authorization and dual routing]
+    TA -->|Live approved| A
+    TA -->|Mock users| AM[FastAPI Mock - port 8003]
+    AM --> GM[Lexical pipeline and mock provider]
+    GM --> MM[CSV Simulasi]
+    MM --> KM[Deterministic Answer]
+    KM --> H
     A --> G[Input Validation and Guardrails]
     G -->|Ditolak| O[Respons penolakan]
     G -->|Lolos| I[Hybrid Intent Routing]
@@ -318,9 +323,9 @@ Seluruh 23 respons HTTP 200; 13 berstatus `rejected` dan 10 `unsupported`. CSV m
 | Historical regression suite | 29/29 (Notebook 07) |
 | Test methods dalam tests/test_api.py | 64/64 lulus (1,104 detik; output terminal VPS dilaporkan tim, 16 Desember 2026) |
 | Regression selective release Point 1–2 | 64/64 lulus (1,508 detik; terminal VPS, 16 Desember 2026) |
-| Telegram mock | Bot dilaporkan berfungsi setelah redeploy; 6 test tambahan tersedia, hasil suite 70 belum dilaporkan |
-| Telegram quota, kandidat, history, dan backend | Implementasi tersedia; detail acceptance per kasus belum disampaikan |
-| FS discount-rules dan runtime konsolidasi | Acceptance live belum dicatat |
+| Telegram baseline dan dual mode | 70/70 baseline; 103/103 full regression setelah merge (1,416 detik), termasuk 39 Telegram tests dan 12 security tests |
+| Telegram live dan public trial | 3/3 harga/stok/diskon, 2/2 diagnostic nama produk, 5/5 context; public trial operator-reported PASS |
+| Live runtime | Cross-auth 4/4, direct FS parity 3/3 (7/7 fields), direct API llm_validated 3/3, final runtime 10/10, health 2/2; website smoke dan live discount-rules menyeluruh belum dilaporkan |
 
 Jumlah test methods bukan jumlah test yang lulus. Jangan menggabungkan skor historis dengan klaim performa runtime baru.
 
@@ -507,40 +512,45 @@ Tanpa allowed_customer_types, scope pelanggan backend terbatas pada customer_typ
 
 **Link bot reviewer:** [@kiosSumberUrip_bot — Buka Telegram Bot](https://t.me/kiosSumberUrip_bot).
 
-Operator mengonfirmasi bot berhasil digunakan setelah pembaruan VPS (16 Desember 2026). Demo reviewer menggunakan mock terpisah pada port 8003, tanpa Gemini. Rincian hasil acceptance per kasus dan regression suite Telegram terbaru belum disampaikan; tidak diklaim seluruh pengujian keamanan/persistensi telah lulus.
+Pada 17 Desember 2026 bot dual mode telah dideploy di VPS (merge PR #5). Adapter menggunakan Telegram Bot API long polling, private chat saja, dan memanggil FastAPI /chat. Tidak membutuhkan webhook atau port inbound tambahan.
 
-Kuota trial disimpan di SQLite di luar repository (default `~/.local/state/sumber-urip/telegram-quota.sqlite3`, override `TELEGRAM_QUOTA_DB`). Lima pesan per User ID total, maksimal 100 pesan trial global per hari UTC. /start, /help, /reset dan input invalid tidak mengurangi kuota; /reset tidak mereset kuota. Pesan valid termasuk konfirmasi dan OOS dihitung sebelum dispatch; kegagalan preflight tidak mengurangi kuota, kegagalan setelah reservasi tetap dihitung untuk membatasi abuse. User allowlisted tidak dibatasi kuota trial. Trial hanya mock; jangan membuka data backend aktual. Batas per akun bukan autentikasi identitas reviewer dan tidak mencegah penggunaan banyak akun.
+| Kategori pengguna | Data source | Kuota trial |
+|---|---|---|
+| Live Approved ID (subset general allowlist, approval eksplisit) | Backend FS melalui 8001, Gemini aktif | Tidak dibatasi kuota trial |
+| General allowlist tanpa live approval | Mock 8003, deterministik | Tidak dibatasi kuota trial |
+| Non-allowlist | Mock 8003, deterministik | Lima pesan valid total |
 
-Bot dibuat melalui [BotFather](https://t.me/BotFather) dan menggunakan Telegram Bot API long polling; tidak membutuhkan webhook atau port inbound tambahan. Hanya private chat diproses. Mode mock memberi pengguna di luar allowlist maksimal lima pesan trial total; mode backend tetap allowlist-only. Adapter memanggil FastAPI /chat, bukan model atau database secara langsung.
+Kuota SQLite persisten di luar repo (default `~/.local/state/sumber-urip/telegram-quota.sqlite3`, override TELEGRAM_QUOTA_DB), batas global 100 pesan trial/hari UTC. /start, /help, /reset, /id, input kosong/terlalu panjang dan command tidak dikenal gratis; konfirmasi numerik invalid/kedaluwarsa dan OOS tetap dihitung apabila reservasi berhasil. /reset tidak mengembalikan kuota. Kegagalan health preflight tidak mengurangi kuota, kegagalan setelah reservasi tetap dihitung. Batas per akun bukan autentikasi identitas reviewer atau pencegahan multi-account.
 
 | Konfigurasi | Fungsi |
 |---|---|
 | TELEGRAM_BOT_TOKEN | Token privat BotFather |
-| TELEGRAM_ALLOWED_USER_IDS | ID numerik dipisahkan koma |
-| TELEGRAM_BRANCH_ID | Cabang yang diizinkan (default BR03) |
-| AI_BASE_URL | URL AI service yang dimaksud |
-| AI_SERVICE_KEY | Key AI service tersebut |
-| TELEGRAM_DATA_MODE | mock (default) atau backend |
-| TELEGRAM_LIVE_APPROVED | true hanya setelah persetujuan live |
-| TELEGRAM_ALLOWED_CUSTOMER_TYPES | Scope pelanggan bersama |
-| TELEGRAM_CUSTOMER_TYPE | Konteks default (umum) |
+| TELEGRAM_ALLOWED_USER_IDS | General allowlist numerik |
+| TELEGRAM_DATA_MODE | mock (default), backend (legacy), atau dual |
+| AI_BASE_URL, AI_SERVICE_KEY | Endpoint dan key legacy single-mode |
+| TELEGRAM_MOCK_AI_BASE_URL, TELEGRAM_MOCK_AI_SERVICE_KEY | Endpoint dan key mock dual |
+| TELEGRAM_LIVE_AI_BASE_URL, TELEGRAM_LIVE_AI_SERVICE_KEY | Endpoint dan key backend dual, berbeda dari mock |
+| TELEGRAM_LIVE_ALLOWED_USER_IDS | Subset general allowlist untuk live dual |
+| TELEGRAM_LIVE_APPROVED | true hanya setelah persetujuan pemilik data |
+| TELEGRAM_BRANCH_ID, TELEGRAM_ALLOWED_CUSTOMER_TYPES, TELEGRAM_CUSTOMER_TYPE | Scope mock (atau legacy) |
+| TELEGRAM_LIVE_BRANCH_ID, TELEGRAM_LIVE_ALLOWED_CUSTOMER_TYPES, TELEGRAM_LIVE_CUSTOMER_TYPE | Scope eksplisit live dual |
 | TELEGRAM_QUOTA_DB | Lokasi SQLite persisten di luar repository |
 
-Jalankan dari folder service setelah mengatur secret secara privat dan memastikan /health menunjukkan mode yang benar:
+Jalankan dari folder service setelah konfigurasi secret dan health tervalidasi:
 
 ```bash
 python -u experiments/telegram_demo.py
 ```
 
-Contoh alur: "harga Federal Oil Matic" → kandidat produk → balas nomor 1–5 dalam lima menit. History maksimal delapan pesan per pengguna, tersimpan di memori, dan dapat direset menggunakan /start atau /reset. Restart menghapus history. Pengguna di luar allowlist mendapat trial hanya pada mode mock; mode backend mengabaikan mereka. Seluruh akun dalam satu instance berbagi scope cabang/pelanggan; belum ada RBAC individual.
+Kandidat maksimal lima produk, konfirmasi nomor dalam 300 detik, single-use; history maksimal delapan pesan, terisolasi menurut User ID, data mode dan scope, disimpan di RAM. /start, /reset dan restart menghapus konteks, bukan kuota. Perubahan izin memerlukan restart adapter. Scope live bersama, belum ada RBAC individual. Tidak ada fallback otomatis dari backend ke mock.
 
-Bot mock dilaporkan berfungsi setelah update; acceptance kandidat/history, persistensi restart dan akses backend Telegram belum didokumentasikan secara lengkap. Untuk reviewer gunakan data mock kecuali akses aktual telah disetujui. Lihat [panduan Telegram](api_services/sumber-urip-ai-service/experiments/README.md).
+**Acceptance 17 Desember 2026:** 103/103 regression (39 Telegram, 12 security sebagai subset), cross-auth 4/4, FS reference parity 3/3, 7/7 fields dan direct API generation llm_validated 3/3. Screenshot Telegram mendukung live harga/stok/diskon 3/3, diagnostic nama 2/2 dan context 5/5. Public trial PASS dilaporkan operator (tanpa transcript per kasus). Final runtime 10/10 dan health 2/2. Snapshot stok backend 31 Oktober 2026, bukan klaim real-time. Query generik “harga oli matic” belum berhasil; nama parsial bermerek berhasil. Website smoke final dan formal sign-off belum terverifikasi. [Evidence](api_services/sumber-urip-ai-service/evaluation/TELEGRAM_ACCEPTANCE.md) dan [panduan konfigurasi](api_services/sumber-urip-ai-service/experiments/README.md).
 
 ## 15. Deployment
 
 Website VPS Debian Instabox menggunakan Docker Compose (2 vCPU, limit RAM 2 GiB, healthcheck, restart unless-stopped, rotasi log 10 MB × 3). Port host terikat loopback; gunakan HTTPS reverse proxy atau publish port yang sesuai. URL dan key staging dibagikan privat. Tidak ada klaim SLA produksi.
 
-Pada 16 Desember 2026 container website port 8001 berhasil direcreate dan health melaporkan backend, Gemini aktif, v0.7.0. Telegram menggunakan instance mock port 8003 dan long polling terpisah. Rollback image website disimpan oleh operator. Health tidak menggantikan smoke test website.
+Pada 16 Desember 2026 container website port 8001 berhasil direcreate. Pada 17 Desember Telegram dual mode aktif dengan backend 8001 dan mock 8003, key terpisah, adapter dan mock berjalan pada tmux. Final health kedua service OK, Docker production up 25 jam saat diperiksa; tidak ada rebuild runtime AI pada PR #5. Rollback image website disimpan operator; rollback Telegram ke legacy mock tidak memerlukan revert. Auto-start tmux setelah reboot belum dikonfigurasi. Health tidak menggantikan smoke test website.
 
 Sebelum redeploy, tarik branch main, jalankan compileall dan unittest, lalu rebuild hanya service yang dituju. Jangan menimpa instance aktif tanpa pemeriksaan. Lihat [DEPLOY_VPS.md](api_services/sumber-urip-ai-service/DEPLOY_VPS.md) dan [service README](api_services/sumber-urip-ai-service/README.md). Jalankan `python verify_fs.py` dengan kredensial staging yang disetujui untuk membandingkan fakta backend dan AE; simpan output redacted, uji website aktual dan catat sign-off. /health bukan bukti koneksi FS atau Gemini.
 
@@ -580,7 +590,7 @@ Pemetaan kerja berdasarkan daftar kriteria yang digunakan tim; bukan keputusan p
 | Side 15 | Guardrails | Bagian 10.3: 10 pertanyaan historis terdokumentasi; staging OOS 22/22, security terpilih 1/1, regresi 64/64; bukti CSV tersedia |
 | Side 16 | Kontrak FS | API_CONTRACT.md; sign-off pending |
 | Side 17 | Error handling/fallback | chat_service.py dan provider.py |
-| Side 18 | Telegram/WhatsApp | [Bot Telegram mock](https://t.me/kiosSumberUrip_bot), trial 5 pesan, operator melaporkan berhasil; detail acceptance belum lengkap |
+| Side 18 | Telegram/WhatsApp | [Bot Telegram dual mode](https://t.me/kiosSumberUrip_bot), backend terotorisasi + trial mock 5 pesan; 103/103 regression, live functional 3/3, context 5/5, runtime 10/10; [evidence](api_services/sumber-urip-ai-service/evaluation/TELEGRAM_ACCEPTANCE.md). Public trial operator-reported PASS; penilaian akhir oleh reviewer |
 | Side 19 | Swagger/OpenAPI | /docs dan openapi.json |
 | Bonus | Local LLM | Adapter Ollama; inference belum diverifikasi |
 
@@ -602,9 +612,14 @@ sumber_urip_classification_model/
 │       │           └── product_matching.py
 │       ├── tests/                 # Integration tests
 │       │   ├── test_api.py
-│       │   └── test_telegram_quota.py
+│       │   ├── test_telegram_quota.py
+│       │   ├── test_telegram_routing.py
+│       │   ├── test_telegram_authorization.py
+│       │   ├── test_telegram_context.py
+│       │   └── test_telegram_security.py
 │       ├── evaluation/
-│       │   └── run_guardrails.py   # Runner bukti OOS aktual
+│       │   ├── run_guardrails.py   # Runner bukti OOS aktual
+│       │   └── TELEGRAM_ACCEPTANCE.md
 │       ├── Dockerfile
 │       ├── docker-compose.yml
 │       ├── requirements.txt
@@ -620,6 +635,7 @@ sumber_urip_classification_model/
 │       │   ├── dense_rag.py
 │       │   ├── telegram_demo.py
 │       │   ├── telegram_quota.py
+│       │   ├── telegram_context.py
 │       │   └── local_llm.py
 │       └── README.md              # Dokumentasi internal service
 ├── docs/                          # Catatan integrasi dan product resolution 01–11
@@ -640,7 +656,7 @@ sumber_urip_classification_model/
 - Improved matching belum memiliki benchmark independen terbaru; typo dan spesifikasi kompleks masih dapat memerlukan klarifikasi.
 - Guardrails bukan audit keamanan lengkap. Telegram memakai shared scope, history volatil, dan belum memiliki RBAC individual.
 - Metrik latency historis tidak mencakup jaringan publik atau concurrent load aktual.
-- Konfirmasi semantik aturan diskon, pemetaan produk/cabang FS, regression suite setelah penambahan Telegram, acceptance website dan sign-off masih diperlukan.
+- Konfirmasi semantik aturan diskon, pemetaan produk/cabang FS, acceptance website dan formal sign-off masih diperlukan. Snapshot stok backend yang diuji bertanggal 31 Oktober 2026. Telegram auto-start setelah reboot belum dikonfigurasi; public trial evidence berbasis laporan operator.
 - Dense RAG dan Local LLM tetap eksperimen; jangan klaim deployment production.
 
 ## 20. References & Contributors
