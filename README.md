@@ -30,6 +30,18 @@ Sistem menggabungkan Machine Learning, entity resolution, information retrieval,
 | Telegram dan eksperimen | Bagian 14–16, [panduan eksperimen](api_services/sumber-urip-ai-service/experiments/README.md), [Telegram acceptance](api_services/sumber-urip-ai-service/evaluation/TELEGRAM_ACCEPTANCE.md) |
 | Pemetaan reviewer quest | Bagian 17 |
 
+## Tim Pengembang (`A26-CS188`)
+| Nama & ID Peserta | Learning Path | Tanggung Jawab |
+|---|---|---|
+| **I Gusti Ngurah Abre Pramana** (`ds014b6y0751`) | Data Science Specialist | Perluasan dataset 10 bulan & 20 layanan `Jasa servis`, EDA 6 pertanyaan bisnis, pemodelan *forecasting*, klasifikasi risiko stok 3 kelas (+7 fitur), dasbor Streamlit & deployment cloud, serta dokumentasi repositori |
+| **Putu Ayu Dinda Pramiswari** (`ds014b6x1449`) | Data Science Specialist | Transkripsi *pricelist* ban IRC & aturan diskon pemilik, perancangan *wrangling* awal (`01`–`02`), 27 pemeriksaan integritas (`validate_dataset.py`), kamus data, dan paket serah terima dasar |
+| **Arga Nesha Guntara Waruwu** (`ae014b6y0235`) | Next-Gen AI Engineer | Pipeline RAG (Vector DB & embedding) dan penyajian layanan REST API FastAPI |
+| **Cornelius Caesar Hendrik Pasaribu** (`ae014b6y0387`) | Next-Gen AI Engineer | Pelatihan & komparasi model klasifikasi 4 intent, *few-shot prompt*, serta pengujian 10 *guardrails* |
+| **I Gede Narendra Yasa** (`fs298b6y0745`) | AI Full-Stack Developer | Antarmuka Frontend React (Vite + Tailwind CSS) untuk halaman Kasir POS, Inventaris 3 Cabang, dan Admin |
+| **Raihan** (`fs747b6y1496`) | AI Full-Stack Developer | Backend Express.js (`/api/v1/...`), integrasi PostgreSQL (Neon/Supabase), validasi Joi, RBAC, dan penghubung ke API AI |
+
+---
+
 ## 2. Scope & Features
 
 | Intent | Fungsi | Contoh pertanyaan |
@@ -675,10 +687,10 @@ sumber_urip_classification_model/
 
 Divisi AI Engineering — Capstone A26-CS188:
 
-- Arga
-- Cornel
+- **Arga Nesha Guntara Waruwu** (`ae014b6y0235`) 
+- **Cornelius Caesar Hendrik Pasaribu** (`ae014b6y0387`)
 
-Repository ini merupakan dokumentasi bersama pengembangan AI Engineering. Kontribusi individual dapat ditelusuri melalui riwayat commit dan dokumentasi tugas tim.
+Repository ini merupakan dokumentasi bersama pengembangan AI Engineering.
 
 ---
 
