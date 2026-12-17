@@ -4,51 +4,64 @@ Jalankan dari direktori AI service dengan dependencies runtime terinstal. Fitur 
 
 ## Telegram adapter
 
-**Demo reviewer:** [@kiosSumberUrip_bot](https://t.me/kiosSumberUrip_bot). Pada 16 Desember 2026 operator mengonfirmasi bot berfungsi setelah pembaruan VPS. Akun non-allowlist mendapat lima pesan valid total pada mode mock; data bukan fakta bisnis aktual. Hasil suite lengkap 70 tests dan detail acceptance per kasus belum disampaikan.
+**Demo reviewer:** [@kiosSumberUrip_bot](https://t.me/kiosSumberUrip_bot). Dual mode deployed 17 December 2026 via PR #5. Public users get five valid trial messages total using synthetic mock data; explicitly approved live accounts use FS backend data. Do not add reviewers to live access without data-owner approval.
 
-1. Buat bot melalui [BotFather](https://t.me/BotFather) dengan /newbot. Simpan token secara privat.
-2. Identifikasi User ID numerik dari update Telegram setelah pengguna mengirim /start (gunakan getUpdates sebelum polling adapter dimulai; jangan tampilkan token).
-3. Jalankan AI service mock terpisah bila website menggunakan backend. Pastikan /health menunjukkan data_mode yang diinginkan.
-4. Konfigurasikan environment variable pada shell terpercaya:
+### Legacy mock startup
+
+Create a bot via [BotFather](https://t.me/BotFather), keep the token private, and run a separate mock AI service. Configure from a trusted shell:
 
 ```bash
 read -rsp "Telegram Bot Token: " TELEGRAM_BOT_TOKEN; echo
 export TELEGRAM_BOT_TOKEN
-read -rsp "AI Service Key: " AI_SERVICE_KEY; echo
+read -rsp "Mock AI Service Key: " AI_SERVICE_KEY; echo
 export AI_SERVICE_KEY
-export TELEGRAM_ALLOWED_USER_IDS="123456789"
-export TELEGRAM_BRANCH_ID="BR03"
-export AI_BASE_URL="http://127.0.0.1:8003"
-export TELEGRAM_DATA_MODE="mock"
+read -rp "General allowlisted numeric IDs (comma separated): " TELEGRAM_ALLOWED_USER_IDS
+export TELEGRAM_ALLOWED_USER_IDS
+export TELEGRAM_BRANCH_ID=BR03
+export AI_BASE_URL=http://127.0.0.1:8003
+export TELEGRAM_DATA_MODE=mock
 python -u experiments/telegram_demo.py
 ```
 
-Ganti ID dengan akun yang diizinkan dan port dengan instance mock yang benar. Key harus sama dengan instance tersebut. Jangan commit credential, membuka secret di browser, atau menggunakan token yang sama pada beberapa polling process. Long polling tidak memerlukan webhook; hentikan webhook lama jika ada dan memang tidak lagi digunakan.
+Send /id to the running bot to see your own numeric ID and access mode; no trial message is charged. Use only one polling process per token. Stop the old adapter before starting another one. Preserve the existing SQLite quota file (default `~/.local/state/sumber-urip/telegram-quota.sqlite3`).
 
-Pesan grup diabaikan. Private chat di luar allowlist memperoleh lima pesan trial total hanya pada mode mock; mode backend tetap mengabaikan akun non-allowlist. Kuota persisten SQLite (`TELEGRAM_QUOTA_DB`, default `~/.local/state/sumber-urip/telegram-quota.sqlite3`); jangan hapus database atau commit file tersebut. Batas global 100 pesan trial per hari UTC. /start, /help, /reset, input invalid gratis; /reset tidak mengembalikan kuota. Pertanyaan valid (termasuk OOS dan konfirmasi kandidat) dihitung sebelum dispatch. Kegagalan health preflight tidak mengurangi kuota, kegagalan sesudah reservasi tetap dihitung. Untuk menambah pengguna, hentikan adapter, ubah daftar ID dipisah koma, lalu jalankan ulang. Tidak perlu restart AI service.
+### Dual mode deployment (opt-in live)
 
-Kandidat maksimal 5 produk ditampilkan bernomor; balas nomor dalam 5 menit untuk mengonfirmasi pertanyaan asli. History terisolasi per User ID, maksimal 8 pesan, tersimpan di memori; /start, /reset dan restart menghapusnya. 
+Both services must be healthy with distinct keys and distinct IPv4 loopback ports. In the reported VPS setup, 8001 is backend/Gemini enabled and 8003 is mock/Gemini disabled. From the trusted adapter shell with token and general allowlist already configured, set:
 
-Untuk menjalankan Uvicorn native dengan `--env-file .env`, instal `python-dotenv` pada virtual environment (`python -m pip install python-dotenv`); Docker Compose menggunakan env_file tanpa opsi Uvicorn tersebut. Pada VPS, website port 8001 terpisah dari mock Telegram port 8003. Pertahankan satu polling process dan SQLite yang sama saat restart.
+```bash
+export TELEGRAM_DATA_MODE=dual
+export TELEGRAM_MOCK_AI_BASE_URL=http://127.0.0.1:8003
+export TELEGRAM_LIVE_AI_BASE_URL=http://127.0.0.1:8001
+read -rsp "Mock AI key: " TELEGRAM_MOCK_AI_SERVICE_KEY; echo
+export TELEGRAM_MOCK_AI_SERVICE_KEY
+read -rsp "Live AI key: " TELEGRAM_LIVE_AI_SERVICE_KEY; echo
+export TELEGRAM_LIVE_AI_SERVICE_KEY
+read -rp "Approved live numeric IDs (subset of general allowlist): " TELEGRAM_LIVE_ALLOWED_USER_IDS
+export TELEGRAM_LIVE_ALLOWED_USER_IDS
+# Only after explicit data-owner approval of these accounts and scope:
+export TELEGRAM_LIVE_APPROVED=true
+export TELEGRAM_BRANCH_ID=BR03
+export TELEGRAM_ALLOWED_CUSTOMER_TYPES=umum
+export TELEGRAM_CUSTOMER_TYPE=umum
+export TELEGRAM_LIVE_BRANCH_ID=BR03
+export TELEGRAM_LIVE_ALLOWED_CUSTOMER_TYPES=umum
+export TELEGRAM_LIVE_CUSTOMER_TYPE=umum
+export TELEGRAM_QUOTA_DB="$HOME/.local/state/sumber-urip/telegram-quota.sqlite3"
+python -u experiments/telegram_demo.py
+```
 
-### Backend staging (opt-in)
+BR03/umum is the reported scope, not a universal authorization grant. Validate your actual approved scope and existing quota DB before starting. Startup rejects shared keys, invalid IDs, invalid scopes and missing approval. Users cannot change routing by message. General allowlisted users without live approval remain mock without trial cap. Non-allowlist remains mock with five-message total and 100-message global daily UTC cap. Legacy backend mode remains allowlist-only, requires explicit approval and uses AI_BASE_URL, AI_SERVICE_KEY and legacy scope variables. No backend-to-mock fallback.
 
-Hanya setelah operator menyetujui semua akun, cabang dan kategori pelanggan:
+### Context, quota and rollback
 
-- TELEGRAM_DATA_MODE=backend
-- TELEGRAM_LIVE_APPROVED=true
-- AI_BASE_URL mengarah ke AI service backend yang telah diverifikasi (misalnya loopback port 8001).
-- TELEGRAM_BRANCH_ID menentukan cabang yang boleh diakses.
-- TELEGRAM_ALLOWED_CUSTOMER_TYPES berisi kategori yang diizinkan, dipisah koma.
-- TELEGRAM_CUSTOMER_TYPE menentukan konteks default (umum) dan harus termasuk scope.
+Private chats only. /id, /start, /help, /reset, empty/overlong input and unknown commands do not consume quota. Valid text, OOS and numeric confirmation attempts (including invalid or expired choices) consume trial quota after reservation. Pre-dispatch health failure does not charge; errors after reservation do. /reset never restores quota. Candidate choices are single-use and expire after 300 seconds; maximum five candidates and eight history messages. Context is volatile and isolated by ID, mode, branch and customer scope. Restart clears history, not quota. Changes to approval require adapter restart; live scope is shared, not per-user RBAC.
 
-Seluruh akun satu instance berbagi scope; belum ada RBAC individual. Gunakan instance/bot terpisah untuk scope berbeda atau implementasikan pemetaan identitas server. Adapter memeriksa mode health dan response; tidak fallback ke mock. Backend live belum diuji. Jangan buka bot publik dengan data operasional.
+To roll back, stop adapter, set TELEGRAM_DATA_MODE=mock, AI_BASE_URL to mock port and AI_SERVICE_KEY to mock key; unset TELEGRAM_LIVE_APPROVED, TELEGRAM_LIVE_ALLOWED_USER_IDS and TELEGRAM_LIVE_AI_SERVICE_KEY. Restart the same script and retain quota DB. No Docker production rebuild required. Never commit tokens, keys, private IDs or quota DB. Do not expose either service directly to public networks. tmux startup does not guarantee auto-start after VPS reboot.
 
 ### Acceptance
 
-Jalankan `python -m unittest discover -s tests -v`. Uji lima pesan dari akun baru di luar allowlist, pesan keenam ditolak, reset/restart tidak mengembalikan kuota, akun allowlisted tetap bisa mengirim lebih dari lima, dan non-allowlist tidak dapat mengakses backend. Jangan klaim live sebelum pengujian aktual. Username bot dan URL publik diverifikasi dengan getMe sebelum dipublikasikan.
-
-Uji /start, harga produk, nama parsial, pilihan nomor, follow-up volume, stok, aturan diskon, diskon spesifik, input sensitif, akses cabang terlarang, akun tidak terdaftar dan /reset. Catat hasil serta screenshot tanpa secret/data sensitif. Jalankan secara persisten hanya setelah pengujian berhasil.
+Run `python -m unittest discover -s tests -v`. On 17 December 2026, post-merge regression 103/103 (39 Telegram including 12 security), cross-auth 4/4, direct FS parity 3/3 and direct API validated generation 3/3, Telegram live functional 3/3, context 5/5, final runtime 10/10 and health 2/2 passed. Public trial PASS reported by operator, no per-case transcript. Website smoke final and formal sign-off not reported/independently verified. Stock snapshot 2026-10-31; no real-time inventory claim. See [redacted acceptance evidence](../evaluation/TELEGRAM_ACCEPTANCE.md). For future deployments repeat actual price/stock/discount parity, product confirmation, follow-ups, /reset, five public messages and sixth denied, unauthorized routing and final runtime/website smoke. Keep private evidence redacted.
 
 ## Dense RAG (MiniLM + FAISS)
 
